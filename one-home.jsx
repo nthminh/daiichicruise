@@ -448,7 +448,7 @@ const CRUISE_PHRASES = {
   'Trọn gói Bus + Tàu cao tốc riêng': { en: 'All-in Bus + Private Speedboat', ja: 'バス＋専用高速船セット', ko: '버스 + 전용 쾌속선 올인원', zh: '巴士 + 专属快艇全包联票', fr: 'Formule Bus + Bateau rapide privé' },
   'Từ 150k - 250k': { en: '150k – 250k ₫', ja: '150k〜250k ₫', ko: '150k~250k ₫', zh: '150k - 250k ₫', fr: '150k – 250k ₫' },
   'Đón trả tận khách sạn': { en: 'Hotel pickup & drop-off', ja: 'ホテル送迎付き', ko: '호텔 픽업 & 샌딩', zh: '酒店上门接送', fr: 'Prise en charge à l\'hôtel' },
-  'Xe đón tại VP 713 Phạm Văn Đồng': { en: 'Pickup at 713 Pham Van Dong Office', ja: '713 Pham Van Dong オフィス発', ko: '713 Pham Van Dong 사무실 출발', zh: '713 Pham Van Dong 办公室发车', fr: 'Départ agence 713 Pham Van Dong' },
+  'Xe đón tại VP 704 Phạm Văn Đồng': { en: 'Pickup at 704 Pham Van Dong Office', ja: '704 Pham Van Dong オフィス発', ko: '704 Pham Van Dong 사무실 출발', zh: '704 Pham Van Dong 办公室发车', fr: 'Départ agence 704 Pham Van Dong' },
   'Từ 170.000đ': { en: 'From 170,000₫', ja: '170,000₫〜', ko: '170,000₫부터', zh: '170,000₫ 起', fr: 'Dès 170 000₫' },
   'Chuyến chạy liên tục': { en: 'Frequent daily departures', ja: '毎日多数運行', ko: '매일 수시 운행', zh: '每日多班滚动发车', fr: 'Départs fréquents toute la journée' },
   'CHUYỂN ĐẾN ĐẶT VÉ BUS (1 CHẠM)': { en: 'BOOK BUS TICKETS NOW (1-TAP)', ja: 'バス予約ページへ移動（ワンタップ）', ko: '버스 티켓 바로 예약 (원탭)', zh: '一键前往预订巴士车票', fr: 'RÉSERVER UN BILLET DE BUS (1 CLIC)' },

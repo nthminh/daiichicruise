@@ -7328,8 +7328,8 @@ function OneHome() {
         aria-label="Official Social Channels"
         style={{
           position: 'fixed',
-          right: 18,
-          bottom: 268,
+          right: 22,
+          bottom: 194,
           zIndex: 999,
           display: 'flex',
           flexDirection: 'column',

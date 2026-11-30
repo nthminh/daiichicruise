@@ -749,113 +749,10 @@ function ChatWidget() {
 
   return (
     <div className="dt-chat-root" style={{ position: 'fixed', right: 20, bottom: 20, zIndex: 999, fontFamily: 'var(--font-ui)' }}>
-      {open && (
-        <div style={{ width: 380, maxWidth: 'calc(100vw - 32px)', height: 530, maxHeight: 'calc(100vh - 100px)', background: '#fff', borderRadius: 18, boxShadow: '0 16px 40px -8px rgba(18, 36, 65, 0.28), 0 0 0 1px rgba(18, 36, 65, 0.08)', display: 'flex', flexDirection: 'column', overflow: 'hidden', marginBottom: 12, border: '1px solid var(--line)' }} data-screen-label="Daiichi AI Chatbot">
-          {/* Header */}
-          <div style={{ background: 'linear-gradient(135deg, #122441 0%, #1E3A6B 100%)', color: '#fff', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ position: 'relative' }}>
-              <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>🤖</div>
-              <span style={{ position: 'absolute', right: -1, bottom: -1, width: 10, height: 10, borderRadius: '50%', background: '#22C55E', border: '2px solid #122441' }}></span>
-            </div>
-            <div style={{ flex: 1 }}>
-              <b style={{ fontSize: 14.5, color: '#fff', fontWeight: 700, letterSpacing: '.01em' }}>Daiichi Travel AI</b>
-              <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.7)' }}>{v ? 'Trợ lý du lịch 24/7' : 'Travel Assistant 24/7'}</div>
-            </div>
-            {/* Nút bấm nhanh Gặp nhân viên trực tiếp trên thanh tiêu đề */}
-            <button
-              onClick={connectHuman}
-              title={v ? 'Kết nối chuyên viên tư vấn trực tiếp' : 'Connect with human agent'}
-              style={{
-                background: 'rgba(255,255,255,0.18)',
-                border: '1px solid rgba(255,255,255,0.3)',
-                color: '#fff',
-                fontSize: 11.5,
-                fontWeight: 700,
-                borderRadius: 14,
-                padding: '4px 10px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 4,
-                transition: 'all .15s',
-                whiteSpace: 'nowrap'
-              }}
-              onMouseOver={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.28)'; }}
-              onMouseOut={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.18)'; }}
-            >
-              <span>👨‍💼</span>
-              <span>{v ? 'Gặp nhân viên' : 'Live Agent'}</span>
-            </button>
-            <button onClick={() => setOpen(false)} style={{ background: 'none', border: 0, color: 'rgba(255,255,255,.8)', fontSize: 18, cursor: 'pointer', padding: '2px 6px' }}>✕</button>
-          </div>
-
-          {/* Messages List */}
-          <div ref={boxRef} style={{ flex: 1, overflowY: 'auto', padding: '14px 12px', display: 'flex', flexDirection: 'column', gap: 10, background: 'var(--ivory)' }}>
-            {msgs.map((m, i) => (
-              <div key={i} style={{ alignSelf: m.me ? 'flex-end' : 'flex-start', maxWidth: '90%', background: m.me ? 'var(--navy)' : '#fff', color: m.me ? '#fff' : 'var(--ink)', border: m.me ? 0 : '1px solid var(--line)', borderRadius: m.me ? '16px 16px 4px 16px' : '16px 16px 16px 4px', padding: '10px 14px', fontSize: 13, lineHeight: 1.6, boxShadow: m.me ? 'none' : '0 2px 5px rgba(0,0,0,0.04)' }}>
-                {renderMessageContent(m.tx, m.isHuman)}
-              </div>
-            ))}
-            {typing && (
-              <div style={{ alignSelf: 'flex-start', background: '#fff', border: '1px solid var(--line)', borderRadius: '14px 14px 14px 4px', padding: '8px 14px', fontSize: 12, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 6, boxShadow: '0 2px 4px rgba(0,0,0,0.03)' }}>
-                <span style={{ display: 'inline-block', width: 6, height: 6, borderRadius: '50%', background: 'var(--red-bright)', animation: 'spin 1s linear infinite' }}></span>
-                <span>Daiichi AI đang tra cứu &amp; soạn câu trả lời…</span>
-              </div>
-            )}
-
-            {/* Quick Suggestions Chips — Chỉ hiện khi mới vào (msgs <= 1) để không choán chỗ */}
-            {showQuick && msgs.length <= 1 && (
-              <div style={{ marginTop: 4, background: 'rgba(255,255,255,0.7)', padding: '10px 12px', borderRadius: 12, border: '1px dashed var(--line)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                  <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)' }}>💡 Câu hỏi phổ biến:</span>
-                  <button onClick={() => setShowQuick(false)} style={{ background: 'none', border: 0, fontSize: 10.5, color: 'var(--text-muted)', cursor: 'pointer', padding: '0 4px' }}>Ẩn ✕</button>
-                </div>
-                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                  {quick.map((q) => (
-                    <button key={q} onClick={() => send(q)} style={{ background: '#fff', border: '1px solid #CBD5E1', borderRadius: 12, padding: '5px 9px', fontSize: 11.5, color: 'var(--navy)', cursor: 'pointer', fontFamily: 'var(--font-ui)', transition: 'all .15s', textAlign: 'left' }} onMouseOver={(e) => { e.currentTarget.style.borderColor = 'var(--red-bright)'; e.currentTarget.style.color = 'var(--red-bright)'; }} onMouseOut={(e) => { e.currentTarget.style.borderColor = '#CBD5E1'; e.currentTarget.style.color = 'var(--navy)'; }}>
-                      {q}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Dải gợi ý thu gọn 1 dòng cuộn ngang khi user bấm bóng đèn lúc đang trò chuyện */}
-          {showQuick && msgs.length > 1 && (
-            <div style={{ background: '#F8FAFC', borderTop: '1px solid var(--line)', padding: '6px 10px', display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ fontSize: 11, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>💡</span>
-              <div style={{ display: 'flex', gap: 6, overflowX: 'auto', flex: 1, scrollbarWidth: 'none' }}>
-                {quick.map((q) => (
-                  <button key={q} onClick={() => send(q)} style={{ whiteSpace: 'nowrap', flexShrink: 0, background: '#fff', border: '1px solid #CBD5E1', borderRadius: 10, padding: '3px 8px', fontSize: 11, color: 'var(--navy)', cursor: 'pointer' }} onMouseOver={(e) => e.currentTarget.style.borderColor = 'var(--red-bright)'} onMouseOut={(e) => e.currentTarget.style.borderColor = '#CBD5E1'}>
-                    {q}
-                  </button>
-                ))}
-              </div>
-              <button onClick={() => setShowQuick(false)} style={{ background: 'none', border: 0, color: 'var(--text-muted)', cursor: 'pointer', fontSize: 11, padding: '0 4px' }}>✕</button>
-            </div>
-          )}
-
-          {/* Chat Input */}
-          <div style={{ display: 'flex', gap: 6, padding: '10px 12px', borderTop: '1px solid var(--line)', background: '#fff', alignItems: 'center' }}>
-            {msgs.length > 1 && (
-              <button onClick={() => setShowQuick(!showQuick)} title={showQuick ? "Ẩn gợi ý" : "Hiện gợi ý nhanh"} style={{ background: showQuick ? '#FEE2E2' : '#F1F5F9', border: '1px solid #E2E8F0', borderRadius: 8, width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: 14, flexShrink: 0, transition: 'all .15s' }}>
-                💡
-              </button>
-            )}
-            <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && send(input)}
-              placeholder={v ? 'Hỏi giá vé, giờ xe chạy, du thuyền…' : 'Ask a question…'} style={{ flex: 1, border: '1.5px solid var(--line-2)', borderRadius: 10, padding: '9px 12px', fontSize: 13, outline: 'none', minWidth: 0, fontFamily: 'var(--font-ui)' }} />
-            <button className="dt-btn" style={{ padding: '8px 16px', borderRadius: 10, background: 'var(--red-bright)', color: '#fff', border: 0, cursor: 'pointer', fontWeight: 600, fontSize: 13, flexShrink: 0 }} onClick={() => send(input)}>
-              Gửi
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Floating Action Buttons: Hotline + Zalo + AI Chat */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-end' }}>
+      {/* Floating Action Buttons: Hotline + Zalo + WhatsApp (tất cả dẫn về kênh có nhân viên hỗ trợ trực tiếp) */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center' }}>
         {/* Hotline 1900 9070 */}
-        <a href="tel:19009070" title="Gọi Hotline 1900 9070" style={{ width: 48, height: 48, borderRadius: '50%', background: '#10B981', color: '#fff', boxShadow: '0 6px 18px rgba(16, 185, 129, 0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', fontSize: 22, border: '2px solid rgba(255,255,255,0.4)', transition: 'transform .15s' }}>
+        <a href="tel:19009070" title="Gọi Hotline 1900 9070" aria-label="Gọi Hotline 1900 9070" style={{ width: 48, height: 48, borderRadius: '50%', background: '#10B981', color: '#fff', boxShadow: '0 6px 18px rgba(16, 185, 129, 0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', fontSize: 22, border: '2px solid rgba(255,255,255,0.85)', transition: 'transform .15s' }}>
           📞
         </a>
 
@@ -865,27 +762,19 @@ function ChatWidget() {
           target="_blank"
           rel="noopener noreferrer"
           title="Chat Zalo OA Daiichi Travel"
-          onClick={async () => {
-            if (msgs && msgs.length > 1) {
-              await copyChatToClipboard();
-            }
-          }}
-          style={{ width: 48, height: 48, borderRadius: '50%', background: '#0068FF', color: '#fff', boxShadow: '0 6px 18px rgba(0, 104, 255, 0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', fontWeight: 800, fontSize: 13, border: '2px solid rgba(255,255,255,0.4)', transition: 'transform .15s' }}
+          aria-label="Chat Zalo OA Daiichi Travel"
+          style={{ width: 48, height: 48, borderRadius: '50%', background: '#0068FF', color: '#fff', boxShadow: '0 6px 18px rgba(0, 104, 255, 0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', fontWeight: 800, fontSize: 13, border: '2px solid rgba(255,255,255,0.85)', transition: 'transform .15s' }}
         >
           Zalo
         </a>
 
-        {/* WhatsApp (+84 961 004 709) */}
+        {/* WhatsApp (+84 961 004 709) — Official WhatsApp Logo */}
         <a
           href="https://wa.me/84961004709"
           target="_blank"
           rel="noopener noreferrer"
           title="Chat WhatsApp (+84 961 004 709)"
-          onClick={async () => {
-            if (msgs && msgs.length > 1) {
-              await copyChatToClipboard();
-            }
-          }}
+          aria-label="Chat WhatsApp (+84 961 004 709)"
           style={{
             width: 48,
             height: 48,
@@ -897,34 +786,16 @@ function ChatWidget() {
             alignItems: 'center',
             justifyContent: 'center',
             textDecoration: 'none',
-            border: '2px solid rgba(255,255,255,0.4)',
+            border: '2px solid rgba(255,255,255,0.85)',
             transition: 'transform .15s'
           }}
           onMouseDown={(e) => (e.currentTarget.style.transform = 'scale(0.92)')}
           onMouseUp={(e) => (e.currentTarget.style.transform = 'scale(1)')}
         >
-          <svg width="25" height="25" viewBox="0 0 24 24" fill="#fff">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.394-10.416c-5.522 0-10 4.477-10 10 0 1.837.499 3.559 1.365 5.044l-1.402 5.123 5.267-1.381c1.432.81 3.08 1.272 4.77 1.272 5.522 0 10-4.477 10-10s-4.478-10-10-10z" />
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="#FFFFFF" aria-hidden="true">
+            <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.347.613 4.64 1.773 6.667L2.667 29.333l6.827-1.787A13.27 13.27 0 0 0 16.002 29.333c7.36 0 13.333-5.973 13.333-13.333S23.362 2.667 16.002 2.667zm0 24.4a11.02 11.02 0 0 1-5.627-1.547l-.4-.24-4.053 1.067 1.08-3.947-.267-.413A11.02 11.02 0 0 1 4.935 16c0-6.107 4.96-11.067 11.067-11.067 6.107 0 11.067 4.96 11.067 11.067 0 6.107-4.96 11.067-11.067 11.067zm6.067-8.28c-.333-.16-1.973-.973-2.28-1.08-.307-.12-.533-.173-.76.16-.227.333-.867 1.08-1.067 1.307-.2.227-.387.253-.72.093-.333-.16-1.4-.52-2.667-1.653-.987-.88-1.653-1.96-1.853-2.293-.2-.333-.027-.52.147-.68.147-.147.333-.387.493-.587.173-.187.227-.333.333-.56.12-.227.053-.413-.027-.587-.08-.16-.76-1.827-1.04-2.507-.267-.653-.547-.56-.76-.573-.2-.013-.427-.013-.653-.013s-.6.08-.92.413c-.307.333-1.2 1.173-1.2 2.867 0 1.693 1.227 3.333 1.4 3.56.173.227 2.413 3.693 5.853 5.173.813.36 1.453.573 1.947.733.827.267 1.573.227 2.16.133.667-.093 1.973-.8 2.253-1.587.28-.773.28-1.44.2-1.587-.08-.133-.307-.227-.64-.387z" />
           </svg>
         </a>
-
-        {/* Floating Chat Bubble */}
-        <button
-          onClick={() => {
-            const next = !open;
-            setOpen(next);
-            if (next && window.DaiichiTracking && typeof window.DaiichiTracking.trackChatbot === 'function') {
-              window.DaiichiTracking.trackChatbot('open');
-            }
-          }}
-          aria-label="chat"
-          title="Hỏi trợ lý ảo AI Daiichi"
-          style={{ width: 54, height: 54, borderRadius: '50%', background: 'linear-gradient(135deg, var(--red) 0%, #B7121D 100%)', color: '#fff', border: '2px solid rgba(255,255,255,0.3)', boxShadow: '0 8px 24px -4px rgba(216, 31, 42, 0.45)', fontSize: 24, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform .15s' }}
-          onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.94)'}
-          onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}
-        >
-          {open ? '✕' : '💬'}
-        </button>
       </div>
 
       {/* Floating Toast Notice khi sao chép thành công */}

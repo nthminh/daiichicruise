@@ -7293,7 +7293,7 @@ function OneHome() {
               <ul>
                 <li><a href="#limousine">{LV('Xe Limousine đưa đón', 'Limousine Transfers')}</a></li>
                 <li><a href="https://daiichitravel.com/?tab=tours">{LV('Tour chèo SUP & Lặn biển', 'SUP & Snorkeling Tours')}</a></li>
-                <li><a href="mailto:partner@daiichitravel.vn">{LV('Hợp tác đại lý & đối tác', 'B2B & Partner Inquiries')}</a></li>
+                <li><a href="/b2b">{LV('Hợp tác đại lý & đối tác (B2B)', 'B2B Agency & DMC Partner Portal')}</a></li>
               </ul>
             </div>
             <div>

@@ -275,7 +275,9 @@
     'Family Suite',
     'Senior Suite Balcony',
     'Senior Suite',
+    'Junior / Triple Suite',
     'Junior / Trip Suite',
+    'Triple Suite',
     'Junior Suite',
     'Trip Suite',
     'Boutique Balcony Cabin',
@@ -786,6 +788,37 @@
     },
   };
   document.documentElement.lang = I18N.activeExtLang || I18N.lang;
+  // Localize <title> & <meta description> for international visitors and Googlebot (?lang=en/ja/ko/zh/fr)
+  (function applyLocalizedSeoHead() {
+    const seoByLang = {
+      en: {
+        title: 'Daiichi Luxury Cruise 5★ — Official Lan Ha Bay & Cat Ba Overnight Cruise',
+        desc: 'Book official 5-star Daiichi Luxury Cruise (30 ocean-view balcony suites, Glass Skywalk, all-season Jacuzzi, elevator) & 4-star Daiichi Boutique Cruise in Lan Ha Bay, Cat Ba. Round-trip Hanoi–Cat Ba limousine transfers.',
+      },
+      ja: {
+        title: 'Daiichi Luxury Cruise 5★ — ランハ湾・カットバ島 公式5つ星宿泊クルーズ',
+        desc: '新造5つ星Daiichi Luxury Cruise（全30室バルコニー＆バスタブ付スイート、ガラス橋、ジャグジー、エレベーター完備）＆4つ星Boutique Cruise公式サイト。ハノイ〜カットバリムジン送迎対応。',
+      },
+      ko: {
+        title: 'Daiichi Luxury Cruise 5★ — 란하베이 & 깟바섬 공식 5성급 크루즈',
+        desc: '신규 5성급 Daiichi Luxury Cruise(전 객실 프라이빗 발코니 & 오션뷰 욕조, 유리 스카이워크, 자쿠지, 엘리베이터) 및 Boutique Cruise 공식 예약. 하노이–깟바 리무진 픽업 연계.',
+      },
+      zh: {
+        title: 'Daiichi Luxury Cruise 5★ — 兰夏湾与吉婆岛官方五星级过夜游轮',
+        desc: '官方预订全新五星级 Daiichi Luxury Cruise（30间海景阳台浴缸套房、网红玻璃桥、四季按摩池、观光电梯）及四星级 Boutique Cruise，河内至吉婆豪华巴士无缝接送。',
+      },
+      fr: {
+        title: 'Daiichi Luxury Cruise 5★ — Croisière Officielle Baie de Lan Ha & Cat Ba',
+        desc: 'Réservez en direct le nouveau Daiichi Luxury Cruise 5★ (30 suites avec balcon & baignoire vue mer, passerelle en verre, jacuzzi, ascenseur) et Daiichi Boutique Cruise 4★ à Cat Ba.',
+      },
+    };
+    const active = seoByLang[I18N.lang];
+    if (active && (!location.pathname || location.pathname === '/' || location.pathname.endsWith('/index.html'))) {
+      document.title = active.title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', active.desc);
+    }
+  })();
   if (!I18N.activeExtLang) {
     document.documentElement.setAttribute('translate', 'no');
     document.documentElement.classList.add('notranslate');

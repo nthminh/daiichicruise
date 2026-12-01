@@ -667,7 +667,8 @@ function CruiseHomeSearch() {
     const yyyy = d.getFullYear();
     const mm = String(d.getMonth() + 1).padStart(2, '0');
     const dd = String(d.getDate()).padStart(2, '0');
-    return `${yyyy}-${mm}-${dd}`;
+    const tomorrow = `${yyyy}-${mm}-${dd}`;
+    return tomorrow < '2026-12-04' ? '2026-12-04' : tomorrow;
   });
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
@@ -1788,7 +1789,7 @@ function SuiteCollectionSection({ onSelectRoom }) {
       id: 'junior',
       shipId: 'luxury',
       shipName: 'Daiichi Luxury Cruise 5★',
-      name: 'Junior / Trip Suite',
+      name: 'Junior / Triple Suite',
       badge: 'BAN CÔNG RIÊNG · TẦNG 2',
       img: 'assets/photos/suite-junior.webp',
       gallery: [

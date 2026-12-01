@@ -32,12 +32,21 @@ window.DAIICHI_CONFIG = {
   GOOGLE_ADS_CONVERSION_BOOKING: 'AW-18502887757/O_i5CL_B-pgdEM3S7vZE', // Bấm nút Đặt du thuyền / tìm kiếm
   GOOGLE_ADS_CONVERSION_PURCHASE: 'AW-18502887757/GrapCIj6t5YdEM3S7vZE', // Đặt thành công
 
-  // Helper to append UTM / GCLID if tracking is loaded
+  // Helper to append current language + UTM / GCLID if tracking is loaded
   _wrapUrl(url) {
-    if (window.DaiichiTracking && typeof window.DaiichiTracking.decorateUrl === 'function') {
-      return window.DaiichiTracking.decorateUrl(url);
+    let finalUrl = url;
+    try {
+      const curLang = (window.I18N && window.I18N.lang) || new URLSearchParams(window.location.search).get('lang') || '';
+      if (curLang && finalUrl.includes('daiichitravel.com') && !/[?&]lang=/.test(finalUrl)) {
+        finalUrl += (finalUrl.includes('?') ? '&' : '?') + `lang=${encodeURIComponent(curLang)}`;
+      }
+    } catch {
+      // ignore
     }
-    return url;
+    if (window.DaiichiTracking && typeof window.DaiichiTracking.decorateUrl === 'function') {
+      return window.DaiichiTracking.decorateUrl(finalUrl);
+    }
+    return finalUrl;
   },
 
   // Deep link generators to DaiichiTravel booking engine

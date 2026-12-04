@@ -1,9 +1,8 @@
 name: Auto Daily SEO Blog & Image Publisher (Lan Ha · Ha Long · Ninh Binh)
 
 on:
-  schedule:
-    # Chạy tự động mỗi ngày lúc 07:00 sáng giờ Việt Nam (00:00 UTC)
-    - cron: '0 0 * * *'
+  # Paused daily auto-cron to prevent duplicate/scaled blog content on identical topics.
+  # Trigger manually via GitHub Actions when adding fresh unique topics:
   workflow_dispatch: # Cho phép bấm chạy thủ công bất kỳ lúc nào trên GitHub
 
 permissions:

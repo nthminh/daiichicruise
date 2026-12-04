@@ -2,36 +2,510 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/booking", "destination": "/customer/Daiichi%20Travel", "permanent": true },
-    { "source": "/admin", "destination": "/admin/cruise-manager", "permanent": true },
-    { "source": "/apps", "destination": "/apps/Mobile%20Apps", "permanent": true },
-    { "source": "/privacy-policy", "destination": "/customer/Ch%C3%ADnh%20s%C3%A1ch%20%26%20%C4%90i%E1%BB%81u%20kho%E1%BA%A3n", "permanent": true },
-    { "source": "/vi", "destination": "/", "permanent": true },
-    { "source": "/vi/index", "destination": "/", "permanent": true },
-    { "source": "/vi/index.html", "destination": "/", "permanent": true },
-    { "source": "/:lang(en|ja|ko|zh|fr)", "destination": "/?lang=:lang", "permanent": true },
-    { "source": "/:lang(en|ja|ko|zh|fr)/index", "destination": "/?lang=:lang", "permanent": true },
-    { "source": "/:lang(en|ja|ko|zh|fr)/index.html", "destination": "/?lang=:lang", "permanent": true },
-    { "source": "/vi/cruise/:slug*", "destination": "/vi/du-thuyen-ngu-dem-lan-ha", "permanent": true },
-    { "source": "/du-thuyen-cat-ba", "destination": "/vi/du-thuyen-cat-ba", "permanent": true },
-    { "source": "/du-thuyen-vinh-lan-ha", "destination": "/vi/du-thuyen-ngu-dem-lan-ha", "permanent": true },
-    { "source": "/fr/cruise/:slug*", "destination": "/fr/croisiere-nuit-lan-ha", "permanent": true },
-    { "source": "/:lang(en|ja|ko|zh)/cruise/:slug*", "destination": "/:lang/lan-ha-overnight-cruise", "permanent": true },
-    { "source": "/cruise/:slug*", "destination": "/vi/du-thuyen-ngu-dem-lan-ha", "permanent": true },
-    { "source": "/:lang(vi|en|ja|ko|zh|fr)/customer/:slug*", "destination": "/customer/Ch%C3%ADnh%20s%C3%A1ch%20%26%20%C4%90i%E1%BB%81u%20kho%E1%BA%A3n", "permanent": true },
-    { "source": "/seo/blog/customer/:slug*", "destination": "/customer/Ch%C3%ADnh%20s%C3%A1ch%20%26%20%C4%90i%E1%BB%81u%20kho%E1%BA%A3n", "permanent": true },
-    { "source": "/seo/blog/kinh-nghiem-du-thuyen-vinh-ha-long-lan-ha-cat-ba-tu-a-z.html", "destination": "/seo/blog/kinh-nghiem-du-thuyen-vinh-lan-ha-cat-ba-tu-a-z", "permanent": true },
-    { "source": "/seo/blog/kinh-nghiem-du-thuyen-vinh-ha-long-lan-ha-cat-ba-tu-a-z", "destination": "/seo/blog/kinh-nghiem-du-thuyen-vinh-lan-ha-cat-ba-tu-a-z", "permanent": true },
-    { "source": "/seo/blog/index.html", "destination": "/", "permanent": true },
-    { "source": "/seo/blog", "destination": "/", "permanent": true },
-    { "source": "/en/lan-ha-bay-overnight-cruise.html", "destination": "/en/lan-ha-overnight-cruise", "permanent": true },
-    { "source": "/en/lan-ha-bay-overnight-cruise", "destination": "/en/lan-ha-overnight-cruise", "permanent": true },
-    { "source": "/seo/en/lan-ha-bay-overnight-cruise.html", "destination": "/en/lan-ha-overnight-cruise", "permanent": true },
-    { "source": "/seo/en/lan-ha-bay-overnight-cruise", "destination": "/en/lan-ha-overnight-cruise", "permanent": true },
-    { "source": "/en/cat-ba-to-hanoi-bus.html", "destination": "/en/hanoi-to-cat-ba-bus", "permanent": true },
-    { "source": "/en/cat-ba-to-hanoi-bus", "destination": "/en/hanoi-to-cat-ba-bus", "permanent": true },
-    { "source": "/seo/:lang(vi|en|ja|ko|zh|fr)/:slug.html", "destination": "/:lang/:slug", "permanent": true },
-    { "source": "/seo/:lang(vi|en|ja|ko|zh|fr)/:slug", "destination": "/:lang/:slug", "permanent": true }
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/booking",
+      "destination": "/customer/Daiichi%20Travel",
+      "permanent": true
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin/cruise-manager",
+      "permanent": true
+    },
+    {
+      "source": "/apps",
+      "destination": "/apps/Mobile%20Apps",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/customer/Ch%C3%ADnh%20s%C3%A1ch%20%26%20%C4%90i%E1%BB%81u%20kho%E1%BA%A3n",
+      "permanent": true
+    },
+    {
+      "source": "/vi",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/vi/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/vi/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ja|ko|zh|fr)",
+      "destination": "/?lang=:lang",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ja|ko|zh|fr)/index",
+      "destination": "/?lang=:lang",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ja|ko|zh|fr)/index.html",
+      "destination": "/?lang=:lang",
+      "permanent": true
+    },
+    {
+      "source": "/vi/cruise/:slug*",
+      "destination": "/vi/du-thuyen-ngu-dem-lan-ha",
+      "permanent": true
+    },
+    {
+      "source": "/du-thuyen-cat-ba",
+      "destination": "/vi/du-thuyen-cat-ba",
+      "permanent": true
+    },
+    {
+      "source": "/du-thuyen-vinh-lan-ha",
+      "destination": "/vi/du-thuyen-ngu-dem-lan-ha",
+      "permanent": true
+    },
+    {
+      "source": "/fr/cruise/:slug*",
+      "destination": "/fr/croisiere-nuit-lan-ha",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ja|ko|zh)/cruise/:slug*",
+      "destination": "/:lang/lan-ha-overnight-cruise",
+      "permanent": true
+    },
+    {
+      "source": "/cruise/:slug*",
+      "destination": "/vi/du-thuyen-ngu-dem-lan-ha",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(vi|en|ja|ko|zh|fr)/customer/:slug*",
+      "destination": "/customer/Ch%C3%ADnh%20s%C3%A1ch%20%26%20%C4%90i%E1%BB%81u%20kho%E1%BA%A3n",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/customer/:slug*",
+      "destination": "/customer/Ch%C3%ADnh%20s%C3%A1ch%20%26%20%C4%90i%E1%BB%81u%20kho%E1%BA%A3n",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/kinh-nghiem-du-thuyen-vinh-ha-long-lan-ha-cat-ba-tu-a-z.html",
+      "destination": "/seo/blog/kinh-nghiem-du-thuyen-vinh-lan-ha-cat-ba-tu-a-z",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/kinh-nghiem-du-thuyen-vinh-ha-long-lan-ha-cat-ba-tu-a-z",
+      "destination": "/seo/blog/kinh-nghiem-du-thuyen-vinh-lan-ha-cat-ba-tu-a-z",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/lan-ha-bay-overnight-cruise.html",
+      "destination": "/en/lan-ha-overnight-cruise",
+      "permanent": true
+    },
+    {
+      "source": "/en/lan-ha-bay-overnight-cruise",
+      "destination": "/en/lan-ha-overnight-cruise",
+      "permanent": true
+    },
+    {
+      "source": "/seo/en/lan-ha-bay-overnight-cruise.html",
+      "destination": "/en/lan-ha-overnight-cruise",
+      "permanent": true
+    },
+    {
+      "source": "/seo/en/lan-ha-bay-overnight-cruise",
+      "destination": "/en/lan-ha-overnight-cruise",
+      "permanent": true
+    },
+    {
+      "source": "/en/cat-ba-to-hanoi-bus.html",
+      "destination": "/en/hanoi-to-cat-ba-bus",
+      "permanent": true
+    },
+    {
+      "source": "/en/cat-ba-to-hanoi-bus",
+      "destination": "/en/hanoi-to-cat-ba-bus",
+      "permanent": true
+    },
+    {
+      "source": "/seo/:lang(vi|en|ja|ko|zh|fr)/:slug.html",
+      "destination": "/:lang/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/seo/:lang(vi|en|ja|ko|zh|fr)/:slug",
+      "destination": "/:lang/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-02",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-02.html",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-06",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-06.html",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-10",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-10.html",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-14",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-14.html",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-18",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-18.html",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-22",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-22.html",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-26",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-26.html",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-30",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-11-30.html",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-01",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-01.html",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-05",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-05.html",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-09",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-09.html",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-13",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-13.html",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-17",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-17.html",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-21",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-21.html",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-25",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-25.html",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-29",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-11-29.html",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-12-03",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-12-03.html",
+      "destination": "/seo/blog/hang-sang-toi-dam-pha-bi-an-tren-vinh-lan-ha-2026-10-28",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-31",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-31.html",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-04",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-04.html",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-08",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-08.html",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-12",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-12.html",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-16",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-16.html",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-20",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-20.html",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-24",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-24.html",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-28",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-11-28.html",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-12-02",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-12-02.html",
+      "destination": "/seo/blog/ky-quan-dao-da-voi-vinh-ha-long-vinh-lan-ha-2026-10-27",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-03",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-03.html",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-07",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-07.html",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-11",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-11.html",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-15",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-15.html",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-19",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-19.html",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-23",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-23.html",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-27",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-11-27.html",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-12-01",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-12-01.html",
+      "destination": "/seo/blog/quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-12-04",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    },
+    {
+      "source": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-12-04.html",
+      "destination": "/seo/blog/bai-tam-ba-trai-dao-thung-lung-da-voi-vinh-lan-ha-2026-10-29",
+      "permanent": true
+    }
   ]
 }

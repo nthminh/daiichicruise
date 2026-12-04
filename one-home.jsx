@@ -5083,7 +5083,7 @@ function DayCruisesHighlightSection() {
   return (
     <section className="lux-duo-sec" id="day-cruises" data-screen-label="Du Thuyền Ngày">
       <div className="lux-sec-header">
-        <div className="lux-sec-kicker">{LV('TRẢI NGHIỆM TRONG NGÀY · GIÁ TRỰC TIẾP SUPABASE', 'DAYTIME VOYAGES · LIVE RATES')}</div>
+        <div className="lux-sec-kicker">{LV('TRẢI NGHIỆM TRONG NGÀY · GIÁ TRỰC TIẾP CHÍNH HÃNG', 'DAYTIME VOYAGES · DIRECT OPERATOR RATES')}</div>
         <h2 className="lux-sec-title">{LV('Du Thuyền Ngày Lan Hạ & Tour Trọn Gói', 'Lan Ha Day Cruises & Day Packages')}</h2>
         <p className="lux-sec-sub">
           {LV(
@@ -5248,7 +5248,7 @@ function LimousineConciergeSection() {
             </h3>
           </div>
           <span style={{ fontSize: 13, color: '#16A34A', fontWeight: 700, background: '#DCFCE7', padding: '6px 14px', borderRadius: 20 }}>
-            ✓ {LV('Giá thời gian thực từ Supabase · Đón trả Phố Cổ Hà Nội', 'Live Supabase Rates · Old Quarter Hotel Pickup')}
+            ✓ {LV('Giá niêm yết trực tiếp chính hãng · Đón trả Phố Cổ Hà Nội', 'Direct Operator Live Rates · Old Quarter Hotel Pickup')}
           </span>
         </div>
 
@@ -6737,7 +6737,7 @@ function FloatingFastBusPortal({ isOpen, setIsOpen }) {
           </div>
 
           <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.7)', marginBottom: 12 }}>
-            {LV('Giá vé thực tế cập nhật trực tiếp từ hệ thống Supabase hôm nay:', 'Live ticket prices synced directly from Supabase today:')}
+            {LV('Giá vé niêm yết cập nhật trực tiếp từ hệ thống Daiichi Travel hôm nay:', 'Official ticket prices updated live by Daiichi Travel today:')}
           </div>
 
           {/* Route 1: Hà Nội - Hải Phòng */}
@@ -6790,7 +6790,7 @@ function FloatingFastBusPortal({ isOpen, setIsOpen }) {
             </div>
             <div className="lux-bus-route-price">
               {hpCbLive.toLocaleString('vi-VN')}đ
-              <span>{LV('Giá trực tiếp Supabase', 'Live Supabase Rate')}</span>
+              <span>{LV('Giá trực tiếp chính hãng', 'Direct Official Rate')}</span>
             </div>
           </a>
 

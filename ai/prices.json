@@ -1,6 +1,6 @@
 {
-  "$schema": "https://daiichitravel.com/ai/prices.schema.json",
-  "updated": "2026-06-10",
+  "$schema": "https://daiichicruise.vn/ai/prices.schema.json",
+  "updated": "2026-12-08",
   "currency": "VND",
   "vat_included": true,
   "seasons": {
@@ -224,46 +224,55 @@
   "overnight_cruise": {
     "ship": "Daiichi Luxury Cruise",
     "stars": 5,
-    "suites": 32,
-    "checkin": "12:00 Got Pier Hai Phong",
-    "vat_included": false,
+    "suites": 30,
+    "checkin": "12:00 Sun Dong Bai Pier, Cat Hai, Hai Phong",
+    "vat_included": true,
+    "seasons": {
+      "high": { "from": "2026-10-01", "to": "2027-04-30" },
+      "low": { "from": "2027-05-01", "to": "2027-09-30" }
+    },
     "cabins": [
       {
-        "name": "Deluxe Suite",
-        "n1": 2860000,
-        "n2": 5720000
+        "name": "Senior Balcony Suite",
+        "units": 18,
+        "area_sqm": 28,
+        "max_adults": 2,
+        "n1_low_2pax": 6200000,
+        "n1_high_2pax": 7500000
       },
       {
-        "name": "Premium Suite",
-        "n1": 2990000,
-        "n2": 5980000
+        "name": "Triple Balcony Suite",
+        "units": 9,
+        "area_sqm": 28,
+        "max_adults": 3,
+        "n1_low_2pax": 6200000,
+        "n1_high_2pax": 7500000,
+        "n1_high_3pax": 11200000
       },
       {
-        "name": "Junior Suite",
-        "n1": 3120000,
-        "n2": 6240000
+        "name": "Family Balcony Suite",
+        "units": 1,
+        "area_sqm": 38,
+        "max_adults": 4,
+        "n1_low_2pax": 6900000,
+        "n1_high_2pax": 9700000,
+        "n1_high_3pax": 13500000
       },
       {
-        "name": "Senior Suite",
-        "n1": 3250000,
-        "n2": 6500000
-      },
-      {
-        "name": "Executive Suite",
-        "n1": 3380000,
-        "n2": 6760000
-      },
-      {
-        "name": "Royal Suite VIP",
-        "n1": 3640000,
-        "n2": 7280000
+        "name": "Royal Terrace Suite",
+        "units": 2,
+        "area_sqm": 53,
+        "max_adults": 2,
+        "n1_low_2pax": 11700000,
+        "n1_high_2pax": 12000000
       }
     ],
+    "hanoi_roundtrip_transfer_per_pax": 550000,
     "promos": [
       {
-        "code": "EARLYBIRD12",
-        "discount_pct": 12,
-        "condition": "book_30_days_ahead"
+        "code": "DEC50OFF",
+        "discount_pct": 50,
+        "condition": "departures_through_2026-12-23"
       }
     ]
   },

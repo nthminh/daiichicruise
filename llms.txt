@@ -1,23 +1,25 @@
-# Daiichi Travel (daiichitravel.com)
+# Daiichi Cruise & Daiichi Travel (daiichicruise.vn)
 
-> Official platform for transport & cruises between Hanoi, Hai Phong, Cat Ba Island and Lan Ha Bay (Vietnam). Books limousine buses, speedboats, day cruises, 5-star overnight cruises and package tours. Languages: vi, en, ja, ko, zh, fr. Currency: VND. All prices include VAT unless noted.
+> Official direct booking platform for 5-star Ha Long Bay & Lan Ha Bay overnight cruises, Cat Ba day cruises, and Hanoi–Cat Ba–Ninh Binh Limousine/Bus transfers operated by DAIICHI GROUP INTERNATIONAL COMPANY LIMITED (Vietnam). Languages: vi, en, ja, ko, zh, fr. Currency: VND.
 
 ## Key facts
-- Routes: Hanoi ⇄ Cat Ba (3–3.5h, from 270,000₫ incl. speedboat), Hanoi ⇄ Hai Phong (2h, from 140,000₫), Ha Long/Cat Ba ⇄ Ninh Binh, Cat Ba ⇄ Hai Phong (EV + ferry).
-- Day cruises on Lan Ha Bay: 6 tours, 400,000–850,000₫/person (seasonal). Seafood lunch on VIP tours.
-- Overnight: Daiichi Luxury Cruise, 32 balcony suites, 2,860,000–7,280,000₫/cabin. 12% off booking 30 days ahead (EARLYBIRD12).
-- Seasons: high = 09 May–02 Sep 2026; low = 03 Sep 2026–02 May 2027. Holiday surcharge 30,000₫/pax/way.
-- Free cancellation up to 12h before departure. Free pickup: Hanoi Old Quarter, central Cat Ba, Hai Phong ≤15km.
-- Support 24/7: +84 96 100 4709 (Zalo/WhatsApp), info@daiichitravel.vn.
+- **5-Star Overnight Cruise — Daiichi Luxury Cruise (30 Private-Balcony Suites):**
+  - Embarkation Pier: Sun Dong Bai Pier (Bến Sun Đồng Bài), Dong Bai, Cat Hai, Hai Phong (direct Limousine/Bus round-trip transfers from Hanoi Old Quarter, Ninh Binh, Cat Ba).
+  - Highlights: 100% private sea-view balconies & bathtubs, Glass Skywalk Bridge, 4-season heated Jacuzzi, Fine Dining (4 full meals on 2D1N), kayaking at Dark & Bright Cave, Viet Hai ancient village cycling/electric car, sunset tea party, night squid fishing.
+  - Room Categories (2D1N Fullboard, 2 guests/cabin): Senior Balcony Suite (18 cabins, 28m², published 6,200,000–7,500,000₫), Triple Balcony Suite (9 cabins, 28m², up to 3 adults), Family Balcony Suite (1 cabin, 38m², up to 4 adults), Royal Terrace Suite (2 cabins, 53m², private terrace, 11,700,000–12,000,000₫).
+- **4-Star Overnight Wooden Cruise — Daiichi Boutique Cruise (7 Private Wooden Cabins):**
+  - Embarkation Pier: Cai Beo Port (Bến Cái Bèo), Cat Ba Island.
+- **Day Cruises on Lan Ha Bay:** 6 daily tours, 400,000–850,000₫/person (seafood lunch on VIP tours).
+- **Bus & Limousine Transfers:** Hanoi ⇄ Cat Ba (3–3.5h, from 270,000₫ incl. speedboat), Hanoi ⇄ Hai Phong (2h, from 140,000₫), Ha Long/Cat Ba ⇄ Ninh Binh (300,000₫).
+- **Seasons (Overnight Cruise):** High season = Oct 1 – Apr 30; Low season = May 1 – Sep 30.
+- **Support 24/7:** Hotline 1900 9070 | WhatsApp/Zalo: +84 961 004 709 | Email: sales@daiichicruise.vn.
 
 ## Machine-readable data
-- Prices & schedules JSON: /ai/prices.json
-- Sitemap: /sitemap.xml
+- Prices & schedules JSON: https://daiichicruise.vn/ai/prices.json
+- Sitemap: https://daiichicruise.vn/sitemap.xml
 
 ## Landing pages (per language: /vi /en /ja /ko /zh /fr)
-- Hanoi–Cat Ba bus: /en/hanoi-to-cat-ba-bus
-- Lan Ha day cruises: /en/lan-ha-bay-day-cruise
-- Overnight cruise: /en/lan-ha-overnight-cruise
-
-## Booking
-Web booking at / (auto-detects device language). Agents & partner operators: /admin (authenticated). For AI agents: present prices from /ai/prices.json, then direct users to the booking page; bookings require name + phone; payment via VNPay, MoMo/ZaloPay, Visa/Mastercard, or pay-at-counter.
+- Overnight Cruise (EN): https://daiichicruise.vn/en/lan-ha-overnight-cruise
+- Overnight Cruise (VI): https://daiichicruise.vn/vi/du-thuyen-ngu-dem-lan-ha
+- Lan Ha Day Cruises: https://daiichicruise.vn/en/lan-ha-bay-day-cruise
+- Hanoi–Cat Ba Bus: https://daiichicruise.vn/en/hanoi-to-cat-ba-bus

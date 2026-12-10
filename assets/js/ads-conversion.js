@@ -52,7 +52,12 @@
     }
   }, true);
 
-  document.addEventListener('submit', function () {
+  window.__daiichiFireRealConversion = fireRealConversion;
+
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.getAttribute && e.target.getAttribute('data-verified-conversion') === 'true') {
+      return;
+    }
     fireRealConversion('form_submit');
   }, true);
 })();

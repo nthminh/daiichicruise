@@ -108,7 +108,8 @@
       <div class="card" id="b2b-form">
         <h2>Request TA Net Rates &amp; Contract</h2>
         <p class="sub">Đăng ký nhận Bảng giá Net Đại lý 2026–2027, Brochure không logo &amp; Lịch FAM Trip</p>
-        <form id="partnerForm">
+        <form id="partnerForm" data-verified-conversion="true">
+          <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" aria-hidden="true" />
           <div class="field">
             <label>Company / Agency / DMC Name *</label>
             <input type="text" id="company" required placeholder="e.g. Indochina Travel / ABC DMC" />
@@ -146,12 +147,13 @@
             <label>Notes (Group size / Preferred dates)</label>
             <textarea id="notes" rows="2" placeholder="Optional details..."></textarea>
           </div>
-          <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:12px">
-            Send B2B Inquiry to thanhlt@daiichigroup.net →
+          <button type="submit" id="b2bSubmitBtn" class="btn btn-gold" style="width:100%;justify-content:center;padding:12px">
+            Request TA Net Rates &amp; Partnership →
           </button>
           <div class="ok-msg" id="okMsg">
-            ✅ Đã chuẩn bị yêu cầu hợp tác B2B! Bạn có thể gửi trực tiếp qua Email hoặc bấm <a id="waDirect" href="https://wa.me/84988852413" target="_blank" style="font-weight:800;color:#047857">WhatsApp +84 988 852 413</a> để nhận Bảng giá TA ngay lập tức.
+            ✅ Đã gửi yêu cầu hợp tác B2B thành công! Đội ngũ Contracting của Daiichi Cruise đã nhận được thông tin và sẽ phản hồi trong vòng 2–4 giờ làm việc. Cần hỗ trợ gấp, vui lòng nhắn <a id="waDirect" href="https://wa.me/84988852413" target="_blank" style="font-weight:800;color:#047857">WhatsApp +84 988 852 413</a>.
           </div>
+          <div id="errMsg" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:12px 14px;border-radius:10px;font-size:13px;margin-top:12px"></div>
         </form>
       </div>
     </div>
@@ -202,29 +204,100 @@
   </footer>
 
   <script>
-    document.getElementById('partnerForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      var company = document.getElementById('company').value.trim();
-      var contactName = document.getElementById('contactName').value.trim();
-      var country = document.getElementById('country').value.trim();
-      var email = document.getElementById('email').value.trim();
-      var phone = document.getElementById('phone').value.trim();
-      var interest = document.getElementById('interest').value;
-      var notes = document.getElementById('notes').value.trim();
-      var subject = encodeURIComponent('[B2B Partnership] ' + company + ' — ' + interest);
-      var body = encodeURIComponent(
-        'Company / Agency: ' + company + '\n' +
-        'Contact Person: ' + contactName + '\n' +
-        'Country / Market: ' + country + '\n' +
-        'Email: ' + email + '\n' +
-        'Phone / WhatsApp / Zalo: ' + phone + '\n' +
-        'Interest: ' + interest + '\n' +
-        'Notes: ' + (notes || '-')
-      );
-      document.getElementById('waDirect').href = 'https://wa.me/84988852413?text=' + body;
-      document.getElementById('okMsg').style.display = 'block';
-      window.location.href = 'mailto:thanhlt@daiichigroup.net?subject=' + subject + '&body=' + body;
-    });
+    (function () {
+      var B2B_API = 'https://daiichi-ai-chatbot.onrender.com/api/b2b/lead';
+      var form = document.getElementById('partnerForm');
+      var btn = document.getElementById('b2bSubmitBtn');
+      var okMsg = document.getElementById('okMsg');
+      var errMsg = document.getElementById('errMsg');
+
+      async function postLeadWithRetry(payload) {
+        for (var attempt = 0; attempt < 2; attempt++) {
+          try {
+            var ctrl = new AbortController();
+            var timer = setTimeout(function () { ctrl.abort(); }, 25000);
+            var res = await fetch(B2B_API, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+              signal: ctrl.signal
+            });
+            clearTimeout(timer);
+            var data = await res.json().catch(function () { return {}; });
+            if (res.ok && data && data.ok) {
+              return { ok: true, data: data };
+            }
+            if (res.status >= 400 && res.status < 500) {
+              return { ok: false, error: (data && data.error) || 'Please check your details and try again.' };
+            }
+          } catch (_) {
+            // Retry once in case backend is waking up
+          }
+        }
+        return { ok: false, error: 'Connection timeout. Please contact us directly via WhatsApp +84 988 852 413 or email sales@daiichicruise.vn.' };
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        okMsg.style.display = 'none';
+        errMsg.style.display = 'none';
+
+        var company = document.getElementById('company').value.trim();
+        var contactName = document.getElementById('contactName').value.trim();
+        var country = document.getElementById('country').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var phone = document.getElementById('phone').value.trim();
+        var interest = document.getElementById('interest').value;
+        var notes = document.getElementById('notes').value.trim();
+        var websiteHp = (document.getElementById('website_hp') || {}).value || '';
+
+        var params = new URLSearchParams(window.location.search || '');
+        var utmSource = [params.get('utm_source'), params.get('utm_campaign'), params.get('gclid') ? 'gclid' : '']
+          .filter(Boolean).join(' | ');
+
+        var waText = encodeURIComponent(
+          'Company / Agency: ' + company + '\n' +
+          'Contact Person: ' + contactName + '\n' +
+          'Country / Market: ' + country + '\n' +
+          'Email: ' + email + '\n' +
+          'Phone / WhatsApp / Zalo: ' + phone + '\n' +
+          'Interest: ' + interest + '\n' +
+          'Notes: ' + (notes || '-')
+        );
+        document.getElementById('waDirect').href = 'https://wa.me/84988852413?text=' + waText;
+
+        var origLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Sending inquiry...';
+
+        var result = await postLeadWithRetry({
+          company: company,
+          contactName: contactName,
+          country: country,
+          email: email,
+          phone: phone,
+          interest: interest,
+          notes: notes,
+          website_hp: websiteHp,
+          pageUrl: window.location.href,
+          utmSource: utmSource
+        });
+
+        btn.disabled = false;
+        btn.textContent = origLabel;
+
+        if (result.ok) {
+          okMsg.style.display = 'block';
+          form.reset();
+          if (typeof window.__daiichiFireRealConversion === 'function') {
+            window.__daiichiFireRealConversion('b2b_form_submit_verified');
+          }
+        } else {
+          errMsg.innerHTML = '⚠️ ' + result.error + ' — <a href="https://wa.me/84988852413?text=' + waText + '" target="_blank" style="font-weight:800;color:#991b1b;text-decoration:underline">Send via WhatsApp +84 988 852 413</a>';
+          errMsg.style.display = 'block';
+        }
+      });
+    })();
   </script>
 </body>
 </html>

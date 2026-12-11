@@ -5601,8 +5601,8 @@ function SeoBlogSection() {
       excerptVi: typeof post.excerpt === 'object' ? post.excerpt.vi || '' : String(post.excerpt || ''),
       excerptEn: typeof post.excerpt === 'object' ? post.excerpt.en || '' : String(post.excerpt || ''),
       sections: Array.isArray(post.sections) && post.sections.length
-        ? post.sections.map((s) => ({ h2: s.h2 || '', p: s.p || '' }))
-        : [{ h2: '1. Điểm nổi bật', p: '' }],
+        ? post.sections.map((s) => ({ h2: s.h2 || '', p: s.p || '', image: s.image || '' }))
+        : [{ h2: '1. Điểm nổi bật', p: '', image: '' }],
       faqs: Array.isArray(post.faqs)
         ? post.faqs.map((f) => ({ q: f.q || '', a: f.a || '' }))
         : []
@@ -6159,8 +6159,15 @@ function SeoBlogSection() {
 
               {(activePost.sections || []).map((sec, idx) => (
                 <div key={idx} style={{ marginBottom: 20 }}>
-                  <h3 style={{ fontSize: 19, color: 'var(--navy)', fontWeight: 800, margin: '0 0 8px' }}>{sec.h2}</h3>
-                  <p style={{ fontSize: 14.5, color: '#475569', lineHeight: 1.75, margin: 0 }}>{sec.p}</p>
+                  {sec.h2 && <h3 style={{ fontSize: 19, color: 'var(--navy)', fontWeight: 800, margin: '0 0 8px' }}>{sec.h2}</h3>}
+                  {sec.p && <p style={{ fontSize: 14.5, color: '#475569', lineHeight: 1.75, margin: 0, whiteSpace: 'pre-line' }}>{sec.p}</p>}
+                  {sec.image && (
+                    <img
+                      src={sec.image}
+                      alt={sec.h2 || ''}
+                      style={{ width: '100%', maxHeight: 440, objectFit: 'cover', borderRadius: 12, marginTop: 12, display: 'block', border: '1px solid #E2E8F0' }}
+                    />
+                  )}
                 </div>
               ))}
 

@@ -213,14 +213,77 @@ function CruiseManager() {
     setAdminUser(null);
   };
 
+  const compressImageToDataUrl = (file, maxWidth = 1200, quality = 0.78) =>
+    new Promise((resolve, reject) => {
+      if (!file) return reject(new Error('No file'));
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch (err) {
+            resolve(String(reader.result || ''));
+          }
+        };
+        img.onerror = () => resolve(String(reader.result || ''));
+        img.src = String(reader.result || '');
+      };
+      reader.onerror = () => reject(new Error('Read failed'));
+      reader.readAsDataURL(file);
+    });
+
+  const handleUploadBlogCoverImage = async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageToDataUrl(file, 1200, 0.78);
+      setEditingPost((prev) => (prev ? { ...prev, image: dataUrl } : prev));
+      setSaveMsg('✅ Đã tải ảnh đại diện từ máy tính!');
+      setTimeout(() => setSaveMsg(''), 3000);
+    } catch (err) {
+      setSaveMsg('❌ Không đọc được file ảnh này.');
+      setTimeout(() => setSaveMsg(''), 3000);
+    }
+  };
+
+  const handleUploadSectionImage = async (idx, e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageToDataUrl(file, 1100, 0.75);
+      setEditingPost((prev) => {
+        if (!prev) return prev;
+        const next = [...(prev.sections || [])];
+        next[idx] = { ...next[idx], image: dataUrl };
+        return { ...prev, sections: next };
+      });
+      setSaveMsg('✅ Đã thêm ảnh vào mục nội dung!');
+      setTimeout(() => setSaveMsg(''), 3000);
+    } catch (err) {
+      setSaveMsg('❌ Không đọc được file ảnh này.');
+      setTimeout(() => setSaveMsg(''), 3000);
+    }
+  };
+
   const openEditBlog = (post) => {
     setEditingPost({
       ...post,
       titleVi: typeof post.title === 'object' ? post.title.vi || '' : String(post.title || ''),
       excerptVi: typeof post.excerpt === 'object' ? post.excerpt.vi || '' : String(post.excerpt || ''),
       sections: Array.isArray(post.sections) && post.sections.length
-        ? post.sections.map((s) => ({ h2: s.h2 || '', p: s.p || '' }))
-        : [{ h2: '1. Điểm nổi bật', p: '' }],
+        ? post.sections.map((s) => ({ h2: s.h2 || '', p: s.p || '', image: s.image || '' }))
+        : [{ h2: '1. Điểm nổi bật', p: '', image: '' }],
       faqs: Array.isArray(post.faqs) ? post.faqs.map((f) => ({ q: f.q || '', a: f.a || '' })) : []
     });
   };
@@ -232,7 +295,7 @@ function CruiseManager() {
       ...editingPost,
       title: { ...(typeof editingPost.title === 'object' ? editingPost.title : {}), vi: editingPost.titleVi.trim(), en: editingPost.titleVi.trim() },
       excerpt: { ...(typeof editingPost.excerpt === 'object' ? editingPost.excerpt : {}), vi: editingPost.excerptVi.trim(), en: editingPost.excerptVi.trim() },
-      sections: (editingPost.sections || []).filter((s) => s.h2.trim() || s.p.trim()),
+      sections: (editingPost.sections || []).filter((s) => (s.h2 || '').trim() || (s.p || '').trim() || (s.image || '').trim()),
       faqs: (editingPost.faqs || []).filter((f) => f.q.trim() || f.a.trim())
     };
     delete updated.titleVi;
@@ -697,8 +760,31 @@ function CruiseManager() {
                   </div>
 
                   <div style={{ marginBottom: 12 }}>
-                    <label style={{ display: 'block', fontSize: 12, color: '#94A3B8', marginBottom: 4 }}>Đường dẫn ảnh đại diện (hoặc bấm chọn ảnh thật bên dưới)</label>
-                    <input className="cm-input" value={editingPost.image || ''} onChange={(e) => setEditingPost((prev) => ({ ...prev, image: e.target.value }))} style={{ marginBottom: 8 }} />
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
+                      <label style={{ fontSize: 12, color: '#94A3B8' }}>Ảnh đại diện (tải từ máy tính, dán link hoặc chọn thư viện bên dưới)</label>
+                      <label
+                        className="cm-btn"
+                        style={{ padding: '6px 12px', fontSize: 12, background: '#F59E0B', color: '#061122', fontWeight: 800, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                      >
+                        📤 Tải ảnh từ máy tính
+                        <input type="file" accept="image/*" onChange={handleUploadBlogCoverImage} style={{ display: 'none' }} />
+                      </label>
+                    </div>
+                    <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 8 }}>
+                      {editingPost.image && (
+                        <img
+                          src={String(editingPost.image).startsWith('http') || String(editingPost.image).startsWith('data:') ? editingPost.image : '../' + String(editingPost.image).replace(/^\/+/, '')}
+                          alt="Preview"
+                          style={{ width: 92, height: 58, objectFit: 'cover', borderRadius: 8, border: '1px solid rgba(245,158,11,0.6)', flexShrink: 0 }}
+                        />
+                      )}
+                      <input
+                        className="cm-input"
+                        value={String(editingPost.image || '').startsWith('data:') ? '(Ảnh đã tải lên từ máy tính)' : (editingPost.image || '')}
+                        onChange={(e) => setEditingPost((prev) => ({ ...prev, image: e.target.value }))}
+                        placeholder="Dán đường dẫn ảnh hoặc bấm nút Tải ảnh từ máy tính..."
+                      />
+                    </div>
                     <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 6 }}>
                       {REAL_LANDMARK_GALLERY.map((g, i) => (
                         <div
@@ -725,7 +811,7 @@ function CruiseManager() {
                         type="button"
                         className="cm-btn cm-btn-ghost"
                         style={{ padding: '4px 10px', fontSize: 12 }}
-                        onClick={() => setEditingPost((prev) => ({ ...prev, sections: [...(prev.sections || []), { h2: 'Tiêu đề mục mới', p: '' }] }))}
+                        onClick={() => setEditingPost((prev) => ({ ...prev, sections: [...(prev.sections || []), { h2: 'Tiêu đề mục mới', p: '', image: '' }] }))}
                       >
                         + Thêm mục
                       </button>
@@ -769,6 +855,38 @@ function CruiseManager() {
                           }}
                           placeholder="Nội dung đoạn văn..."
                         />
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 8, flexWrap: 'wrap' }}>
+                          <label
+                            className="cm-btn cm-btn-ghost"
+                            style={{ padding: '4px 10px', fontSize: 12, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 5, color: '#FDE68A', borderColor: 'rgba(245,158,11,0.4)' }}
+                          >
+                            🖼️ {sec.image ? 'Đổi ảnh mục này' : '+ Tải ảnh cho mục này'}
+                            <input type="file" accept="image/*" onChange={(e) => handleUploadSectionImage(idx, e)} style={{ display: 'none' }} />
+                          </label>
+                          {sec.image && (
+                            <>
+                              <img
+                                src={String(sec.image).startsWith('http') || String(sec.image).startsWith('data:') ? sec.image : '../' + String(sec.image).replace(/^\/+/, '')}
+                                alt=""
+                                style={{ width: 80, height: 50, objectFit: 'cover', borderRadius: 6, border: '1px solid rgba(255,255,255,0.2)' }}
+                              />
+                              <button
+                                type="button"
+                                className="cm-btn cm-btn-ghost"
+                                style={{ padding: '4px 8px', fontSize: 11, color: '#FCA5A5' }}
+                                onClick={() =>
+                                  setEditingPost((prev) => {
+                                    const next = [...prev.sections];
+                                    next[idx] = { ...next[idx], image: '' };
+                                    return { ...prev, sections: next };
+                                  })
+                                }
+                              >
+                                Gỡ ảnh
+                              </button>
+                            </>
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>

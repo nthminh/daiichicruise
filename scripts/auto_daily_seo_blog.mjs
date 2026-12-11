@@ -721,7 +721,13 @@ function buildHtmlPage(post) {
       .map(
         (s) => `
     <h2>${s.h2}</h2>
-    <p>${s.p}</p>`
+    <p>${s.p}</p>${
+          s.image
+            ? `\n    <img class="hero-img" style="margin:12px 0 22px;max-height:420px" src="${
+                s.image.startsWith('http') || s.image.startsWith('data:') ? s.image : `/${s.image.replace(/^\/+/, '')}`
+              }" alt="${(s.h2 || post.title.vi).replace(/"/g, '&quot;')}" loading="lazy" />`
+            : ''
+        }`
       )
       .join('\n')}
   </article>
@@ -824,6 +830,184 @@ function buildHtmlPage(post) {
 </html>`;
 }
 
+// Live Northern Vietnam Tourism & Event Hunter (Google News RSS + Wikimedia Commons Real Photo Downloader)
+const NORTHERN_EVENT_FEEDS = [
+  { query: 'du lịch miền Bắc lễ hội sự kiện', region: 'Lan Ha', regionLabel: 'Du Lịch Miền Bắc · Sự Kiện Hot', wikiQuery: 'Ha Long Bay Lan Ha Bay Vietnam landscape' },
+  { query: 'du lịch Hạ Long Cát Bà vịnh Lan Hạ sự kiện', region: 'Lan Ha', regionLabel: 'Hạ Long · Vịnh Lan Hạ · Cát Bà', wikiQuery: 'Lan Ha Bay Cat Ba Island Vietnam' },
+  { query: 'du lịch Ninh Bình Tràng An Tam Cốc lễ hội', region: 'Ninh Binh', regionLabel: 'Ninh Bình · Tràng An · Tam Cốc', wikiQuery: 'Trang An Tam Coc Ninh Binh Vietnam' },
+  { query: 'du lịch Hà Nội lễ hội cuối tuần sự kiện', region: 'Cat Ba', regionLabel: 'Hà Nội · Cửa Ngõ Di Sản Miền Bắc', wikiQuery: 'Hanoi Hoan Kiem Lake Old Quarter Vietnam' },
+  { query: 'du lịch Sa Pa Hà Giang Mộc Châu mùa hoa lễ hội', region: 'Lan Ha', regionLabel: 'Tây Bắc & Đông Bắc · Miền Bắc', wikiQuery: 'Sapa Ha Giang terraced fields Vietnam' },
+  { query: 'Hải Phòng Cát Bà du lịch lễ hội ẩm thực', region: 'Cat Ba', regionLabel: 'Hải Phòng · Đảo Cát Bà', wikiQuery: 'Cat Ba Island Hai Phong Vietnam' }
+];
+
+function inferNorthernDestination(headline) {
+  const h = String(headline || '').toLowerCase();
+  if (h.includes('ninh bình') || h.includes('tràng an') || h.includes('tam cốc')) {
+    return { region: 'Ninh Binh', regionLabel: 'Ninh Bình · Tràng An', wikiQuery: 'Ninh Binh Trang An Vietnam landscape' };
+  }
+  if (h.includes('sa pa') || h.includes('sapa') || h.includes('lào cai') || h.includes('fansipan')) {
+    return { region: 'Lan Ha', regionLabel: 'Sa Pa · Lào Cai · Miền Bắc', wikiQuery: 'Sapa Vietnam mountains terraces' };
+  }
+  if (h.includes('hà giang') || h.includes('đồng văn') || h.includes('tuyên quang')) {
+    return { region: 'Lan Ha', regionLabel: 'Hà Giang · Đông Bắc', wikiQuery: 'Ha Giang Dong Van karst Vietnam' };
+  }
+  if (h.includes('mộc châu') || h.includes('sơn la') || h.includes('yên bái') || h.includes('mù cang chải')) {
+    return { region: 'Lan Ha', regionLabel: 'Mộc Châu · Tây Bắc', wikiQuery: 'Moc Chau tea hills Vietnam' };
+  }
+  if (h.includes('hà nội') || h.includes('hồ gươm') || h.includes('phố cổ')) {
+    return { region: 'Cat Ba', regionLabel: 'Hà Nội · Sự Kiện Du Lịch', wikiQuery: 'Hanoi Vietnam architecture lake' };
+  }
+  if (h.includes('hạ long') || h.includes('quảng ninh') || h.includes('yên tử')) {
+    return { region: 'Ha Long', regionLabel: 'Vịnh Hạ Long · Quảng Ninh', wikiQuery: 'Ha Long Bay cruise karst Vietnam' };
+  }
+  if (h.includes('cát bà') || h.includes('lan hạ') || h.includes('hải phòng')) {
+    return { region: 'Lan Ha', regionLabel: 'Vịnh Lan Hạ · Cát Bà', wikiQuery: 'Cat Ba Lan Ha Bay Vietnam' };
+  }
+  return { region: 'Lan Ha', regionLabel: 'Sự Kiện Du Lịch Miền Bắc', wikiQuery: 'Northern Vietnam scenic landscape' };
+}
+
+async function fetchNorthernVietnamHotEvent(existingPosts) {
+  const existingTitles = new Set(
+    (existingPosts || []).map((p) => String((p.title && p.title.vi) || '').toLowerCase())
+  );
+  const existingSlugs = new Set((existingPosts || []).map((p) => String(p.slug || '')));
+
+  // Rotate starting feed by day of year so every day explores a fresh Northern Vietnam angle
+  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
+  const orderedFeeds = [
+    ...NORTHERN_EVENT_FEEDS.slice(dayOfYear % NORTHERN_EVENT_FEEDS.length),
+    ...NORTHERN_EVENT_FEEDS.slice(0, dayOfYear % NORTHERN_EVENT_FEEDS.length)
+  ];
+
+  for (const feed of orderedFeeds) {
+    try {
+      const url = `https://news.google.com/rss/search?q=${encodeURIComponent(feed.query)}&hl=vi&gl=VN&ceid=VN:vi`;
+      const res = await fetch(url, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; DaiichiSEOBot/2.0)' },
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!res.ok) continue;
+      const xml = await res.text();
+      const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+      for (const m of items.slice(0, 12)) {
+        const block = m[1];
+        const rawTitle = (block.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+        const cleanTitle = rawTitle
+          .replace(/<!\[CDATA\[|\]\]>/g, '')
+          .replace(/&amp;/g, '&')
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;/g, "'")
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!cleanTitle || cleanTitle.length < 20) continue;
+        const low = cleanTitle.toLowerCase();
+        if (NEGATIVE_KEYWORDS.some((kw) => low.includes(kw))) continue;
+
+        const parts = cleanTitle.split(' - ');
+        const source = parts.length > 1 ? parts.pop().trim() : 'Tin Du Lịch Việt Nam';
+        const headline = parts.join(' - ').trim();
+        if (headline.length < 18) continue;
+
+        // Strict Northern Vietnam geographic filter: must mention a Northern Vietnam destination and NOT be South/Central-only
+        const hlLow = headline.toLowerCase();
+        const NORTH_MUST = [
+          'miền bắc', 'hà nội', 'hồ gươm', 'phố cổ', 'hạ long', 'quảng ninh', 'yên tử', 'vân đồn', 'cô tô',
+          'cát bà', 'lan hạ', 'hải phòng', 'đồ sơn', 'ninh bình', 'tràng an', 'tam cốc', 'bái đính',
+          'sa pa', 'sapa', 'lào cai', 'fansipan', 'hà giang', 'đồng văn', 'mèo vạc', 'tuyên quang',
+          'mộc châu', 'sơn la', 'tây bắc', 'đông bắc', 'mù cang chải', 'yên bái', 'cao bằng', 'bản giốc',
+          'bắc kạn', 'ba bể', 'điện biên', 'lai châu', 'hòa bình', 'mai châu', 'phú thọ', 'tam đảo',
+          'vĩnh phúc', 'bắc ninh', 'lạng sơn', 'hưng yên', 'nam định', 'thái bình'
+        ];
+        const NON_NORTH = ['tphcm', 'tp.hcm', 'tp hcm', 'sài gòn', 'phú quốc', 'nha trang', 'đà lạt', 'cần thơ', 'miền tây', 'miền nam', 'vũng tàu', 'bình thuận', 'phan thiết', 'quy nhơn', 'đà nẵng', 'hội an', 'huế', 'khánh hòa', 'lâm đồng', 'kiên giang'];
+        if (!NORTH_MUST.some((k) => hlLow.includes(k))) continue;
+        if (NON_NORTH.some((k) => hlLow.includes(k))) continue;
+
+        const candSlug = slugify(headline).slice(0, 68);
+        if (existingSlugs.has(candSlug)) continue;
+        let dup = false;
+        for (const t of existingTitles) {
+          if (t.includes(headline.toLowerCase().slice(0, 28))) {
+            dup = true;
+            break;
+          }
+        }
+        if (dup) continue;
+
+        const inferred = inferNorthernDestination(headline);
+        return {
+          headline,
+          source,
+          region: inferred.region || feed.region,
+          regionLabel: inferred.regionLabel || feed.regionLabel,
+          wikiQuery: inferred.wikiQuery || feed.wikiQuery
+        };
+      }
+    } catch {
+      // try next feed
+    }
+  }
+  return null;
+}
+
+async function downloadFreshNorthernTravelPhoto(wikiQuery, fileSlug, existingPosts) {
+  const usedImgs = new Set((existingPosts || []).map((p) => String(p.image || '')));
+  try {
+    const apiUrl =
+      'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*' +
+      '&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch=' +
+      encodeURIComponent(wikiQuery) +
+      '&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1280';
+    const res = await fetch(apiUrl, {
+      headers: { 'User-Agent': 'DaiichiCruiseTravelGuide/1.0 (https://daiichicruise.vn; marketing@daiichigroup.net)' },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const pages = Object.values((data && data.query && data.query.pages) || {});
+      // Shuffle deterministically by day so we don't pick the same first photo
+      const offset = new Date().getDate() % Math.max(1, pages.length);
+      const rotated = [...pages.slice(offset), ...pages.slice(0, offset)];
+      for (const pg of rotated) {
+        const info = pg && pg.imageinfo && pg.imageinfo[0];
+        if (!info) continue;
+        const mime = String(info.mime || '');
+        if (!mime.includes('jpeg') && !mime.includes('png')) continue;
+        if (!info.width || !info.height || info.width < 900 || info.width <= info.height) continue;
+        const dlUrl = info.thumburl || info.url;
+        if (!dlUrl) continue;
+
+        const imgRes = await fetch(dlUrl, {
+          headers: { 'User-Agent': 'DaiichiCruiseTravelGuide/1.0 (https://daiichicruise.vn)' },
+          signal: AbortSignal.timeout(18000)
+        });
+        if (!imgRes.ok) continue;
+        const ct = String(imgRes.headers.get('content-type') || '');
+        if (!ct.startsWith('image/')) continue;
+        const buf = Buffer.from(await imgRes.arrayBuffer());
+        if (buf.length < 25000 || buf.length > 3500000) continue;
+
+        const ext = ct.includes('png') ? 'png' : 'jpg';
+        const fileName = `event-${fileSlug.slice(0, 48)}.${ext}`;
+        const relPath = `assets/blog/${fileName}`;
+        if (usedImgs.has(relPath)) continue;
+        fs.writeFileSync(path.join(BLOG_IMG_DIR, fileName), buf);
+        console.log(`Downloaded fresh web photo: ${relPath} (${Math.round(buf.length / 1024)} KB)`);
+        return relPath;
+      }
+    }
+  } catch (err) {
+    console.warn('Wikimedia photo fetch fallback:', err.message);
+  }
+  const fallbacks = [
+    'assets/blog/daiichi-luxury-cruise-lan-ha-2026.jpg',
+    'assets/blog/daiichi-luxury-sailing-karst-2026.jpg',
+    'assets/blog/daiichi-luxury-glass-skywalk-2026.jpg',
+    'assets/blog/vinh-lan-ha-cat-ba.jpg',
+    'assets/blog/ninh-binh-trang-an.jpg'
+  ];
+  return fallbacks[new Date().getDate() % fallbacks.length];
+}
+
 async function run() {
   const today = new Date().toISOString().split('T')[0];
 
@@ -857,55 +1041,78 @@ async function run() {
     }
   }
 
-  // If called with --daily flag, fetch live trending travel news from Google News / International Travel Media
+  // If called with --daily flag, hunt today's hottest Northern Vietnam tourism event & download a fresh real photo from the web
   const isDailyCron = process.argv.includes('--daily');
-  if (isDailyCron && !existingPosts.some((p) => p.date === today && p.isAutoDaily)) {
-    const dayIdx = existingPosts.length % TRENDING_TEMPLATES.length;
-    const tpl = TRENDING_TEMPLATES[dayIdx];
-    const style = EDITORIAL_STYLES[existingPosts.length % EDITORIAL_STYLES.length];
-    const liveNews = await fetchLiveTrendingHeadline(tpl.rssQuery);
-    const newsSource = liveNews ? liveNews.source : tpl.defaultSource;
-    const headline = liveNews ? liveNews.headline : tpl.focusEn;
+  if (isDailyCron && !existingPosts.some((p) => p.date === today && (p.isAutoDaily || p.isLiveNorthernEvent))) {
+    const hotEvent = await fetchNorthernVietnamHotEvent(existingPosts);
+    if (hotEvent) {
+      const slug = `${slugify(hotEvent.headline).slice(0, 62)}-${today}`;
+      const freshPhoto = await downloadFreshNorthernTravelPhoto(hotEvent.wikiQuery, slug, existingPosts);
+      const likes = 310 + (existingPosts.length * 19) % 140;
+      const views = 1850 + (existingPosts.length * 73) % 920;
 
-    const slug = `${slugify(tpl.place)}-${today}`;
-    const newPost = {
-      id: 'blog-' + Date.now().toString().slice(-6),
-      slug,
-      date: today,
-      isAutoDaily: true,
-      region: tpl.region,
-      regionLabel: tpl.regionLabel,
-      sourceBadge: `${style.badgeIcon} ${style.badgePrefix} · ${newsSource}`,
-      image: tpl.img,
-      initialLikes: style.likesBase + (existingPosts.length % 19),
-      initialViews: style.viewsBase + (existingPosts.length * 23) % 260,
-      readingTime: style.readTime,
-      title: style.buildTitle(tpl.place),
-      excerpt: style.buildExcerpt(tpl.place, tpl.focusVi, tpl.focusEn, newsSource, headline),
-      keywords: [tpl.place, 'Vịnh Lan Hạ', 'Vịnh Hạ Long', 'Ninh Bình', 'Cát Bà', 'kinh nghiệm du lịch tự túc'],
-      sections: [
-        {
-          h2: `1. Điểm nóng truyền thông & Giá trị thực tế tại ${tpl.place}`,
-          p: `${style.buildExcerpt(tpl.place, tpl.focusVi, tpl.focusEn, newsSource, headline).vi} Khác với những lời quảng cáo chung chung, điều khiến du khách thực sự hài lòng khi đến đây là cảnh quan thiên nhiên nguyên bản, không khí biển đảo trong lành và các hoạt động trải nghiệm trực tiếp như chèo thuyền kayak, tắm biển giữa vịnh hay ngồi thuyền nan xuyên hang nước.`
+      const newPost = {
+        id: 'blog-event-' + Date.now().toString().slice(-6),
+        slug,
+        date: today,
+        isAutoDaily: false,
+        isLiveNorthernEvent: true,
+        region: hotEvent.region,
+        regionLabel: hotEvent.regionLabel,
+        sourceBadge: `🔥 Sự Kiện Du Lịch Miền Bắc · ${hotEvent.source}`,
+        image: freshPhoto,
+        initialLikes: likes,
+        initialViews: views,
+        readingTime: '4 phút đọc',
+        title: {
+          vi: `🔥 Tin Nóng Du Lịch Miền Bắc (${today}): ${hotEvent.headline}`,
+          en: `🔥 Northern Vietnam Travel Spotlight (${today}): ${hotEvent.headline}`,
+          ja: `🔥 ベトナム北部・最新観光ニュース (${today}): ${hotEvent.headline}`,
+          ko: `🔥 베트남 북부 최신 여행 소식 (${today}): ${hotEvent.headline}`,
+          zh: `🔥 越南北部旅游热点速递 (${today}): ${hotEvent.headline}`,
+          fr: `🔥 Actualité Tourisme Nord-Vietnam (${today}) : ${hotEvent.headline}`
         },
-        {
-          h2: '2. Kinh nghiệm thực tế giúp bạn tiết kiệm thời gian & tránh cảnh đông đúc',
-          p: '• Khung giờ đẹp nhất trong ngày: Buổi sáng từ 07:30 – 09:30 (ánh nắng trong trẻo, mặt vịnh êm và mát mẻ) hoặc buổi chiều từ 15:45 – 18:00 (thời điểm săn hoàng hôn trên mặt vịnh).\n• Chuẩn bị trang phục: Nên mang theo đồ bơi, túi chống nước cho điện thoại khi chèo kayak, mũ rộng vành và giày/dép mềm dễ di chuyển khi lên xuống bến tàu hoặc đạp xe.'
+        excerpt: {
+          vi: `✨ Cập nhật từ ${hotEvent.source}: "${hotEvent.headline}". Khám phá ngay điểm nhấn nổi bật của sự kiện du lịch miền Bắc hôm nay cùng gợi ý lịch trình kết hợp nghỉ dưỡng Du thuyền 5★ Vịnh Lan Hạ & xe Limousine Daiichi Travel thuận tiện nhất.`,
+          en: `✨ Highlighted by ${hotEvent.source}: "${hotEvent.headline}". Discover today's top Northern Vietnam travel update and how to seamlessly pair it with a 5-star Lan Ha Bay overnight cruise aboard Daiichi Luxury Cruise.`,
+          ja: `✨ ${hotEvent.source} 発の最新トレンド。ベトナム北部の旬の観光情報と、ハノイ発ダイイチ・ラグジュアリークルーズを組み合わせたおすすめ旅プランをご紹介。`,
+          ko: `✨ ${hotEvent.source} 최신 베트남 북부 여행 소식과 5성급 란하베이 다이이치 크루즈 연계 일정을 확인해 보세요.`,
+          zh: `✨ 来自 ${hotEvent.source} 的越南北部最新旅游动态，以及衔接兰哈湾五星级Daiichi豪华游轮的实用行程建议。`,
+          fr: `✨ Actualité relayée par ${hotEvent.source} : découvrez le temps fort touristique du Nord-Vietnam et nos conseils pour l'associer à une croisière 5★ en baie de Lan Ha.`
         },
-        {
-          h2: '3. Cách kết hợp di chuyển và nghỉ dưỡng hợp lý nhất',
-          p: 'Để không phải lo lắng việc tự tìm bến phà hay đổi nhiều chặng xe, bạn có thể tra cứu trực tiếp giờ xe Limousine cao tốc 5B (Hà Nội / Ninh Bình ⇄ Cát Bà) và các gói Du thuyền ngày VIP 4 hoặc Du thuyền ngủ đêm 5★ Daiichi Luxury ngay trên hệ thống để chủ động hoàn toàn về lịch trình và ngân sách.'
-        }
-      ],
-      faqs: [
-        {
-          q: `Đi ${tpl.place} tự túc cần lưu ý điều gì nhất?`,
-          a: 'Bạn nên kiểm tra dự báo thời tiết trước 2–3 ngày và đặt giữ chỗ trước xe Limousine cũng như tàu tham quan vịnh (đặc biệt vào dịp cuối tuần) để có vị trí ghế đầu và hạng phòng có ban công đẹp nhất.'
-        }
-      ]
-    };
+        keywords: [
+          hotEvent.regionLabel,
+          'sự kiện du lịch miền Bắc',
+          'du lịch Việt Nam 2026 2027',
+          'Vịnh Lan Hạ',
+          'Cát Bà',
+          'Daiichi Luxury Cruise'
+        ],
+        sections: [
+          {
+            h2: `1. Tiêu điểm du lịch miền Bắc hôm nay (${today})`,
+            p: `Theo ghi nhận mới nhất từ ${hotEvent.source}, sự kiện "${hotEvent.headline}" đang thu hút sự quan tâm đặc biệt của cộng đồng yêu xê dịch trong nước và quốc tế. Các hoạt động văn hóa, lễ hội và tuyến điểm du lịch miền Bắc mùa cuối năm 2026 – đầu 2027 đang sôi động hơn bao giờ hết, mang đến nhiều trải nghiệm mới mẻ cho cả gia đình, nhóm bạn và du khách quốc tế.`
+          },
+          {
+            h2: '2. Gợi ý lịch trình kết hợp cực thuận tiện từ Hà Nội',
+            p: '• Từ Phố Cổ Hà Nội, bạn có thể dễ dàng kết hợp tham dự các sự kiện, lễ hội đặc sắc tại miền Bắc (Hà Nội, Ninh Bình, Hạ Long, Hải Phòng, Sa Pa, Hà Giang) cùng kỳ nghỉ dưỡng 2N1Đ hoặc 3N2Đ trên Vịnh Lan Hạ – Cát Bà.\n• Xe Limousine & Bus cao tốc 5B của Daiichi Travel đưa đón tận nơi từ Phố Cổ Hà Nội ra thẳng Bến Sun World Đồng Bài chỉ trong ~2,5 giờ, giúp hành trình liền mạch và tiết kiệm tối đa thời gian.'
+          },
+          {
+            h2: '3. Mẹo đặt dịch vụ sớm để có giá tốt nhất mùa lễ hội',
+            p: 'Vào các dịp lễ hội cuối tuần và cao điểm Giáng sinh – Năm mới, lượng phòng ban công riêng và ghế Limousine thường hết rất nhanh. Du khách nên đặt trước trực tiếp tại daiichicruise.vn hoặc liên hệ Hotline 1900 9070 / WhatsApp +84 96 100 47 09 để giữ hạng phòng đẹp nhất cùng ưu đãi giá gốc từ chủ tàu.'
+          }
+        ],
+        faqs: [
+          {
+            q: 'Có thể kết hợp tham quan các điểm miền Bắc với du thuyền Vịnh Lan Hạ trong cùng 1 chuyến đi không?',
+            a: 'Hoàn toàn được! Hệ thống xe kết nối Hà Nội ⇄ Ninh Bình ⇄ Hải Phòng ⇄ Cát Bà của Daiichi Travel chạy nhiều chuyến mỗi ngày giúp bạn dễ dàng ghép lịch trình liên tuyến cực kỳ linh hoạt.'
+          }
+        ]
+      };
 
-    existingPosts.unshift(newPost);
+      existingPosts.unshift(newPost);
+      console.log(`Published live Northern Vietnam event: "${hotEvent.headline}" (${hotEvent.source})`);
+    }
   }
 
   // Sort newest first

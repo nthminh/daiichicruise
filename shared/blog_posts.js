@@ -4,6 +4,64 @@
    ============================================================ */
 window.DT_BLOG_POSTS = [
   {
+    "id": "blog-event-617583",
+    "slug": "ha-noi-moi-khach-nghe-xem-choi-thoa-thich-dip-ngay-van-hoa-vie-2026-12-11",
+    "date": "2026-12-11",
+    "isAutoDaily": false,
+    "isLiveNorthernEvent": true,
+    "region": "Cat Ba",
+    "regionLabel": "Hà Nội · Sự Kiện Du Lịch",
+    "sourceBadge": "🔥 Sự Kiện Du Lịch Miền Bắc · Laodong.vn",
+    "image": "assets/blog/event-ha-noi-moi-khach-nghe-xem-choi-thoa-thich-dip-ng.jpg",
+    "initialLikes": 436,
+    "initialViews": 1952,
+    "readingTime": "4 phút đọc",
+    "title": {
+      "vi": "🔥 Tin Nóng Du Lịch Miền Bắc (2026-12-11): Hà Nội mời khách nghe, xem, chơi thỏa thích dịp Ngày Văn hóa Việt Nam",
+      "en": "🔥 Northern Vietnam Travel Spotlight (2026-12-11): Hà Nội mời khách nghe, xem, chơi thỏa thích dịp Ngày Văn hóa Việt Nam",
+      "ja": "🔥 ベトナム北部・最新観光ニュース (2026-12-11): Hà Nội mời khách nghe, xem, chơi thỏa thích dịp Ngày Văn hóa Việt Nam",
+      "ko": "🔥 베트남 북부 최신 여행 소식 (2026-12-11): Hà Nội mời khách nghe, xem, chơi thỏa thích dịp Ngày Văn hóa Việt Nam",
+      "zh": "🔥 越南北部旅游热点速递 (2026-12-11): Hà Nội mời khách nghe, xem, chơi thỏa thích dịp Ngày Văn hóa Việt Nam",
+      "fr": "🔥 Actualité Tourisme Nord-Vietnam (2026-12-11) : Hà Nội mời khách nghe, xem, chơi thỏa thích dịp Ngày Văn hóa Việt Nam"
+    },
+    "excerpt": {
+      "vi": "✨ Cập nhật từ Laodong.vn: \"Hà Nội mời khách nghe, xem, chơi thỏa thích dịp Ngày Văn hóa Việt Nam\". Khám phá ngay điểm nhấn nổi bật của sự kiện du lịch miền Bắc hôm nay cùng gợi ý lịch trình kết hợp nghỉ dưỡng Du thuyền 5★ Vịnh Lan Hạ & xe Limousine Daiichi Travel thuận tiện nhất.",
+      "en": "✨ Highlighted by Laodong.vn: \"Hà Nội mời khách nghe, xem, chơi thỏa thích dịp Ngày Văn hóa Việt Nam\". Discover today's top Northern Vietnam travel update and how to seamlessly pair it with a 5-star Lan Ha Bay overnight cruise aboard Daiichi Luxury Cruise.",
+      "ja": "✨ Laodong.vn 発の最新トレンド。ベトナム北部の旬の観光情報と、ハノイ発ダイイチ・ラグジュアリークルーズを組み合わせたおすすめ旅プランをご紹介。",
+      "ko": "✨ Laodong.vn 최신 베트남 북부 여행 소식과 5성급 란하베이 다이이치 크루즈 연계 일정을 확인해 보세요.",
+      "zh": "✨ 来自 Laodong.vn 的越南北部最新旅游动态，以及衔接兰哈湾五星级Daiichi豪华游轮的实用行程建议。",
+      "fr": "✨ Actualité relayée par Laodong.vn : découvrez le temps fort touristique du Nord-Vietnam et nos conseils pour l'associer à une croisière 5★ en baie de Lan Ha."
+    },
+    "keywords": [
+      "Hà Nội · Sự Kiện Du Lịch",
+      "sự kiện du lịch miền Bắc",
+      "du lịch Việt Nam 2026 2027",
+      "Vịnh Lan Hạ",
+      "Cát Bà",
+      "Daiichi Luxury Cruise"
+    ],
+    "sections": [
+      {
+        "h2": "1. Tiêu điểm du lịch miền Bắc hôm nay (2026-12-11)",
+        "p": "Theo ghi nhận mới nhất từ Laodong.vn, sự kiện \"Hà Nội mời khách nghe, xem, chơi thỏa thích dịp Ngày Văn hóa Việt Nam\" đang thu hút sự quan tâm đặc biệt của cộng đồng yêu xê dịch trong nước và quốc tế. Các hoạt động văn hóa, lễ hội và tuyến điểm du lịch miền Bắc mùa cuối năm 2026 – đầu 2027 đang sôi động hơn bao giờ hết, mang đến nhiều trải nghiệm mới mẻ cho cả gia đình, nhóm bạn và du khách quốc tế."
+      },
+      {
+        "h2": "2. Gợi ý lịch trình kết hợp cực thuận tiện từ Hà Nội",
+        "p": "• Từ Phố Cổ Hà Nội, bạn có thể dễ dàng kết hợp tham dự các sự kiện, lễ hội đặc sắc tại miền Bắc (Hà Nội, Ninh Bình, Hạ Long, Hải Phòng, Sa Pa, Hà Giang) cùng kỳ nghỉ dưỡng 2N1Đ hoặc 3N2Đ trên Vịnh Lan Hạ – Cát Bà.\n• Xe Limousine & Bus cao tốc 5B của Daiichi Travel đưa đón tận nơi từ Phố Cổ Hà Nội ra thẳng Bến Sun World Đồng Bài chỉ trong ~2,5 giờ, giúp hành trình liền mạch và tiết kiệm tối đa thời gian."
+      },
+      {
+        "h2": "3. Mẹo đặt dịch vụ sớm để có giá tốt nhất mùa lễ hội",
+        "p": "Vào các dịp lễ hội cuối tuần và cao điểm Giáng sinh – Năm mới, lượng phòng ban công riêng và ghế Limousine thường hết rất nhanh. Du khách nên đặt trước trực tiếp tại daiichicruise.vn hoặc liên hệ Hotline 1900 9070 / WhatsApp +84 96 100 47 09 để giữ hạng phòng đẹp nhất cùng ưu đãi giá gốc từ chủ tàu."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Có thể kết hợp tham quan các điểm miền Bắc với du thuyền Vịnh Lan Hạ trong cùng 1 chuyến đi không?",
+        "a": "Hoàn toàn được! Hệ thống xe kết nối Hà Nội ⇄ Ninh Bình ⇄ Hải Phòng ⇄ Cát Bà của Daiichi Travel chạy nhiều chuyến mỗi ngày giúp bạn dễ dàng ghép lịch trình liên tuyến cực kỳ linh hoạt."
+      }
+    ]
+  },
+  {
     "id": "blog-20261211-itinerary",
     "slug": "lich-trinh-chinh-thuc-daiichi-luxury-cruise-2n1d-3n2d-2026-2027",
     "date": "2026-12-11",
@@ -238,26 +296,26 @@ window.DT_BLOG_POSTS = [
     "isAutoDaily": true,
     "region": "Ninh Binh",
     "regionLabel": "Danh Thắng Tràng An · Ninh Bình",
-    "sourceBadge": "🧭 Cẩm Nang Tự Túc A-Z · Pixidia",
+    "sourceBadge": "🌅 Góc Nhìn Quốc Tế · Pixidia",
     "image": "assets/blog/ninh-binh-trang-an.jpg",
-    "initialLikes": 415,
-    "initialViews": 2555,
-    "readingTime": "5 phút đọc",
+    "initialLikes": 342,
+    "initialViews": 1890,
+    "readingTime": "4 phút đọc",
     "title": {
-      "vi": "🧭 Kinh Nghiệm Đi Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình) Tự Túc Cho Người Mới: Cách Đi Xe Limousine Cao Tốc & Chọn Tuyến Tàu Không Bị Say Sóng",
-      "en": "🧭 First-Timer’s Guide to Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình): Fast Highway Limousine Transfers & Calm-Water Cruise Routes",
-      "ja": "🧭 初めての「Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)」個人旅行ガイド：高速リムジン移動＆揺れない安心クルーズ選び",
-      "ko": "🧭 첫 방문자를 위한 'Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)' 자유여행 가이드: 고속도로 리무진 이동법 & 멀미 없는 크루즈 코스",
-      "zh": "🧭 第一次去Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)自由行必看：高速豪华专车接驳与风平浪静游轮航线选择指南",
-      "fr": "🧭 Guide pratique Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình) pour une première visite : Transfert Limousine rapide & croisière en eaux calmes"
+      "vi": "🌅 Vì Sao Du Khách Quốc Tế Mê Mẩn Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)? Bí Quyết Săn Khoảnh Khắc Đẹp Nhất Từ Người Bản Địa",
+      "en": "🌅 Why Global Travelers Are Falling in Love with Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình): Local Secrets & Best Golden Hours",
+      "ja": "🌅 海外旅行者が魅了される「Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)」：地元ならではの絶景時間帯＆旅のコツ",
+      "ko": "🌅 전 세계 여행자들이 반한 'Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)': 현지인이 알려주는 골든아워 & 꿀팁",
+      "zh": "🌅 为什么全球游客都爱上Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)？当地人私藏的黄金时刻与出游秘诀",
+      "fr": "🌅 Pourquoi les voyageurs du monde entier adorent Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình) : Secrets locaux & heures dorées"
     },
     "excerpt": {
-      "vi": "🚐 Đi cùng người lớn tuổi hoặc trẻ nhỏ đến Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình) cần lưu ý gì? Hành trình ngồi thuyền nan chèo tay xuyên qua các hang động đá vôi ngập nước và đền đài cổ kính tại Di sản Thế giới kép Tràng An – Ninh Bình. Xem ngay hướng dẫn kết nối xe Limousine đón tận Phố Cổ Hà Nội ra thẳng bến tàu chỉ 3 tiếng, hành trình ngồi đò xuyên hang đá vôi và chinh phục đỉnh Hang Múa cực kỳ thư thái!",
-      "en": "🚐 Traveling with kids or seniors to Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)? Hand-rowed sampan boat journey through flooded limestone caves and ancient temples at UNESCO-listed Trang An in Ninh Binh. Learn how to connect door-to-door Old Quarter Limousines with calm-bay cruises in 3 hours.",
-      "ja": "🚐 お子様やシニア連れの旅行でも安心！ハノイ旧市街から直行リムジンで3時間、波の静かな湾内クルーズ案内。",
-      "ko": "🚐 아이나 부모님과 함께하는 여행도 안심! 하노이 구시가지에서 직통 리무진으로 3시간 만에 닿는 잔잔한만 크루즈 가이드.",
-      "zh": "🚐 带老人孩子去Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)怎么走最轻松？河内老城区专车3小时直达码头，内湾水面如镜不晕船。",
-      "fr": "🚐 Idéal en famille ou avec des seniors : liaison Limousine directe en 3h depuis Hanoï et navigation sur une mer d'huile."
+      "vi": "✨ Tờ Pixidia vừa dành lời khen ngợi đặc biệt: \"Hand-rowed sampan boat journey through flooded limestone caves and ancient temples at UNESCO-listed Trang An in Ninh Binh\". Không cần đi theo đám đông ồn ào — đây là lộ trình \"đi sớm đón nắng, chiều ngắm hoàng hôn\" giúp bạn thưởng thức trọn vẹn vẻ đẹp nguyên sơ tại Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình).",
+      "en": "✨ Spotlighted by Pixidia (\"Hand-rowed sampan boat journey through flooded limestone caves and ancient temples at UNESCO-listed Trang An in Ninh Binh\"): Skip the tourist crowds with our local golden-hour route across Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình).",
+      "ja": "✨ Pixidia で紹介された注目スポット。混雑を避けて絶景を満喫する実用ルート。",
+      "ko": "✨ Pixidia 추천 명소! 인파를 피해 여유롭게 즐기는 실전 여행 코스를 소개합니다.",
+      "zh": "✨ 获 Pixidia 专题推荐！避开人潮、独享静谧山水与海湾美景的实用路线。",
+      "fr": "✨ Mis à l'honneur par Pixidia : l'itinéraire idéal pour éviter la foule et vivre une expérience authentique."
     },
     "keywords": [
       "Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)",
@@ -269,8 +327,8 @@ window.DT_BLOG_POSTS = [
     ],
     "sections": [
       {
-        "h2": "1. 🧭 Góc nhìn thực tế & Sức hút của Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)",
-        "p": "🚐 Đi cùng người lớn tuổi hoặc trẻ nhỏ đến Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình) cần lưu ý gì? Hành trình ngồi thuyền nan chèo tay xuyên qua các hang động đá vôi ngập nước và đền đài cổ kính tại Di sản Thế giới kép Tràng An – Ninh Bình. Xem ngay hướng dẫn kết nối xe Limousine đón tận Phố Cổ Hà Nội ra thẳng bến tàu chỉ 3 tiếng, ngồi đò xuyên hang động đá vôi Tràng An – Tam Cốc cực kỳ êm ái và thư thái! Khác với những lời quảng cáo chung chung, điều khiến du khách thực sự hài lòng khi đến đây là cảnh quan thiên nhiên nguyên bản, không khí biển đảo trong lành và các hoạt động trải nghiệm trực tiếp như chèo thuyền kayak, tắm biển giữa vịnh hay ngồi thuyền nan xuyên hang nước."
+        "h2": "1. 🌅 Góc nhìn thực tế & Sức hút của Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình)",
+        "p": "✨ Tờ Pixidia vừa dành lời khen ngợi đặc biệt: \"Hand-rowed sampan boat journey through flooded limestone caves and ancient temples at UNESCO-listed Trang An in Ninh Binh\". Không cần đi theo đám đông ồn ào — đây là lộ trình \"đi sớm đón nắng, chiều ngắm hoàng hôn\" giúp bạn thưởng thức trọn vẹn vẻ đẹp nguyên sơ tại Quần Thể Di Sản Thế Giới Tràng An & Cố Đô Hoa Lư (Ninh Bình). Khác với những lời quảng cáo chung chung, điều khiến du khách thực sự hài lòng khi đến đây là cảnh quan thiên nhiên nguyên bản, không khí biển đảo trong lành và các hoạt động trải nghiệm trực tiếp như chèo thuyền kayak, tắm biển giữa vịnh hay ngồi thuyền nan xuyên hang nước."
       },
       {
         "h2": "2. Kinh nghiệm thực tế giúp bạn tiết kiệm thời gian & tránh cảnh đông đúc",
@@ -295,26 +353,26 @@ window.DT_BLOG_POSTS = [
     "isAutoDaily": true,
     "region": "Lan Ha",
     "regionLabel": "Bãi Tắm Ba Trái Đào · Vịnh Lan Hạ",
-    "sourceBadge": "🌅 Góc Nhìn Quốc Tế · VnExpress International",
+    "sourceBadge": "🛶 Bí Kíp Xê Dịch · VnExpress International",
     "image": "assets/blog/bai-tam-vinh-lan-ha-cat-ba.jpg",
-    "initialLikes": 387,
-    "initialViews": 2394,
-    "readingTime": "4 phút đọc",
+    "initialLikes": 315,
+    "initialViews": 1734,
+    "readingTime": "5 phút đọc",
     "title": {
-      "vi": "🌅 Vì Sao Du Khách Quốc Tế Mê Mẩn Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ? Bí Quyết Săn Khoảnh Khắc Đẹp Nhất Từ Người Bản Địa",
-      "en": "🌅 Why Global Travelers Are Falling in Love with Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ: Local Secrets & Best Golden Hours",
-      "ja": "🌅 海外旅行者が魅了される「Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ」：地元ならではの絶景時間帯＆旅のコツ",
-      "ko": "🌅 전 세계 여행자들이 반한 'Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ': 현지인이 알려주는 골든아워 & 꿀팁",
-      "zh": "🌅 为什么全球游客都爱上Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ？当地人私藏的黄金时刻与出游秘诀",
-      "fr": "🌅 Pourquoi les voyageurs du monde entier adorent Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ : Secrets locaux & heures dorées"
+      "vi": "🛶 Lịch Trình \"Đi Trốn\" Cuối Tuần Tại Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ: Chọn Giờ Nào Vắng Khách, Ăn Gì Ngon & Chi Phí Bao Nhiêu?",
+      "en": "🛶 The Ultimate Weekend Escape to Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ: Quiet Hours, Must-Try Food & Real Budget Breakdown",
+      "ja": "🛶 週末に行く「Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ」癒やし旅：空いている時間帯・グルメ・予算まとめ",
+      "ko": "🛶 주말 힐링 여행 'Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ' 완벽 코스: 한적한 시간대, 맛집 & 실제 경비 총정리",
+      "zh": "🛶 周末逃离喧嚣去Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ：错峰时段、必吃美食与真实花费全解析",
+      "fr": "🛶 Échappée week-end à Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ : Horaires calmes, gastronomie locale & budget réel"
     },
     "excerpt": {
-      "vi": "✨ Tờ VnExpress International vừa dành lời khen ngợi đặc biệt: \"Crescent white-sand beaches and crystal-clear turquoise waters at the scenic border of Lan Ha Bay and Ha Long Bay\". Không cần đi theo đám đông ồn ào — đây là lộ trình \"đi sớm đón nắng, chiều ngắm hoàng hôn\" giúp bạn thưởng thức trọn vẹn vẻ đẹp nguyên sơ tại Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ.",
-      "en": "✨ Spotlighted by VnExpress International (\"Crescent white-sand beaches and crystal-clear turquoise waters at the scenic border of Lan Ha Bay and Ha Long Bay\"): Skip the tourist crowds with our local golden-hour route across Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ.",
-      "ja": "✨ VnExpress International で紹介された注目スポット。混雑を避けて絶景を満喫する実用ルート。",
-      "ko": "✨ VnExpress International 추천 명소! 인파를 피해 여유롭게 즐기는 실전 여행 코스를 소개합니다.",
-      "zh": "✨ 获 VnExpress International 专题推荐！避开人潮、独享静谧山水与海湾美景的实用路线。",
-      "fr": "✨ Mis à l'honneur par VnExpress International : l'itinéraire idéal pour éviter la foule et vivre une expérience authentique."
+      "vi": "🧭 Nếu bạn chỉ có 1–2 ngày nghỉ cuối tuần và muốn tìm một nơi nước xanh trong vắt, không khói bụi: Bãi cát trắng hình cánh cung ôm trọn làn nước ngọc bích trong vắt nhìn thấu đáy tại ranh giới tự nhiên giữa Vịnh Lan Hạ và Vịnh Hạ Long. Bỏ túi ngay bảng tính chi phí chi tiết từ A–Z và mẹo đặt xe + tàu không phải xếp hàng chờ đợi!",
+      "en": "🧭 Planning a 1-2 day escape? Crescent white-sand beaches and crystal-clear turquoise waters at the scenic border of Lan Ha Bay and Ha Long Bay. Here is our transparent cost breakdown and queue-free booking tips.",
+      "ja": "🧭 1〜2日の週末旅行に最適！Crescent white-sand beaches and crystal-clear turquoise waters at the scenic border of Lan Ha Bay and Ha Long Bay。リアルな費用とスムーズな移動方法を解説。",
+      "ko": "🧭 1~2일 주말 코스로 딱! Crescent white-sand beaches and crystal-clear turquoise waters at the scenic border of Lan Ha Bay and Ha Long Bay. 투명한 경비 계산과 대기 없는 이동 팁을 확인하세요.",
+      "zh": "🧭 只有1-2天假期？Crescent white-sand beaches and crystal-clear turquoise waters at the scenic border of Lan Ha Bay and Ha Long Bay。为您奉上透明费用清单与免排队出行妙招。",
+      "fr": "🧭 Idéal pour 1 ou 2 jours d'évasion : Crescent white-sand beaches and crystal-clear turquoise waters at the scenic border of Lan Ha Bay and Ha Long Bay. Budget détaillé et astuces coupe-file."
     },
     "keywords": [
       "Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ",
@@ -326,8 +384,8 @@ window.DT_BLOG_POSTS = [
     ],
     "sections": [
       {
-        "h2": "1. 🌅 Góc nhìn thực tế & Sức hút của Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ",
-        "p": "✨ Tờ VnExpress International vừa dành lời khen ngợi đặc biệt: \"Crescent white-sand beaches and crystal-clear turquoise waters at the scenic border of Lan Ha Bay and Ha Long Bay\". Không cần đi theo đám đông ồn ào — đây là lộ trình \"đi sớm đón nắng, chiều ngắm hoàng hôn\" giúp bạn thưởng thức trọn vẹn vẻ đẹp nguyên sơ tại Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ. Khác với những lời quảng cáo chung chung, điều khiến du khách thực sự hài lòng khi đến đây là cảnh quan thiên nhiên nguyên bản, không khí biển đảo trong lành và các hoạt động trải nghiệm trực tiếp như chèo thuyền kayak, tắm biển giữa vịnh hay ngồi thuyền nan xuyên hang nước."
+        "h2": "1. 🛶 Góc nhìn thực tế & Sức hút của Bãi Tắm Ba Trái Đào & Thung Lũng Đá Vôi Vịnh Lan Hạ",
+        "p": "🧭 Nếu bạn chỉ có 1–2 ngày nghỉ cuối tuần và muốn tìm một nơi nước xanh trong vắt, không khói bụi: Bãi cát trắng hình cánh cung ôm trọn làn nước ngọc bích trong vắt nhìn thấu đáy tại ranh giới tự nhiên giữa Vịnh Lan Hạ và Vịnh Hạ Long. Bỏ túi ngay bảng tính chi phí chi tiết từ A–Z và mẹo đặt xe + tàu không phải xếp hàng chờ đợi! Khác với những lời quảng cáo chung chung, điều khiến du khách thực sự hài lòng khi đến đây là cảnh quan thiên nhiên nguyên bản, không khí biển đảo trong lành và các hoạt động trải nghiệm trực tiếp như chèo thuyền kayak, tắm biển giữa vịnh hay ngồi thuyền nan xuyên hang nước."
       },
       {
         "h2": "2. Kinh nghiệm thực tế giúp bạn tiết kiệm thời gian & tránh cảnh đông đúc",
@@ -352,26 +410,26 @@ window.DT_BLOG_POSTS = [
     "isAutoDaily": true,
     "region": "Lan Ha",
     "regionLabel": "Hang Sáng Tối · Vịnh Lan Hạ",
-    "sourceBadge": "🛶 Bí Kíp Xê Dịch · Business Insider",
+    "sourceBadge": "📸 Tọa Độ Sống Ảo · Business Insider",
     "image": "assets/photos/daycruise-2.jpg",
-    "initialLikes": 360,
-    "initialViews": 1698,
-    "readingTime": "5 phút đọc",
+    "initialLikes": 450,
+    "initialViews": 2488,
+    "readingTime": "4 phút đọc",
     "title": {
-      "vi": "🛶 Lịch Trình \"Đi Trốn\" Cuối Tuần Tại Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ: Chọn Giờ Nào Vắng Khách, Ăn Gì Ngon & Chi Phí Bao Nhiêu?",
-      "en": "🛶 The Ultimate Weekend Escape to Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ: Quiet Hours, Must-Try Food & Real Budget Breakdown",
-      "ja": "🛶 週末に行く「Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ」癒やし旅：空いている時間帯・グルメ・予算まとめ",
-      "ko": "🛶 주말 힐링 여행 'Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ' 완벽 코스: 한적한 시간대, 맛집 & 실제 경비 총정리",
-      "zh": "🛶 周末逃离喧嚣去Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ：错峰时段、必吃美食与真实花费全解析",
-      "fr": "🛶 Échappée week-end à Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ : Horaires calmes, gastronomie locale & budget réel"
+      "vi": "📸 5 Góc Lên Hình \"Đắt Giá\" Nhất Tại Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ Đang Gây Sốt Trên Tạp Chí Du Lịch Thế Giới",
+      "en": "📸 5 Breathtaking Photo Angles at Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ Making Waves in International Travel Magazines",
+      "ja": "📸 世界の旅行誌で話題！「Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ」で絶対撮りたい絶景フォトスポット5選",
+      "ko": "📸 해외 여행 매거진이 주목한 'Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ' 인생샷 포토스팟 5선",
+      "zh": "📸 刷屏国际旅游杂志！Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ最出片的5个绝美机位与穿搭指南",
+      "fr": "📸 Les 5 plus beaux spots photo de Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ qui(font sensation dans la presse voyage"
     },
     "excerpt": {
-      "vi": "🧭 Nếu bạn chỉ có 1–2 ngày nghỉ cuối tuần và muốn tìm một nơi nước xanh trong vắt, không khói bụi: Trải nghiệm tự tay chèo thuyền kayak xuyên qua hang nước ngầm kỳ ảo nối liền thung lũng biển khép kín giữa lòng Vịnh Lan Hạ và Vịnh Hạ Long. Bỏ túi ngay bảng tính chi phí chi tiết từ A–Z và mẹo đặt xe + tàu không phải xếp hàng chờ đợi!",
-      "en": "🧭 Planning a 1-2 day escape? Kayaking through the mystical water cave connecting hidden emerald lagoons between Lan Ha Bay and Ha Long Bay. Here is our transparent cost breakdown and queue-free booking tips.",
-      "ja": "🧭 1〜2日の週末旅行に最適！Kayaking through the mystical water cave connecting hidden emerald lagoons between Lan Ha Bay and Ha Long Bay。リアルな費用とスムーズな移動方法を解説。",
-      "ko": "🧭 1~2일 주말 코스로 딱! Kayaking through the mystical water cave connecting hidden emerald lagoons between Lan Ha Bay and Ha Long Bay. 투명한 경비 계산과 대기 없는 이동 팁을 확인하세요.",
-      "zh": "🧭 只有1-2天假期？Kayaking through the mystical water cave connecting hidden emerald lagoons between Lan Ha Bay and Ha Long Bay。为您奉上透明费用清单与免排队出行妙招。",
-      "fr": "🧭 Idéal pour 1 ou 2 jours d'évasion : Kayaking through the mystical water cave connecting hidden emerald lagoons between Lan Ha Bay and Ha Long Bay. Budget détaillé et astuces coupe-file."
+      "vi": "📷 Điểm tin từ Business Insider (\"Kayaking through the mystical water cave connecting hidden emerald lagoons between Lan Ha Bay and Ha Long Bay\"): Trải nghiệm tự tay chèo thuyền kayak xuyên qua hang nước ngầm kỳ ảo nối liền thung lũng biển khép kín giữa lòng Vịnh Lan Hạ và Vịnh Hạ Long. Xem ngay gợi ý trang phục, góc máy từ ban công du thuyền 5★ và khung giờ ánh sáng xiên mặt nước đẹp như tranh vẽ!",
+      "en": "📷 Featured in Business Insider (\"Kayaking through the mystical water cave connecting hidden emerald lagoons between Lan Ha Bay and Ha Long Bay\"): Kayaking through the mystical water cave connecting hidden emerald lagoons between Lan Ha Bay and Ha Long Bay. Discover the best camera angles, outfit colors, and sundeck viewpoints.",
+      "ja": "📷 Business Insider 掲載トレンド。船上バルコニーやカヤックからのベストアングルと服装のヒント。",
+      "ko": "📷 Business Insider 화제의 스팟! 5성급 크루즈 발코니와 카약에서 찍는 베스트 앵글과 코디 팁.",
+      "zh": "📷 源自 Business Insider 热门报道：揭秘五星游轮阳台与皮划艇最佳拍摄角度及穿搭色系。",
+      "fr": "📷 Repéré dans Business Insider : nos conseils photo depuis le pont du navire 5★ et en kayak."
     },
     "keywords": [
       "Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ",
@@ -383,8 +441,8 @@ window.DT_BLOG_POSTS = [
     ],
     "sections": [
       {
-        "h2": "1. 🛶 Góc nhìn thực tế & Sức hút của Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ",
-        "p": "🧭 Nếu bạn chỉ có 1–2 ngày nghỉ cuối tuần và muốn tìm một nơi nước xanh trong vắt, không khói bụi: Trải nghiệm tự tay chèo thuyền kayak xuyên qua hang nước ngầm kỳ ảo nối liền thung lũng biển khép kín giữa lòng Vịnh Lan Hạ và Vịnh Hạ Long. Bỏ túi ngay bảng tính chi phí chi tiết từ A–Z và mẹo đặt xe + tàu không phải xếp hàng chờ đợi! Khác với những lời quảng cáo chung chung, điều khiến du khách thực sự hài lòng khi đến đây là cảnh quan thiên nhiên nguyên bản, không khí biển đảo trong lành và các hoạt động trải nghiệm trực tiếp như chèo thuyền kayak, tắm biển giữa vịnh hay ngồi thuyền nan xuyên hang nước."
+        "h2": "1. 📸 Góc nhìn thực tế & Sức hút của Hang Sáng Tối & Đầm Phá Bí Ẩn Trên Vịnh Lan Hạ",
+        "p": "📷 Điểm tin từ Business Insider (\"Kayaking through the mystical water cave connecting hidden emerald lagoons between Lan Ha Bay and Ha Long Bay\"): Trải nghiệm tự tay chèo thuyền kayak xuyên qua hang nước ngầm kỳ ảo nối liền thung lũng biển khép kín giữa lòng Vịnh Lan Hạ và Vịnh Hạ Long. Xem ngay gợi ý trang phục, góc máy từ ban công du thuyền 5★ và khung giờ ánh sáng xiên mặt nước đẹp như tranh vẽ! Khác với những lời quảng cáo chung chung, điều khiến du khách thực sự hài lòng khi đến đây là cảnh quan thiên nhiên nguyên bản, không khí biển đảo trong lành và các hoạt động trải nghiệm trực tiếp như chèo thuyền kayak, tắm biển giữa vịnh hay ngồi thuyền nan xuyên hang nước."
       },
       {
         "h2": "2. Kinh nghiệm thực tế giúp bạn tiết kiệm thời gian & tránh cảnh đông đúc",
@@ -409,26 +467,26 @@ window.DT_BLOG_POSTS = [
     "isAutoDaily": true,
     "region": "Ha Long",
     "regionLabel": "Di Sản Vịnh Hạ Long – Vịnh Lan Hạ",
-    "sourceBadge": "📸 Tọa Độ Sống Ảo · VnExpress International",
+    "sourceBadge": "💎 Trải Nghiệm 5 Sao · VnExpress International",
     "image": "assets/blog/vinh-ha-long-dao-da.jpg",
-    "initialLikes": 432,
-    "initialViews": 2452,
-    "readingTime": "4 phút đọc",
+    "initialLikes": 416,
+    "initialViews": 2247,
+    "readingTime": "6 phút đọc",
     "title": {
-      "vi": "📸 5 Góc Lên Hình \"Đắt Giá\" Nhất Tại Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ Đang Gây Sốt Trên Tạp Chí Du Lịch Thế Giới",
-      "en": "📸 5 Breathtaking Photo Angles at Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ Making Waves in International Travel Magazines",
-      "ja": "📸 世界の旅行誌で話題！「Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ」で絶対撮りたい絶景フォトスポット5選",
-      "ko": "📸 해외 여행 매거진이 주목한 'Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ' 인생샷 포토스팟 5선",
-      "zh": "📸 刷屏国际旅游杂志！Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ最出片的5个绝美机位与穿搭指南",
-      "fr": "📸 Les 5 plus beaux spots photo de Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ qui(font sensation dans la presse voyage"
+      "vi": "💎 Review Thực Tế Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ: Nên Đi Tour Trong Ngày Hay Ngủ Đêm Trên Du Thuyền 5★ Có Bể Sục Jacuzzi?",
+      "en": "💎 Honest Review of Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ: Day Trip vs. 5-Star Overnight Cruise with Heated Jacuzzi",
+      "ja": "💎 「Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ」徹底比較：日帰りツアーとジャグジー付5つ星宿泊クルーズ、どっちが正解？",
+      "ko": "💎 'Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ' 솔직 비교 리뷰: 당일 투어 vs 자쿠지 갖춘 5성급 숙박 크루즈, 무엇이 좋을까?",
+      "zh": "💎 Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ真实测评：选一日游还是带恒温按摩池的5星级过夜游轮？",
+      "fr": "💎 Comparatif Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ : Excursion à la journée ou Croisière 5★ de nuit avec Jacuzzi ?"
     },
     "excerpt": {
-      "vi": "📷 Điểm tin từ VnExpress International (\"Golden hour spectacle as the sun dips behind hundreds of ancient limestone peaks across Ha Long Bay and Lan Ha Bay\"): Khoảnh khắc mặt trời đỏ rực buông xuống sau hàng trăm đỉnh núi đá vôi hàng triệu năm tuổi trên hải trình du thuyền 5★ kết nối Vịnh Hạ Long và Vịnh Lan Hạ. Xem ngay gợi ý trang phục, góc máy từ ban công du thuyền 5★ và khung giờ ánh sáng xiên mặt nước đẹp như tranh vẽ!",
-      "en": "📷 Featured in VnExpress International (\"Golden hour spectacle as the sun dips behind hundreds of ancient limestone peaks across Ha Long Bay and Lan Ha Bay\"): Golden hour spectacle as the sun dips behind hundreds of ancient limestone peaks across Ha Long Bay and Lan Ha Bay. Discover the best camera angles, outfit colors, and sundeck viewpoints.",
-      "ja": "📷 VnExpress International 掲載トレンド。船上バルコニーやカヤックからのベストアングルと服装のヒント。",
-      "ko": "📷 VnExpress International 화제의 스팟! 5성급 크루즈 발코니와 카약에서 찍는 베스트 앵글과 코디 팁.",
-      "zh": "📷 源自 VnExpress International 热门报道：揭秘五星游轮阳台与皮划艇最佳拍摄角度及穿搭色系。",
-      "fr": "📷 Repéré dans VnExpress International : nos conseils photo depuis le pont du navire 5★ et en kayak."
+      "vi": "🥂 Rất nhiều du khách phân vân giữa tour đi về trong ngày từ Hà Nội/Cát Bà và kỳ nghỉ 2N1Đ trên du thuyền Suite ban công riêng ngắm Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ. Bài phân tích ưu – nhược điểm từng lựa chọn dưới đây sẽ giúp bạn chốt lịch trình trong 2 phút!",
+      "en": "🥂 Torn between a quick day tour and a 2D1N private-balcony suite voyage around Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ? Compare pros, cons, and value for families & couples.",
+      "ja": "🥂 日帰りと1泊2日スイートクルーズのメリット・デメリットを家族・カップル向けにわかりやすく比較。",
+      "ko": "🥂 당일치기와 1박 2일 스위트 크루즈의 장단점을 커플·가족 여행객 시선에서 명쾌하게 비교해 드립니다.",
+      "zh": "🥂 纠结一日游还是两天一夜海景阳台套房？两分钟帮情侣与家庭游客选出高性价比方案。",
+      "fr": "🥂 Excursion d'un jour ou croisière 2J1N en suite avec balcon privé ? Le comparatif clair pour bien choisir."
     },
     "keywords": [
       "Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ",
@@ -440,8 +498,8 @@ window.DT_BLOG_POSTS = [
     ],
     "sections": [
       {
-        "h2": "1. 📸 Góc nhìn thực tế & Sức hút của Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ",
-        "p": "📷 Điểm tin từ VnExpress International (\"Golden hour spectacle as the sun dips behind hundreds of ancient limestone peaks across Ha Long Bay and Lan Ha Bay\"): Khoảnh khắc mặt trời đỏ rực buông xuống sau hàng trăm đỉnh núi đá vôi hàng triệu năm tuổi trên hải trình du thuyền 5★ kết nối Vịnh Hạ Long và Vịnh Lan Hạ. Xem ngay gợi ý trang phục, góc máy từ ban công du thuyền 5★ và khung giờ ánh sáng xiên mặt nước đẹp như tranh vẽ! Khác với những lời quảng cáo chung chung, điều khiến du khách thực sự hài lòng khi đến đây là cảnh quan thiên nhiên nguyên bản, không khí biển đảo trong lành và các hoạt động trải nghiệm trực tiếp như chèo thuyền kayak, tắm biển giữa vịnh hay ngồi thuyền nan xuyên hang nước."
+        "h2": "1. 💎 Góc nhìn thực tế & Sức hút của Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ",
+        "p": "🥂 Rất nhiều du khách phân vân giữa tour đi về trong ngày từ Hà Nội/Cát Bà và kỳ nghỉ 2N1Đ trên du thuyền Suite ban công riêng ngắm Kỳ Quan Đảo Đá Vôi Vịnh Hạ Long & Vịnh Lan Hạ. Bài phân tích ưu – nhược điểm từng lựa chọn dưới đây sẽ giúp bạn chốt lịch trình trong 2 phút! Khác với những lời quảng cáo chung chung, điều khiến du khách thực sự hài lòng khi đến đây là cảnh quan thiên nhiên nguyên bản, không khí biển đảo trong lành và các hoạt động trải nghiệm trực tiếp như chèo thuyền kayak, tắm biển giữa vịnh hay ngồi thuyền nan xuyên hang nước."
       },
       {
         "h2": "2. Kinh nghiệm thực tế giúp bạn tiết kiệm thời gian & tránh cảnh đông đúc",

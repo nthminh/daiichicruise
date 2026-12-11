@@ -48,6 +48,11 @@ function getSavedAdminAuth() {
 }
 
 const REAL_LANDMARK_GALLERY = [
+  { label: 'Daiichi Luxury 5★ (Flycam Toàn Cảnh)', url: '../assets/blog/daiichi-luxury-cruise-lan-ha-2026.jpg', saveUrl: 'assets/blog/daiichi-luxury-cruise-lan-ha-2026.jpg' },
+  { label: 'Cầu Kính Skywalk Độc Bản', url: '../assets/blog/daiichi-luxury-glass-skywalk-2026.jpg', saveUrl: 'assets/blog/daiichi-luxury-glass-skywalk-2026.jpg' },
+  { label: 'Daiichi Luxury Giữa Vịnh Lan Hạ', url: '../assets/blog/daiichi-luxury-sailing-karst-2026.jpg', saveUrl: 'assets/blog/daiichi-luxury-sailing-karst-2026.jpg' },
+  { label: 'Phòng Honeymoon Suite Lãng Mạn', url: '../assets/blog/daiichi-luxury-honeymoon-suite-2026.jpg', saveUrl: 'assets/blog/daiichi-luxury-honeymoon-suite-2026.jpg' },
+  { label: 'Phòng Suite Đông Dương 5★', url: '../assets/blog/daiichi-luxury-indochine-suite-2026.jpg', saveUrl: 'assets/blog/daiichi-luxury-indochine-suite-2026.jpg' },
   { label: 'Tam Cốc & Hang Múa (Ninh Bình)', url: '../assets/blog/ninh-binh-tam-coc-hang-mua.jpg', saveUrl: 'assets/blog/ninh-binh-tam-coc-hang-mua.jpg' },
   { label: 'Danh thắng Tràng An (Ninh Bình)', url: '../assets/blog/ninh-binh-trang-an.jpg', saveUrl: 'assets/blog/ninh-binh-trang-an.jpg' },
   { label: 'Vịnh Hạ Long (Đảo đá)', url: '../assets/blog/vinh-ha-long-real.jpg', saveUrl: 'assets/blog/vinh-ha-long-real.jpg' },

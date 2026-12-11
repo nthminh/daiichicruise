@@ -4,6 +4,234 @@
    ============================================================ */
 window.DT_BLOG_POSTS = [
   {
+    "id": "blog-20261211-itinerary",
+    "slug": "lich-trinh-chinh-thuc-daiichi-luxury-cruise-2n1d-3n2d-2026-2027",
+    "date": "2026-12-11",
+    "isAutoDaily": false,
+    "region": "Lan Ha",
+    "regionLabel": "Daiichi Luxury Cruise 5★ · Vịnh Lan Hạ",
+    "sourceBadge": "🚢 Cập Nhật Chính Thức 2026–2027 · Daiichi Cruise",
+    "image": "assets/blog/daiichi-luxury-cruise-lan-ha-2026.jpg",
+    "initialLikes": 528,
+    "initialViews": 3420,
+    "readingTime": "6 phút đọc",
+    "title": {
+      "vi": "🚢 Lịch Trình Chính Thức 2026–2027 Du Thuyền 5★ Daiichi Luxury Cruise (2N1Đ & 3N2Đ): Đón Tại Bến Sun World Đồng Bài, Ao Ếch, Hang Sáng Tối & Pháo Hoa Đêm",
+      "en": "🚢 Official 2026–2027 Itinerary — Daiichi Luxury Cruise 5★ (2D1N & 3D2N): Sun World Dong Bai Marina, Frog Pond Kayaking, Dark & Bright Cave & Night Fireworks",
+      "ja": "🚢 【2026–2027最新公式日程】5つ星ダイイチ・ラグジュアリークルーズ（1泊2日・2泊3日）：ドンバイ港発、ランハ湾カヤック＆水上花火",
+      "ko": "🚢 [2026–2027 공식 일정] 5성급 다이이치 럭셔리 크루즈 (1박2일 & 2박3일): 동바이 선착장, 란하베이 카약 & 선상 불꽃놀이",
+      "zh": "🚢 【2026–2027官方最新行程】五星级Daiichi豪华游轮（2天1晚 & 3天2晚）：同拜码头登船、兰哈湾皮划艇、明暗洞与海上烟花",
+      "fr": "🚢 Itinéraire Officiel 2026–2027 — Daiichi Luxury Cruise 5★ (2J1N & 3J2N) : Marina Sun World Dong Bai, Kayak à Frog Pond, Grotte Claire & Sombre et Feux d'Artifice"
+    },
+    "excerpt": {
+      "vi": "✨ Cập nhật lịch trình vận hành chuẩn mới nhất 2026–2027 của siêu du thuyền 5 sao 30 phòng ban công riêng Daiichi Luxury Cruise: đón khách tại Bến Sun World Đồng Bài (Cát Hải), chèo kayak Ao Ếch, bắn pháo hoa 21:30 trên vịnh, đò nan Hang Sáng – Hang Tối và đặc quyền ngày 2 đạp xe Làng cổ Việt Hải & tắm biển Ba Trái Đào cho gói 3N2Đ.",
+      "en": "✨ Discover the newly updated 2026–2027 official itinerary aboard our 30-suite 5-star Daiichi Luxury Cruise: seamless boarding at Sun World Dong Bai Marina, Frog Pond kayaking, sunset party, 21:30 bay fireworks, Dark & Bright Cave bamboo boat, plus Viet Hai Village cycling & Ba Trai Dao Beach on the 3D2N voyage.",
+      "ja": "✨ 全30室プライベートバルコニー付き5つ星客船の最新2026–2027公式スケジュール。サンワールド・ドンバイ港発着、カヤック、21:30水上花火、2泊3日限定のベトハイ村サイクリングまで完全ガイド。",
+      "ko": "✨ 전 객실 발코니 30개 스위트 5성급 다이이치 럭셔리 크루즈의 2026–2027 최신 공식 일정. 동바이 마리나 승선, 카약, 밤 9시 30분 불꽃놀이, 2박3일 전용 비엣하이 마을 투어까지 한눈에 확인하세요.",
+      "zh": "✨ 30间全阳台套房五星级Daiichi豪华游轮2026–2027官方最新行程：太阳世界同拜码头快速登船、蛙池皮划艇、21:30海上烟花、明暗洞竹筏，以及3天2晚专属越海古村骑行与三桃海滩。",
+      "fr": "✨ Découvrez le programme officiel 2026–2027 du Daiichi Luxury Cruise 5★ (30 suites avec balcon) : embarquement à Sun World Dong Bai Marina, kayak à Ao Ech, feux d'artifice à 21h30, barque à la Grotte Claire & Sombre et village de Viet Hai (3J2N)."
+    },
+    "keywords": [
+      "Daiichi Luxury Cruise itinerary 2026 2027",
+      "lịch trình du thuyền Daiichi Luxury Cruise 2N1Đ 3N2Đ",
+      "Sun World Dong Bai Marina",
+      "Lan Ha Bay 5 star cruise",
+      "Hang Sáng Hang Tối",
+      "Ao Ếch Frog Pond"
+    ],
+    "sections": [
+      {
+        "h2": "1. Cảng đón khách mới chuẩn 5★: Bến Sun World Đồng Bài (Cát Hải)",
+        "p": "Từ mùa vận hành 2026–2027, toàn bộ hải trình của Daiichi Luxury Cruise 5★ chính thức đón và trả khách tại Bến Sun World Đồng Bài (xã Đồng Bài, Cát Hải, Hải Phòng). Vị trí ngay cửa ngõ cao tốc Hà Nội – Hải Phòng giúp du khách rút ngắn thời gian di chuyển chỉ còn ~2 giờ 30 phút từ Phố Cổ Hà Nội (đón tận khách sạn 07:45–08:30 bằng xe Bus/Limousine Daiichi), làm thủ tục check-in từ 11:30–12:00 và lên tàu bằng ca nô trung chuyển cao tốc êm ái.",
+        "image": "assets/blog/daiichi-luxury-glass-skywalk-2026.jpg"
+      },
+      {
+        "h2": "2. Lịch trình chuẩn 2 Ngày 1 Đêm (2D1N) — Trọn vẹn tinh hoa Vịnh Lan Hạ",
+        "p": "• Ngày 1 (12:00 – 22:00): Lên tàu thưởng thức đồ uống chào mừng, nhận phòng ban công riêng & dùng bữa trưa sang trọng trong lúc tàu lướt qua hàng trăm đảo đá vôi kỳ vĩ.\n• 15:00 – 17:00: Chèo thuyền kayak và bơi lội giữa làn nước xanh ngọc tại khu vực Ao Ếch (Frog Pond) yên bình, tách biệt hoàn toàn đám đông.\n• 17:30 – 19:00: Tiệc hoàng hôn (Sunset Party) kèm hoa quả, trà chiều và lớp học nấu món Việt trên boong tàu.\n• 19:15 – 22:00: Tiệc tối Fine-Dining kết hợp biểu diễn nhạc truyền thống, câu mực đêm và màn bắn pháo hoa rực rỡ trên vịnh lúc 21:30.\n• Ngày 2 (06:00 – 11:30): Tập Thái Cực Quyền đón bình minh, ăn sáng nhẹ, ngồi đò nan người dân địa phương chèo tay xuyên qua Hang Sáng – Hang Tối (Dark & Bright Cave). 09:30 trả phòng, thưởng thức bữa trưa sớm (Brunch) và cập bến Sun World Đồng Bài lúc 11:30 (xe đưa về Phố Cổ Hà Nội khoảng 15:00–15:30)."
+      },
+      {
+        "h2": "3. Đặc quyền hải trình 3 Ngày 2 Đêm (3D2N) — Khám phá Làng cổ Việt Hải & Ba Trái Đào",
+        "p": "Với du khách chọn gói 3N2Đ, toàn bộ Ngày 2 sẽ là hành trình khám phá sâu vào lõi Vườn Quốc gia Cát Bà bằng tàu chuyển tải riêng: đạp xe (hoặc đi xe điện) xuyên rừng qua Làng cổ Việt Hải trăm năm tuổi, trải nghiệm massage cá suối tự nhiên, dùng bữa trưa hải sản trên vịnh và thỏa sức chèo kayak, tắm biển tại bãi cát trắng mịn hoang sơ Ba Trái Đào (Three Peaches Beach) trước khi quay lại du thuyền 5★ nghỉ đêm thứ hai.",
+        "image": "assets/blog/daiichi-luxury-indochine-suite-2026.jpg"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Giá vé Daiichi Luxury Cruise đã bao gồm xe đưa đón từ Hà Nội chưa?",
+        "a": "Daiichi cung cấp linh hoạt 2 gói: Phương án A (khách tự di chuyển tới Bến Sun World Đồng Bài trước 11:30) và Phương án B (trọn gói xe Bus/Limousine 2 chiều đón trả tận khách sạn Phố Cổ Hà Nội). Tất cả các gói đều đã bao gồm đầy đủ bữa ăn cao cấp, vé tham quan vịnh, kayak, đò nan và hoạt động trên tàu."
+      },
+      {
+        "q": "Du thuyền có phục vụ đồ ăn chay, không gluten hoặc trang trí kỷ niệm miễn phí không?",
+        "a": "Có! Nhà bếp 5★ trên tàu phục vụ miễn phí thực đơn chay (Vegetarian/Vegan), không gluten, không hải sản và hỗ trợ set up hoa hồng, bánh sinh nhật/tuần trăng mật miễn phí khi khách báo trước."
+      }
+    ]
+  },
+  {
+    "id": "blog-20261210-ota-channels",
+    "slug": "kenh-dat-ve-chinh-thuc-daiichi-cruise-ota-va-dat-truc-tiep-2026-2027",
+    "date": "2026-12-10",
+    "isAutoDaily": false,
+    "region": "Lan Ha",
+    "regionLabel": "Hệ Thống Đối Tác Toàn Cầu · Daiichi Cruise",
+    "sourceBadge": "🌐 Cập Nhật Hệ Thống OTA 2026–2027 · Daiichi Group",
+    "image": "assets/blog/daiichi-luxury-sailing-karst-2026.jpg",
+    "initialLikes": 462,
+    "initialViews": 2890,
+    "readingTime": "5 phút đọc",
+    "title": {
+      "vi": "🌐 Daiichi Luxury & Boutique Cruise Chính Thức Phủ Sóng Toàn Cầu Trên Booking.com, GetYourGuide, Agoda, Klook, Viator & Mở Rộng Sang Thị Trường Nhật Bản",
+      "en": "🌐 Official Booking Guide 2026–2027: Daiichi Luxury & Boutique Cruise Now Verified on Booking.com, GetYourGuide, Agoda, Klook, Viator & Direct Best-Rate Perks",
+      "ja": "🌐 【公式予約ガイド】ダイイチ・クルーズがBooking.com・GetYourGuide・Agoda・Klook・Viatorで公式販売開始！直販ベストレート特典もご紹介",
+      "ko": "🌐 [공식 예약 가이드] 다이이치 크루즈 — Booking.com, GetYourGuide, Agoda, Klook, Viator 공식 입점 및 공식 홈페이지 최저가 혜택",
+      "zh": "🌐 【官方预订指南】Daiichi游轮正式上线Booking.com、GetYourGuide、Agoda、Klook与Viator，官网直订享最低价与专属礼遇",
+      "fr": "🌐 Guide de Réservation Officiel 2026–2027 : Daiichi Cruise vérifié sur Booking.com, GetYourGuide, Agoda, Klook, Viator et Avantages Réservation Directe"
+    },
+    "excerpt": {
+      "vi": "🌍 Tin vui từ Daiichi Group: Cả 2 du thuyền Daiichi Luxury Cruise 5★ (30 cabin) và Daiichi Boutique Cruise 4★ (7 cabin) đã hoàn tất đồng bộ lịch phòng trực tuyến 2026–2027 trên toàn bộ các nền tảng OTA hàng đầu thế giới và hệ thống đặt trực tiếp không qua trung gian tại daiichicruise.vn.",
+      "en": "🌍 Major milestone from Daiichi Group: Both Daiichi Luxury Cruise 5★ (30 suites) and Daiichi Boutique Cruise 4★ (7 cabins) are now live with real-time 2026–2027 inventory across Booking.com, GetYourGuide, Agoda, Klook, Viator, and Hotelbeds — alongside direct best-rate booking at daiichicruise.vn.",
+      "ja": "🌍 ダイイチ・ラグジュアリー5★＆ブティック4★が世界の主要OTAとリアルタイム在庫連携完了。公式サイト直販ならではの特典や日本語サポート体制もご案内します。",
+      "ko": "🌍 다이이치 럭셔리 5★ 및 부티크 4★ 크루즈가 글로벌 주요 OTA에 실시간 객실 연동 완료! 공식 사이트 직거래만의 특별한 혜택도 확인하세요.",
+      "zh": "🌍 Daiichi五星豪华与四星精品游轮已全面接入全球主流OTA实时房态，并通过官网daiichicruise.vn提供零佣金直订与24/7多语种礼宾服务。",
+      "fr": "🌍 Nos deux navires Daiichi Luxury 5★ et Boutique 4★ sont désormais synchronisés en temps réel sur les plus grandes plateformes mondiales, avec garantie du meilleur tarif en direct."
+    },
+    "keywords": [
+      "Daiichi Luxury Cruise Booking.com",
+      "Daiichi Cruise GetYourGuide",
+      "Daiichi Luxury Cruise Agoda Klook Viator",
+      "đặt du thuyền Daiichi chính hãng",
+      "Daiichi Group Vietnam Japan"
+    ],
+    "sections": [
+      {
+        "h2": "1. Hệ sinh thái đặt chỗ chính thức toàn cầu của Daiichi Cruise",
+        "p": "Nhằm giúp du khách quốc tế từ Châu Âu, Mỹ, Úc, Nhật Bản, Hàn Quốc và Việt Nam dễ dàng tra cứu lịch trống tức thì 24/7, Daiichi Group đã hoàn tất kết nối quản lý kênh (Channel Manager STAAH) trực tiếp tới hệ thống các đối tác OTA uy tín nhất thế giới:\n• Booking.com & Agoda (bao gồm ưu đãi thành viên Genius / Agoda VIP & Jingle Deals).\n• GetYourGuide & Viator / Tripadvisor (mở bán trọn gói cả tàu 5★ Luxury và tàu gỗ 4★ Boutique hàng ngày suốt 2026–2027).\n• Klook & Hotelbeds (phục vụ khách Châu Á và mạng lưới đại lý B2B toàn cầu) cùng lộ trình mở rộng sang thị trường Nhật Bản.",
+        "image": "assets/blog/daiichi-luxury-cruise-lan-ha-2026.jpg"
+      },
+      {
+        "h2": "2. Vì sao đặt trực tiếp tại daiichicruise.vn luôn có đặc quyền tốt nhất?",
+        "p": "Là đơn vị chủ tàu và trực tiếp sở hữu đội xe Limousine / Bus cao tốc riêng (Daiichi Travel), khi đặt trực tiếp qua website chính thức daiichicruise.vn hoặc hotline/WhatsApp chính chủ, du khách nhận ngay:\n• Đảm bảo giá gốc chủ tàu (Best Rate Guarantee) và xác nhận số phòng ngay lập tức.\n• Miễn phí hỗ trợ đổi ngày linh hoạt, ưu tiên chọn tầng cao / phòng nối liền (Connecting Family Suite).\n• Hỗ trợ đa ngôn ngữ 24/7 (Tiếng Việt, Anh, Nhật, Hàn, Trung, Pháp) qua WhatsApp, Zalo và Email sales@daiichicruise.vn."
+      },
+      {
+        "h2": "3. Cổng hợp tác Đại lý Du lịch, DMC & Đoàn MICE (B2B Portal)",
+        "p": "Bên cạnh khách lẻ, Daiichi Cruise cũng vừa ra mắt Cổng Đại lý B2B chính thức tại daiichicruise.vn/b2b — cung cấp trực tiếp bảng giá Net TA 2026–2027, chính sách thuê nguyên tàu 30 phòng tổ chức Gala Dinner / MICE và chương trình khảo sát tàu (FAM Trip) cho các công ty lữ hành trong và ngoài nước."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Tôi đã đặt vé qua Booking.com, GetYourGuide, Agoda hoặc Klook thì xác nhận xe đón như thế nào?",
+        "a": "Sau khi đặt trên bất kỳ OTA nào, hệ thống tự động của Daiichi sẽ gửi email xác nhận cùng hướng dẫn đón khách chi tiết. Bạn chỉ cần nhắn mã đặt chỗ + tên khách sạn tại Hà Nội qua WhatsApp (+84 96 100 47 09) hoặc email sales@daiichicruise.vn để đội ngũ điều hành sắp xếp xe đón tận nơi."
+      }
+    ]
+  },
+  {
+    "id": "blog-20261209-skywalk-suites",
+    "slug": "review-30-phong-suite-ban-cong-rieng-va-cau-kinh-skywalk-daiichi-luxury-cruise",
+    "date": "2026-12-09",
+    "isAutoDaily": false,
+    "region": "Lan Ha",
+    "regionLabel": "Không Gian 5★ · Cầu Kính Skywalk",
+    "sourceBadge": "💎 Khám Phá Thiết Kế 5★ · Daiichi Luxury",
+    "image": "assets/blog/daiichi-luxury-glass-skywalk-2026.jpg",
+    "initialLikes": 495,
+    "initialViews": 3180,
+    "readingTime": "5 phút đọc",
+    "title": {
+      "vi": "💎 Review Thực Tế Daiichi Luxury Cruise 5★: Cầu Kính Skywalk Độc Bản Vươn Ra Biển & 30 Phòng Suite Ban Công Riêng Chuẩn Đông Dương",
+      "en": "💎 Inside Daiichi Luxury Cruise 5★: The Iconic Ocean Glass Skywalk & 30 Indochine Private-Balcony Suites in Lan Ha Bay",
+      "ja": "💎 【船内レポ】ダイイチ・ラグジュアリー5★：海に突き出すガラスのスカイウォーク＆インドシナ様式バルコニー付き全30スイート",
+      "ko": "💎 [선내 리뷰] 다이이치 럭셔리 크루즈 5★: 바다 위 유리 스카이워크 & 전 객실 발코니 인도차이나 스위트 30실",
+      "zh": "💎 【实拍测评】Daiichi五星豪华游轮：海上悬空玻璃天空步道与30间法式印支风私家阳台套房",
+      "fr": "💎 À Bord du Daiichi Luxury Cruise 5★ : Passerelle en Verre Skywalk au-dessus de l'Eau et 30 Suites Indochine avec Balcon Privé"
+    },
+    "excerpt": {
+      "vi": "📸 Chiêm ngưỡng loạt ảnh thực tế sắc nét nhất của Daiichi Luxury Cruise 5★: cầu kính Skywalk check-in độc bản trên Vịnh Lan Hạ, bể sục Jacuzzi bốn mùa, phòng ngủ gỗ tự nhiên sang trọng và set up tuần trăng mật lãng mạn miễn phí.",
+      "en": "📸 Step inside Daiichi Luxury Cruise 5★ through real photography: our signature cantilevered Glass Skywalk overhanging emerald Lan Ha Bay, heated four-season Jacuzzi, warm hardwood Indochine suites, and complimentary honeymoon styling.",
+      "ja": "📸 ランハ湾のエメラルドグリーンの海上に突き出す象徴的なガラスのスカイウォーク、温水ジャグジー、温もりある木目調のスイートルームを実写写真でご紹介。",
+      "ko": "📸 에메랄드빛 란하베이 위로 뻗은 시그니처 유리 스카이워크, 사계절 온수 자쿠지, 원목 인테리어 스위트룸을 실제 사진으로 만나보세요.",
+      "zh": "📸 高清实拍带你走进Daiichi五星豪华游轮：兰哈湾标志性海上玻璃步道、四季恒温按摩池、实木印支风套房及免费蜜月布置。",
+      "fr": "📸 Visite en images réelles du Daiichi Luxury Cruise 5★ : passerelle en verre Skywalk, jacuzzi chauffé quatre saisons, suites en bois noble et décoration lune de miel offerte."
+    },
+    "keywords": [
+      "Daiichi Luxury Cruise Glass Skywalk",
+      "cầu kính du thuyền vịnh Lan Hạ",
+      "phòng suite ban công riêng du thuyền 5 sao",
+      "honeymoon cruise Lan Ha Bay"
+    ],
+    "sections": [
+      {
+        "h2": "1. Cầu kính Skywalk mũi tàu — Biểu tượng check-in giữa Vịnh Lan Hạ",
+        "p": "Điểm nhấn kiến trúc khiến du khách ấn tượng ngay từ cái nhìn đầu tiên trên Daiichi Luxury Cruise 5★ chính là cây cầu kính cường lực Skywalk vươn dài ra phía trước mũi tàu. Đứng trên mặt kính trong suốt nhìn thẳng xuống làn nước xanh ngọc bích giữa lòng di sản, bạn sẽ sở hữu những khung hình hoàng hôn và bình minh độc bản không thể tìm thấy trên các tàu thông thường."
+      },
+      {
+        "h2": "2. 100% phòng Suite có ban công riêng, bồn tắm & nội thất gỗ Đông Dương",
+        "p": "Toàn bộ 30 phòng nghỉ trên tàu (từ Junior/Senior Suite 30m², Triple Suite 3 khách, Family Suite 4 khách đến Royal Comfort / President Suite) đều sở hữu cửa kính kịch trần hướng biển, ban công riêng ngắm vịnh, sàn gỗ tự nhiên ấm cúng, bồn tắm riêng và tranh sơn mài Đông Dương tinh tế. Đặc biệt, các cặp đôi đi tuần trăng mật hoặc kỷ niệm ngày cưới được tàu hỗ trợ miễn phí trang trí thiên nga, cánh hoa hồng và rượu vang chào mừng.",
+        "image": "assets/blog/daiichi-luxury-honeymoon-suite-2026.jpg"
+      },
+      {
+        "h2": "3. Bể sục Jacuzzi 4 mùa, Nhà hàng Fine-Dining & Sundeck 360°",
+        "p": "Trên boong thượng rộng thoáng là khu vực bể sục Jacuzzi nước ấm 4 mùa hướng thẳng ra núi đá vôi, quầy Sky Bar phục vụ cocktail hoàng hôn và sân khấu tổ chức tiệc Gala Dinner riêng cho các đoàn công ty lên tới 70–90 khách."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Gia đình có trẻ nhỏ hoặc nhóm 3–4 người nên chọn hạng phòng nào?",
+        "a": "Daiichi Luxury Cruise có sẵn hạng phòng Triple Suite (3 người lớn) và Family Suite (4 khách rộng rãi) cùng các cặp phòng thông nhau (Connecting Room) rất tiện lợi và an toàn cho gia đình có trẻ nhỏ."
+      }
+    ]
+  },
+  {
+    "id": "blog-20261208-hanoi-transfer",
+    "slug": "huong-dan-di-chuyen-ha-noi-ben-sun-world-dong-bai-di-daiichi-cruise-2026",
+    "date": "2026-12-08",
+    "isAutoDaily": false,
+    "region": "Cat Ba",
+    "regionLabel": "Hướng Dẫn Di Chuyển · Hà Nội ⇄ Cát Bà",
+    "sourceBadge": "🚐 Hướng Dẫn Chính Chủ · Daiichi Travel",
+    "image": "assets/blog/daiichi-luxury-honeymoon-suite-2026.jpg",
+    "initialLikes": 398,
+    "initialViews": 2610,
+    "readingTime": "4 phút đọc",
+    "title": {
+      "vi": "🚐 Hướng Dẫn Chi Tiết Cách Đi Từ Phố Cổ Hà Nội Ra Bến Sun World Đồng Bài Lên Du Thuyền Daiichi Cruise (Cập Nhật 2026–2027)",
+      "en": "🚐 Complete 2026–2027 Transfer Guide: Hanoi Old Quarter to Sun World Dong Bai Marina for Daiichi Luxury Cruise",
+      "ja": "🚐 【2026–2027アクセス完全版】ハノイ旧市街からドンバイ港（ダイイチ・クルーズ乗船場）への送迎・移動ガイド",
+      "ko": "🚐 [2026–2027 이동 가이드] 하노이 구시가지에서 다이이치 크루즈 동바이 선착장까지 가장 편하게 가는 법",
+      "zh": "🚐 【2026–2027交通指南】河内老城区至太阳世界同拜码头（Daiichi游轮登船口）专车接驳全攻略",
+      "fr": "🚐 Guide de Transfert 2026–2027 : Du Vieux Quartier de Hanoï à la Marina Sun World Dong Bai (Daiichi Cruise)"
+    },
+    "excerpt": {
+      "vi": "🗺️ Giải đáp mọi thắc mắc về giờ đón khách tại Phố Cổ Hà Nội (07:45–08:30), thời gian đi cao tốc 5B, địa chỉ chính xác Bến Sun World Đồng Bài và cách chọn gói đã bao gồm trung chuyển 2 chiều nhanh gọn nhất.",
+      "en": "🗺️ Everything you need to know about Hanoi Old Quarter hotel pickup (07:45–08:30), the 2.5-hour Highway 5B route, exact Sun World Dong Bai Marina boarding point, and round-trip Limousine vs. self-transfer options.",
+      "ja": "🗺️ ハノイ旧市街ホテルお迎え時間（07:45–08:30）、高速5B号線での所要時間、ドンバイ港チェックイン手順を分かりやすく解説。",
+      "ko": "🗺️ 하노이 구시가지 호텔 픽업 시간(07:45~08:30), 5B 고속도로 소요 시간, 동바이 선착장 탑승 절차를 한눈에 정리했습니다.",
+      "zh": "🗺️ 详尽解答河内老城区酒店接载时间（07:45–08:30）、5B高速车程、同拜码头精确地址及往返豪华接驳车预订方式。",
+      "fr": "🗺️ Horaires de prise en charge à Hanoï (07h45–08h30), trajet autoroute 5B en 2h30, point d'embarquement Sun World Dong Bai Marina et options de transfert aller-retour."
+    },
+    "keywords": [
+      "Hanoi to Sun World Dong Bai Marina",
+      "xe đón đi du thuyền Daiichi Cruise",
+      "cách đi bến Đồng Bài Cát Hải",
+      "Daiichi Travel Limousine Hanoi Cat Ba"
+    ],
+    "sections": [
+      {
+        "h2": "1. Khung giờ đón trả chuẩn từ Phố Cổ Hà Nội (Phương án B — Trọn gói xe 2 chiều)",
+        "p": "• Chiều đi (Hà Nội → Bến Sun World Đồng Bài): Xe Bus / Limousine Daiichi đón tận cửa các khách sạn trong khu vực Phố Cổ Hà Nội hoặc tại văn phòng 172 Trần Quang Khải trong khung giờ 07:45 – 08:30 sáng. Xe chạy thẳng cao tốc 5B Hà Nội – Hải Phòng, nghỉ dừng chân ngắn 15 phút và có mặt tại Bến Sun World Đồng Bài khoảng 11:15 – 11:30.\n• Chiều về (Bến Sun World Đồng Bài → Hà Nội): Tàu cập bến lúc 11:30 trưa ngày hôm sau, xe Daiichi đón ngay tại cổng bến lúc 11:45 – 12:00 và đưa du khách về tới Phố Cổ Hà Nội khoảng 15:00 – 15:30.",
+        "image": "assets/blog/daiichi-luxury-indochine-suite-2026.jpg"
+      },
+      {
+        "h2": "2. Khách tự túc di chuyển đến Bến tàu (Phương án A)",
+        "p": "Nếu bạn đang lưu trú tại Hải Phòng, Ninh Bình, Hạ Long hoặc đi xe riêng, chỉ cần di chuyển thẳng tới Cảng tàu khách Sun World Đồng Bài (xã Đồng Bài, huyện Cát Hải, Hải Phòng) trước 11:30 sáng. Đội ngũ nhân viên mặc đồng phục Daiichi Cruise sẽ đón bạn tại nhà chờ và hướng dẫn làm thủ tục lên tàu nhanh chóng. Bãi gửi xe ô tô qua đêm luôn sẵn sàng ngay sát bến."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Tôi ở khách sạn ngoài khu vực Phố Cổ Hà Nội (ví dụ Tây Hồ, Cầu Giấy) có được đón không?",
+        "a": "Quý khách có thể hẹn điểm đón thuận tiện tại văn phòng trung tâm Daiichi Travel (172 Trần Quang Khải, Hoàn Kiếm) lúc 07:45 hoặc đặt dịch vụ xe riêng (Private Car/Limousine) đón tận cửa khách sạn Tây Hồ / sân bay Nội Bài với chi phí ưu đãi."
+      }
+    ]
+  },
+  {
     "id": "blog-341740",
     "slug": "quan-the-di-san-the-gioi-trang-an-co-do-hoa-lu-ninh-binh-2026-10-30",
     "date": "2026-10-30",

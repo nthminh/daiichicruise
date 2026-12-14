@@ -83,6 +83,21 @@
       "permanent": true
     },
     {
+      "source": "/tau-cao-toc-daiichi-hai-phong-cat-ba",
+      "destination": "/vi/tau-cao-toc-daiichi-hai-phong-cat-ba",
+      "permanent": true
+    },
+    {
+      "source": "/bang-gia-xe-daiichi-di-cat-ba",
+      "destination": "/vi/bang-gia-xe-daiichi-di-cat-ba",
+      "permanent": true
+    },
+    {
+      "source": "/gia-ve-tau-cao-toc-daiichi-cat-ba",
+      "destination": "/vi/gia-ve-tau-cao-toc-daiichi-cat-ba",
+      "permanent": true
+    },
+    {
       "source": "/fr/cruise/:slug*",
       "destination": "/fr/croisiere-nuit-lan-ha",
       "permanent": true

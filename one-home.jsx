@@ -6895,15 +6895,15 @@ function YouTubeVideoShowcaseSection() {
       )
     },
     {
-      id: 'w6S8cpRGI8o',
-      tag: LV('Phòng VIP', 'Royal Suite', 'ロイヤルスイート', '로얄 스위트', '皇家套房', 'Suite Royale'),
+      id: 'OZcEfVp906s',
+      tag: LV('Hậu Trường 5★', 'Behind the Scenes', '建造ストーリー', '탄생 스토리', '匠心打造', 'Coulisses 5★'),
       title: LV(
-        'Khám Phá Phòng Royal Suite | Ban Công Riêng Nhìn Thẳng Vịnh Lan Hạ',
-        'Inside the Royal Suite | Private Sea-View Balcony on Lan Ha Bay',
-        'ロイヤルスイート客室ツアー｜ランハ湾を一望する専用バルコニー',
-        '로얄 스위트 룸 투어 | 란하베이 오션뷰 프라이빗 발코니',
-        '探索皇家套房 | 兰夏湾全景私人阳台',
-        'Découvrez la Royal Suite | Balcon Privé Vue Baie de Lan Ha'
+        'Hành Trình Kiến Tạo Siêu Du Thuyền 5 Sao Daiichi Luxury Cruise | Vịnh Lan Hạ - Cát Bà',
+        'Making of Daiichi Luxury Cruise 5★ | Brand-New Superyacht in Lan Ha Bay',
+        '5つ星 Daiichi Luxury Cruise 誕生ストーリー｜ランハ湾',
+        '5성급 Daiichi Luxury Cruise 탄생 스토리 | 란하베이 · 깟바',
+        '匠心打造 5星级 Daiichi Luxury 超级游轮 | 兰夏湾',
+        'Les Coulisses de Daiichi Luxury Cruise 5★ | Baie de Lan Ha'
       )
     },
     {

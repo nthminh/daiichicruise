@@ -6879,6 +6879,242 @@ function OceanRipplingWaves() {
   );
 }
 
+function YouTubeVideoShowcaseSection() {
+  const [activeVid, setActiveVid] = useState(null);
+  const videos = [
+    {
+      id: '447LOCkP_ew',
+      tag: LV('Nổi bật 5★', 'Featured 5★', '注目 5★', '추천 5★', '精选 5★', 'À la une 5★'),
+      title: LV(
+        'Hello Vietnam — Hello Vịnh Lan Hạ — Daiichi Luxury Cruise 5★',
+        'Hello Vietnam — Hello Lan Ha Bay — Daiichi Luxury Cruise 5★',
+        'ハロー・ベトナム — ランハ湾 5つ星 Daiichi Luxury Cruise',
+        '헬로 베트남 — 란하베이 5성급 Daiichi Luxury Cruise',
+        '你好越南 — 兰夏湾五星级 Daiichi Luxury 游轮',
+        'Hello Vietnam — Baie de Lan Ha — Daiichi Luxury Cruise 5★'
+      )
+    },
+    {
+      id: 'w6S8cpRGI8o',
+      tag: LV('Phòng VIP', 'Royal Suite', 'ロイヤルスイート', '로얄 스위트', '皇家套房', 'Suite Royale'),
+      title: LV(
+        'Khám Phá Phòng Royal Suite | Ban Công Riêng Nhìn Thẳng Vịnh Lan Hạ',
+        'Inside the Royal Suite | Private Sea-View Balcony on Lan Ha Bay',
+        'ロイヤルスイート客室ツアー｜ランハ湾を一望する専用バルコニー',
+        '로얄 스위트 룸 투어 | 란하베이 오션뷰 프라이빗 발코니',
+        '探索皇家套房 | 兰夏湾全景私人阳台',
+        'Découvrez la Royal Suite | Balcon Privé Vue Baie de Lan Ha'
+      )
+    },
+    {
+      id: 'BQ2YmrTIPOs',
+      tag: LV('Hải trình 2N1Đ', '2D1N Experience', '1泊2日体験', '1박2일 투어', '两天一夜体验', 'Croisière 2J1N'),
+      title: LV(
+        'Trải Nghiệm Du Thuyền 5 Sao Daiichi Luxury Cruise 2N1Đ (English)',
+        'Daiichi Luxury Cruise 5-Star Experience | 2D1N Lan Ha & Ha Long Bay',
+        'Daiichi Luxury Cruise 5つ星 1泊2日クルーズ体験',
+        'Daiichi Luxury Cruise 5성급 1박2일 크루즈 풀체험',
+        'Daiichi Luxury 5星级游轮 两天一夜全体验',
+        'Expérience 5★ Daiichi Luxury Cruise | 2J1N Baie de Lan Ha'
+      )
+    },
+    {
+      id: 'EiMsQYPIylQ',
+      tag: LV('Review Thực Tế', 'Onboard Tour', '船内ツアー', '선상 투어', '实景游记', 'Visite à Bord'),
+      title: LV(
+        'Trải Nghiệm Du Thuyền 5 Sao Daiichi Luxury Cruise 2N1Đ | Vịnh Lan Hạ - Cát Bà',
+        '5-Star Lan Ha Bay Overnight Cruise Tour | Cat Ba Island, Vietnam',
+        'ランハ湾・カットバ島 5つ星宿泊クルーズ完全ガイド',
+        '깟바섬 · 란하베이 5성급 오버나이트 크루즈 투어',
+        '吉婆岛兰夏湾 5星级过夜游轮实景体验',
+        'Croisière de Nuit 5★ Baie de Lan Ha & Île de Cat Ba'
+      )
+    }
+  ];
+
+  return (
+    <section
+      id="youtube-videos"
+      style={{
+        maxWidth: 1240,
+        margin: '64px auto 0',
+        padding: '0 24px'
+      }}
+    >
+      <div
+        style={{
+          background: 'linear-gradient(145deg, #0B172A 0%, #122441 60%, #1A1025 100%)',
+          borderRadius: 22,
+          padding: '44px 32px',
+          border: '1px solid rgba(212, 166, 72, 0.28)',
+          boxShadow: '0 18px 46px rgba(11, 23, 42, 0.22)',
+          color: '#FFFFFF'
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 18, marginBottom: 28 }}>
+          <div>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(255, 0, 0, 0.16)', border: '1px solid rgba(255, 68, 68, 0.45)', color: '#FCA5A5', fontSize: 11.5, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '5px 12px', borderRadius: 999, marginBottom: 10 }}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>{LV('KÊNH YOUTUBE CHÍNH THỨC', 'OFFICIAL YOUTUBE CHANNEL', '公式YOUTUBEチャンネル', '공식 유튜브 채널', '官方YOUTUBE频道', 'CHAÎNE YOUTUBE OFFICIELLE')}</span>
+            </div>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 700, margin: '0 0 8px', color: '#FFFFFF' }}>
+              {LV(
+                'Video Thực Tế Du Thuyền 5★ Daiichi Luxury Cruise',
+                'Real-Life Videos: Daiichi Luxury Cruise 5★ on Lan Ha Bay',
+                'Daiichi Luxury Cruise 5つ星 実際のクルーズ映像',
+                'Daiichi Luxury Cruise 5성급 생생한 투어 영상',
+                'Daiichi Luxury 5星级游轮 实景视频精选',
+                'Vidéos Réelles : Daiichi Luxury Cruise 5★ Baie de Lan Ha'
+              )}
+            </h2>
+            <p style={{ margin: 0, fontSize: 14, color: 'rgba(255,255,255,0.78)', maxWidth: 640, lineHeight: 1.6 }}>
+              {LV(
+                'Xem trực tiếp không gian phòng Royal Suite, cầu kính Skywalk, bể sục Jacuzzi và trải nghiệm hải trình 2N1Đ trên Vịnh Lan Hạ — Cát Bà.',
+                'Watch real footage of our Royal Suite cabins, Skywalk glass bridge, four-season Jacuzzi, and 2D1N Lan Ha Bay voyages.',
+                'ロイヤルスイート客室、スカイウォーク、ジャグジー、1泊2日ランハ湾クルーズのリアル映像をご覧ください。',
+                '로얄 스위트 객실, 스카이워크, 자쿠지 및 1박2일 란하베이 크루즈 실제 영상을 확인해 보세요.',
+                '在线观看皇家套房、天空步道、四季按摩浴缸及两天一夜兰夏湾游轮实景视频。',
+                'Découvrez en vidéo nos Suites Royales, le Skywalk, le Jacuzzi et la croisière 2J1N dans la baie de Lan Ha.'
+              )}
+            </p>
+          </div>
+          <a
+            href="https://www.youtube.com/@daiichitravel"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 9,
+              background: '#DC2626',
+              color: '#FFFFFF',
+              fontWeight: 700,
+              fontSize: 13.5,
+              padding: '12px 20px',
+              borderRadius: 12,
+              textDecoration: 'none',
+              boxShadow: '0 8px 22px rgba(220, 38, 38, 0.38)',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>{LV('Xem kênh YouTube @daiichitravel', 'Visit YouTube @daiichitravel', 'YouTube @daiichitravel を見る', 'YouTube @daiichitravel 바로가기', '访问 YouTube @daiichitravel', 'Voir YouTube @daiichitravel')}</span>
+          </a>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 18 }}>
+          {videos.map((v) => {
+            const isPlaying = activeVid === v.id;
+            return (
+              <div
+                key={v.id}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  borderRadius: 14,
+                  overflow: 'hidden',
+                  display: 'flex',
+                  flexDirection: 'column'
+                }}
+              >
+                <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%', background: '#000' }}>
+                  {isPlaying ? (
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`}
+                      title={v.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setActiveVid(v.id)}
+                      aria-label={`Play ${v.title}`}
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        width: '100%',
+                        height: '100%',
+                        padding: 0,
+                        border: 0,
+                        background: '#000',
+                        cursor: 'pointer',
+                        overflow: 'hidden'
+                      }}
+                    >
+                      <img
+                        src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
+                        alt={v.title}
+                        loading="lazy"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9 }}
+                      />
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: 10,
+                          left: 10,
+                          background: 'rgba(11, 23, 42, 0.82)',
+                          border: '1px solid rgba(212, 166, 72, 0.55)',
+                          color: '#FDE68A',
+                          fontSize: 10.5,
+                          fontWeight: 700,
+                          padding: '3px 9px',
+                          borderRadius: 999
+                        }}
+                      >
+                        {v.tag}
+                      </span>
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: '50%',
+                          left: '50%',
+                          transform: 'translate(-50%, -50%)',
+                          width: 56,
+                          height: 40,
+                          borderRadius: 11,
+                          background: 'rgba(220, 38, 38, 0.94)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          boxShadow: '0 8px 24px rgba(0,0,0,0.45)'
+                        }}
+                      >
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                      </span>
+                    </button>
+                  )}
+                </div>
+                <div style={{ padding: '14px 16px 16px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, lineHeight: 1.45, color: '#F8FAFC' }}>{v.title}</div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveVid(v.id)}
+                      style={{ background: 'none', border: 0, padding: 0, color: '#FDE68A', fontWeight: 700, cursor: 'pointer', fontSize: 12 }}
+                    >
+                      ▶ {LV('Phát ngay', 'Play now', '今すぐ再生', '바로 재생', '立即播放', 'Lire')}
+                    </button>
+                    <a
+                      href={`https://www.youtube.com/watch?v=${v.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: '#94A3B8', textDecoration: 'none', fontWeight: 600 }}
+                    >
+                      YouTube ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function OneHome() {
   const [, force] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -7199,6 +7435,33 @@ function OneHome() {
               </svg>
               <span>Instagram Daiichi Luxury Cruise</span>
             </a>
+
+            <a
+              href="https://www.youtube.com/@daiichitravel"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="notranslate"
+              translate="no"
+              style={{
+                background: 'rgba(11, 27, 51, 0.78)',
+                color: '#F8FAFC',
+                border: '1px solid rgba(255, 0, 0, 0.65)',
+                borderRadius: 999,
+                padding: '6px 14px',
+                fontSize: 12.5,
+                fontWeight: 700,
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 7,
+                backdropFilter: 'blur(8px)',
+                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.35)',
+                transition: 'transform 0.18s, border-color 0.18s'
+              }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>YouTube Daiichi Travel</span>
+            </a>
           </div>
 
 
@@ -7227,6 +7490,9 @@ function OneHome() {
 
       {/* SECTION 6: LIMOUSINE CONCIERGE */}
       <LimousineConciergeSection />
+
+      {/* SECTION 6.5: OFFICIAL YOUTUBE VIDEO SHOWCASE */}
+      <YouTubeVideoShowcaseSection />
 
       {/* SECTION 7: TRAVEL GUIDE & HERITAGE JOURNAL */}
       <SeoBlogSection />
@@ -7272,6 +7538,9 @@ function OneHome() {
                     </a>
                     <a href="https://www.instagram.com/daiichitiktokcruise/" target="_blank" rel="noopener noreferrer" className="notranslate" translate="no" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 11px', borderRadius: 999, background: 'rgba(225,48,108,0.16)', border: '1px solid rgba(225,48,108,0.45)', color: '#F9A8D4', fontSize: 12, fontWeight: 700, textDecoration: 'none' }}>
                       <span>📸</span> Instagram Cruise
+                    </a>
+                    <a href="https://www.youtube.com/@daiichitravel" target="_blank" rel="noopener noreferrer" className="notranslate" translate="no" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 11px', borderRadius: 999, background: 'rgba(255,0,0,0.18)', border: '1px solid rgba(255,68,68,0.5)', color: '#FCA5A5', fontSize: 12, fontWeight: 700, textDecoration: 'none' }}>
+                      <span>▶️</span> YouTube Daiichi Travel
                     </a>
                   </div>
                 </li>
@@ -7410,6 +7679,28 @@ function OneHome() {
           }}
         >
           <svg width="21" height="21" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a
+          href="https://www.youtube.com/@daiichitravel"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="YouTube — Daiichi Travel (@daiichitravel)"
+          style={{
+            width: 44,
+            height: 44,
+            borderRadius: '50%',
+            background: '#FF0000',
+            color: '#FFFFFF',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 6px 18px rgba(255, 0, 0, 0.45)',
+            border: '2px solid rgba(255,255,255,0.85)',
+            textDecoration: 'none',
+            transition: 'transform 0.18s'
+          }}
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         </a>
       </div>
 

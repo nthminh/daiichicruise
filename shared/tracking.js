@@ -17,8 +17,11 @@
   }
 
   const STORAGE_KEY = 'daiichi_ads_attribution';
+  const AFFILIATE_REF_KEY = 'daiichi_affiliate_ref';
+  const AFFILIATE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
   const USER_DATA_STORAGE_KEY = 'daiichi_ads_user_data';
   const PARAMS_TO_TRACK = [
+    'ref',
     'utm_source',
     'utm_medium',
     'utm_campaign',
@@ -130,9 +133,40 @@
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify(current));
         localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
       }
+
+      // Persist KOL / Agency affiliate referral code (?ref=CODE) for 30 days
+      const rawRef = urlParams.get('ref') || urlParams.get('affiliate') || urlParams.get('partner');
+      if (rawRef) {
+        const cleanRef = String(rawRef).trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 40);
+        if (cleanRef) {
+          localStorage.setItem(AFFILIATE_REF_KEY, JSON.stringify({
+            code: cleanRef,
+            capturedAt: Date.now(),
+            expiresAt: Date.now() + AFFILIATE_TTL_MS,
+            landingUrl: window.location.pathname + window.location.search
+          }));
+        }
+      }
     } catch (err) {
       console.warn('[DaiichiTracking] Error capturing attribution:', err);
     }
+  }
+
+  function getReferralCode() {
+    try {
+      const raw = localStorage.getItem(AFFILIATE_REF_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.code && (!parsed.expiresAt || parsed.expiresAt > Date.now())) {
+          return String(parsed.code).trim().toUpperCase();
+        }
+      }
+      const attr = getStoredAttribution();
+      if (attr && attr.ref) {
+        return String(attr.ref).trim().toUpperCase();
+      }
+    } catch (e) { /* ignore */ }
+    return '';
   }
 
   function getStoredAttribution() {
@@ -174,6 +208,7 @@
      ------------------------------------------------------------ */
   const DaiichiTracking = {
     getAttribution: getStoredAttribution,
+    getReferralCode: getReferralCode,
     decorateUrl: decorateUrl,
 
     // Quản lý User Data cho Enhanced Conversions

@@ -1040,14 +1040,15 @@ function ComboInquiryModal({ initialDate, initialAdults, initialChildren, initia
 
     const generatedId = 'COMBO-' + Date.now().toString().slice(-6);
     setInquiryId(generatedId);
+    const activeRef = (window.DaiichiTracking && window.DaiichiTracking.getReferralCode) ? window.DaiichiTracking.getReferralCode() : '';
 
-    const fullNotes = `[YÊU CẦU BÁO GIÁ COMBO TRỌN GÓI - MÃ ${generatedId}]
+    const fullNotes = `[YÊU CẦU BÁO GIÁ COMBO TRỌN GÓI - MÃ ${generatedId}]${activeRef ? ` [Ref: ${activeRef}]` : ''}
 - Ngày khởi hành: ${startDate || 'Chưa định'}
 - Ngày về: ${endDate || 'Chưa định'}
 - Số khách: ${adults} người lớn, ${children} trẻ em
 - Dịch vụ tích chọn:
 ${chosenList.map((s) => '  • ' + s).join('\n')}
-- Ghi chú khách: ${notes.trim() || 'Không có'}
+- Ghi chú khách: ${notes.trim() || 'Không có'}${activeRef ? `\n- Đối tác giới thiệu (Affiliate): ${activeRef}` : ''}
 - Gửi tới: marketing@daiichigroup.net`;
 
     // Gửi thông báo trực tiếp tới marketing@daiichigroup.net và lưu yêu cầu vào hệ thống
@@ -1075,6 +1076,41 @@ ${chosenList.map((s) => '  • ' + s).join('\n')}
           notes: fullNotes,
         }),
       });
+      if (activeRef) {
+        await fetch(`${SUPABASE_URL}/rest/v1/staff_messages`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal',
+          },
+          body: JSON.stringify([{
+            sender_name: `Affiliate:${activeRef}`,
+            message_type: 'affiliate_referral_order',
+            content: JSON.stringify({
+              id: `refcruise_${Date.now()}`,
+              referralCode: activeRef,
+              partnerName: activeRef,
+              sourceSite: 'daiichicruise.vn',
+              serviceType: 'CRUISE',
+              bookingId: generatedId,
+              ticketCode: generatedId,
+              customerName: customerName.trim(),
+              customerPhone: customerPhone.trim(),
+              routeOrShip: chosenList.join(', ').slice(0, 140) || 'Daiichi Cruise Combo',
+              travelDate: startDate || new Date().toISOString().split('T')[0],
+              quantity: (parseInt(adults, 10) || 2) + (parseInt(children, 10) || 0),
+              retailAmount: 0,
+              commissionType: 'percent',
+              commissionValue: 0,
+              commissionAmount: 0,
+              paidOut: false,
+              createdAt: new Date().toISOString(),
+            }),
+          }]),
+        });
+      }
     } catch (err) {
       console.warn('Gửi inquiry combo notify warning:', err);
     }
@@ -1084,8 +1120,9 @@ ${chosenList.map((s) => '  • ' + s).join('\n')}
     setSuccess(true);
   };
 
+  const activeRefTag = (window.DaiichiTracking && window.DaiichiTracking.getReferralCode && window.DaiichiTracking.getReferralCode()) ? ` [Ref: ${window.DaiichiTracking.getReferralCode()}]` : '';
   const zaloMsg = encodeURIComponent(
-    `Chào Daiichi Travel, tôi muốn nhận báo giá Combo Trọn Gói (Mã: ${inquiryId || 'COMBO-NEW'}):\n` +
+    `Chào Daiichi Travel, tôi muốn nhận báo giá Combo Trọn Gói (Mã: ${inquiryId || 'COMBO-NEW'})${activeRefTag}:\n` +
       `- Khách: ${customerName} (${customerPhone})\n` +
       `- Ngày: ${startDate} -> ${endDate}\n` +
       `- Số lượng: ${adults} người lớn, ${children} trẻ em\n` +

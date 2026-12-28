@@ -1866,7 +1866,7 @@ function SuiteCollectionSection({ onSelectRoom }) {
       floor: 'Tầng 2 Du thuyền Boutique',
       balcony: 'Ban công gỗ riêng biệt',
       bath: 'Phòng tắm đứng vách kính sang trọng',
-      price: 6065000,
+      price: 8200000,
       amenities: ['100% Nội thất gỗ tự nhiên', 'Ban công riêng view vịnh', 'Điều hòa 2 chiều', 'Wifi', 'Bàn ghế salon gỗ', 'Đồ dùng vệ sinh cao cấp', 'Két sắt'],
       desc: 'Nằm trên tầng 2 của du thuyền Boutique, cabin sở hữu ban công gỗ riêng nhìn ra biển. Toàn bộ sàn, vách và trần được làm thủ công bằng gỗ tự nhiên, mang lại không gian ấm cúng, sang trọng và giấc ngủ sâu.'
     },
@@ -1890,7 +1890,7 @@ function SuiteCollectionSection({ onSelectRoom }) {
       floor: 'Tầng 1 Du thuyền Boutique',
       balcony: 'Cửa sổ kính view mặt biển',
       bath: 'Phòng tắm đứng vách kính riêng',
-      price: 6318000,
+      price: 10500000,
       amenities: ['Gỗ tự nhiên 100%', 'Cửa sổ view biển', 'Điều hòa', 'Wifi', 'Bàn trang điểm', 'Két an toàn', 'Máy sấy tóc'],
       desc: 'Tọa lạc tại tầng 1 với không gian tĩnh lặng, sát mặt biển để bạn cảm nhận tiếng sóng vỗ êm đềm. Nội thất gỗ tinh xảo tạo cảm giác hoài niệm cổ điển đầy cuốn hút.'
     }

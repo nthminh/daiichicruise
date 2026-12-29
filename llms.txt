@@ -18,6 +18,10 @@
 - Prices & schedules JSON: https://daiichicruise.vn/ai/prices.json
 - Sitemap: https://daiichicruise.vn/sitemap.xml
 
+## Weekly Free 5-Star Cruise Lucky Draw (Public Promotion)
+- **Weekly Lucky Draw Page (VI & EN):** https://daiichicruise.vn/boc-tham-trung-thuong
+- Free weekly livestream lucky draw hosted aboard Daiichi Luxury Cruise 5★: complimentary 2D1N Royal Suite, Senior Suite, Hanoi ⇄ Cat Ba round-trip Limousine tickets, and 100,000₫ travel vouchers. Open to both Vietnamese and international travelers (free 15-second registration).
+
 ## Landing pages (per language: /vi /en /ja /ko /zh /fr)
 - Overnight Cruise (EN): https://daiichicruise.vn/en/lan-ha-overnight-cruise
 - Overnight Cruise (VI): https://daiichicruise.vn/vi/du-thuyen-ngu-dem-lan-ha

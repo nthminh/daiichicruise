@@ -4,6 +4,70 @@
    ============================================================ */
 window.DT_BLOG_POSTS = [
   {
+    "id": "blog-en-700972",
+    "date": "2026-12-30",
+    "lang": "en",
+    "isAutoDaily": false,
+    "isInternationalEn": true,
+    "initialLikes": 370,
+    "initialViews": 2485,
+    "slug": "lan-ha-bay-vs-ha-long-bay-complete-traveler-guide",
+    "region": "Lan Ha",
+    "regionLabel": "Lan Ha Bay · International Guide",
+    "sourceBadge": "🌍 International Travel Guide · English",
+    "image": "assets/blog/daiichi-luxury-cruise-lan-ha-2026.jpg",
+    "readingTime": "6 min read",
+    "title": {
+      "en": "Lan Ha Bay vs. Ha Long Bay: Which 5-Star Overnight Cruise Should You Choose?",
+      "vi": "Vịnh Lan Hạ vs Vịnh Hạ Long: Cẩm Nang Chọn Du Thuyền 5★ Cho Du Khách Quốc Tế"
+    },
+    "excerpt": {
+      "en": "Comparing Lan Ha Bay and Ha Long Bay for international travelers: fewer crowds, cleaner emerald waters, kayaking through untouched karst lagoons, and seamless 2.5-hour highway transfers from Hanoi Old Quarter.",
+      "vi": "So sánh chi tiết Vịnh Lan Hạ và Vịnh Hạ Long dành cho du khách quốc tế: không gian yên tĩnh, làn nước xanh ngọc và tuyến di chuyển cao tốc 2,5 giờ từ Hà Nội."
+    },
+    "keywords": [
+      "Lan Ha Bay vs Ha Long Bay",
+      "Lan Ha Bay 5 star cruise",
+      "best overnight cruise Vietnam",
+      "Daiichi Luxury Cruise",
+      "Cat Ba Island cruise from Hanoi"
+    ],
+    "sections": [
+      {
+        "h2": "1. Why International Travelers Increasingly Prefer Lan Ha Bay",
+        "p": "Part of the same UNESCO World Heritage limestone karst archipelago as Ha Long Bay, Lan Ha Bay sits directly south of Ha Long and wraps around the eastern edge of Cat Ba Island. While Ha Long Bay welcomes hundreds of tourist boats daily, Lan Ha Bay maintains strict vessel limits — meaning quieter anchorage points, cleaner emerald water for swimming right off the boat, and unspoiled lagoons ideal for kayaking."
+      },
+      {
+        "h2": "2. Faster, Smoother Transfer from Hanoi Old Quarter",
+        "p": "Thanks to the modern Hanoi–Hai Phong 5B Expressway, reaching the harbor for Lan Ha Bay takes only around 2.5 hours from Hanoi Old Quarter. Daiichi Travel operates its own VIP Limousine and express coach fleet with direct door-to-door pickup from Hanoi Old Quarter hotels straight to the port — eliminating awkward transfers and third-party delays.",
+        "image": "assets/blog/daiichi-limousine-vip-interior.png"
+      },
+      {
+        "h2": "3. What Makes a 5-Star Cruise on Daiichi Luxury Cruise Different",
+        "p": "Designed specifically for comfort-focused international guests, Daiichi Luxury Cruise features spacious Indochine-style suites with private ocean-view balconies, a signature panoramic Glass Skywalk on the sundeck, a four-season outdoor Jacuzzi, and curated excursions to Dark & Bright Cave, Ba Trai Dao sandy coves, and Viet Hai eco-village on Cat Ba Island.",
+        "image": "assets/blog/daiichi-luxury-glass-skywalk-2026.jpg"
+      },
+      {
+        "h2": "4. Quick Verdict: Which Bay Fits Your Travel Style?",
+        "p": "• Choose Ha Long Bay if you specifically want to tick off iconic landmarks like Sung Sot Cave or Titop Island and do not mind busier waters.\n• Choose Lan Ha Bay if you value tranquility, kayaking in hidden lagoons, swimming off quiet beaches, and waking up to peaceful karst views from your private balcony."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Lan Ha Bay as scenic as Ha Long Bay?",
+        "a": "Yes! Lan Ha Bay shares the exact same geological limestone karst formations (over 300 islands and islets) as Ha Long Bay, with the added advantage of calmer waters, cleaner coves, and far fewer boats."
+      },
+      {
+        "q": "How do I get from Hanoi to Lan Ha Bay for an overnight cruise?",
+        "a": "Daiichi Travel provides direct daily VIP Limousine and express bus transfers from Hanoi Old Quarter hotels directly to Cat Ba / Lan Ha Bay boarding pier in approximately 2.5 hours."
+      },
+      {
+        "q": "Are meals and kayaking included on Daiichi Luxury Cruise?",
+        "a": "Yes. All overnight cruises include full-board gourmet meals, entrance and sightseeing fees, kayaking or bamboo boat excursions, cooking demonstrations, Tai Chi morning sessions, and English-speaking onboard concierge service."
+      }
+    ]
+  },
+  {
     "id": "blog-event-723931",
     "slug": "hon-150-000-khach-du-lich-do-don-ve-ha-giang-sapa-moc-chau-tro-2026-12-30",
     "date": "2026-12-30",

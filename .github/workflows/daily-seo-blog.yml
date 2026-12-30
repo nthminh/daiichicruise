@@ -1,9 +1,10 @@
-name: Auto Daily SEO Blog & Image Publisher (Lan Ha · Ha Long · Ninh Binh)
+name: Auto Daily Bilingual SEO Blog Publisher (VI + EN · Lan Ha · Cat Ba · Ninh Binh)
 
 on:
   schedule:
-    # Tự động chạy 2 lần/ngày lúc 01:00 UTC (08:00 VN) & 08:00 UTC (15:00 VN) để tăng tốc SEO tự nhiên cho daiichicruise.vn
-    - cron: '0 1,8 * * *'
+    # 01:00 UTC (08:00 VN): tự động đăng 1 bài tiếng Việt; 08:00 UTC (15:00 VN): tự động đăng 1 bài tiếng Anh cho khách quốc tế
+    - cron: '0 1 * * *'
+    - cron: '0 8 * * *'
   workflow_dispatch: # Cho phép bấm chạy thủ công bất kỳ lúc nào trên GitHub
 
 permissions:
@@ -21,8 +22,16 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Generate Daily SEO Blog Post, Photo & Update Sitemap
-        run: node scripts/auto_daily_seo_blog.mjs --daily
+      - name: Generate Daily SEO Blog Post (VI at 08:00 VN, EN at 15:00 VN) & Update Sitemap
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 8 * * *" ]; then
+            node scripts/auto_daily_seo_blog.mjs --daily-en
+          elif [ "${{ github.event.schedule }}" = "0 1 * * *" ]; then
+            node scripts/auto_daily_seo_blog.mjs --daily
+          else
+            node scripts/auto_daily_seo_blog.mjs --daily
+            node scripts/auto_daily_seo_blog.mjs --daily-en
+          fi
 
       - name: Commit & Push new SEO Blog Post
         run: |
@@ -32,7 +41,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No new blog changes today."
           else
-            git commit -m "chore(seo): auto-publish daily Lan Ha / Ha Long / Ninh Binh article & photo ($(date +%Y-%m-%d))"
+            git commit -m "chore(seo): auto-publish daily VI/EN Lan Ha Bay SEO article ($(date +%Y-%m-%d))"
             git push
           fi
 

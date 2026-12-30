@@ -561,6 +561,10 @@ async function fetchLiveTrendingHeadline(queryStr) {
 }
 
 function buildHtmlPage(post) {
+  const isEn = post.lang === 'en';
+  const pageTitle = isEn ? (post.title.en || post.title.vi) : post.title.vi;
+  const pageExcerpt = isEn ? (post.excerpt.en || post.excerpt.vi) : post.excerpt.vi;
+  const numLocale = isEn ? 'en-US' : 'vi-VN';
   const canonicalUrl = `https://daiichicruise.vn/seo/blog/${post.slug}`;
   const imgUrl = post.image.startsWith('http')
     ? post.image
@@ -578,14 +582,15 @@ function buildHtmlPage(post) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Daiichi Cruise', item: 'https://daiichicruise.vn/' },
-          { '@type': 'ListItem', position: 2, name: 'Cẩm Nang & Kinh Nghiệm Du Lịch', item: 'https://daiichicruise.vn/#blog' },
-          { '@type': 'ListItem', position: 3, name: post.title.vi, item: canonicalUrl }
+          { '@type': 'ListItem', position: 2, name: isEn ? 'Travel Guide & Tips' : 'Cẩm Nang & Kinh Nghiệm Du Lịch', item: 'https://daiichicruise.vn/#blog' },
+          { '@type': 'ListItem', position: 3, name: pageTitle, item: canonicalUrl }
         ]
       },
       {
         '@type': 'BlogPosting',
-        headline: post.title.vi,
-        description: post.excerpt.vi,
+        inLanguage: isEn ? 'en' : 'vi',
+        headline: pageTitle,
+        description: pageExcerpt,
         image: [imgUrl],
         datePublished: post.date,
         dateModified: post.date,
@@ -633,7 +638,7 @@ function buildHtmlPage(post) {
   };
 
   return `<!DOCTYPE html>
-<html lang="vi">
+<html lang="${isEn ? 'en' : 'vi'}">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18502887757"></script>
@@ -646,13 +651,14 @@ function buildHtmlPage(post) {
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${post.title.vi} | Daiichi Cruise</title>
-<meta name="description" content="${post.excerpt.vi.replace(/"/g, '&quot;')}" />
+<title>${pageTitle} | Daiichi Cruise</title>
+<meta name="description" content="${pageExcerpt.replace(/"/g, '&quot;')}" />
 <meta name="keywords" content="${(post.keywords || []).join(', ')}" />
 <link rel="canonical" href="${canonicalUrl}" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="${post.title.vi.replace(/"/g, '&quot;')}" />
-<meta property="og:description" content="${post.excerpt.vi.replace(/"/g, '&quot;')}" />
+<meta property="og:locale" content="${isEn ? 'en_US' : 'vi_VN'}" />
+<meta property="og:title" content="${pageTitle.replace(/"/g, '&quot;')}" />
+<meta property="og:description" content="${pageExcerpt.replace(/"/g, '&quot;')}" />
 <meta property="og:image" content="${imgUrl}" />
 <meta property="og:url" content="${canonicalUrl}" />
 <meta property="og:site_name" content="Daiichi Cruise" />
@@ -695,8 +701,8 @@ function buildHtmlPage(post) {
 <header>
   <a class="brand notranslate" translate="no" href="/">⚓ DAIICHI CRUISE · LAN HA BAY</a>
   <div style="display:flex;gap:14px;align-items:center;font-size:13px">
-    <a href="/#blog" style="color:#fff;text-decoration:none;font-weight:600">← Cẩm Nang Du Lịch</a>
-    <a href="tel:19009070" style="color:var(--gold);text-decoration:none;font-weight:800">📞 1900 9070</a>
+    <a href="/#blog" style="color:#fff;text-decoration:none;font-weight:600">${isEn ? '← Travel Guide' : '← Cẩm Nang Du Lịch'}</a>
+    <a href="${isEn ? 'https://wa.me/84961004709' : 'tel:19009070'}" style="color:var(--gold);text-decoration:none;font-weight:800">${isEn ? '💬 WhatsApp +84 961 004 709' : '📞 1900 9070'}</a>
   </div>
 </header>
 <main>
@@ -705,16 +711,16 @@ function buildHtmlPage(post) {
       <span class="badge notranslate" translate="no">📍 ${post.regionLabel}</span>
       ${post.sourceBadge ? `<span class="source-pill">🌐 ${post.sourceBadge}</span>` : ''}
       <span>📅 ${post.date}</span>
-      <span>⏱ ${post.readingTime || '5 phút đọc'}</span>
-      <span id="view-counter">👁 ${defaultViews.toLocaleString('vi-VN')} lượt xem</span>
+      <span>⏱ ${post.readingTime || (isEn ? '5 min read' : '5 phút đọc')}</span>
+      <span id="view-counter">👁 ${defaultViews.toLocaleString(numLocale)} ${isEn ? 'views' : 'lượt xem'}</span>
     </div>
     <button type="button" class="like-btn" id="top-like-btn" onclick="toggleArticleLike()">
-      <span class="heart-ic">🤍</span> <span class="like-label">Thích bài viết</span> (<span class="like-count">${defaultLikes}</span>)
+      <span class="heart-ic">🤍</span> <span class="like-label">${isEn ? 'Like article' : 'Thích bài viết'}</span> (<span class="like-count">${defaultLikes}</span>)
     </button>
   </div>
-  <h1>${post.title.vi}</h1>
-  <p class="lead">${post.excerpt.vi}</p>
-  <img class="hero-img" src="${relImg}" alt="${post.title.vi.replace(/"/g, '&quot;')}" loading="eager" />
+  <h1>${pageTitle}</h1>
+  <p class="lead">${pageExcerpt}</p>
+  <img class="hero-img" src="${relImg}" alt="${pageTitle.replace(/"/g, '&quot;')}" loading="eager" />
 
   <article>
     ${(post.sections || [])
@@ -725,41 +731,41 @@ function buildHtmlPage(post) {
           s.image
             ? `\n    <img class="hero-img" style="margin:12px 0 22px;max-height:420px" src="${
                 s.image.startsWith('http') || s.image.startsWith('data:') ? s.image : `/${s.image.replace(/^\/+/, '')}`
-              }" alt="${(s.h2 || post.title.vi).replace(/"/g, '&quot;')}" loading="lazy" />`
+              }" alt="${(s.h2 || pageTitle).replace(/"/g, '&quot;')}" loading="lazy" />`
             : ''
         }`
       )
       .join('\n')}
   </article>
 
-  <!-- Hộp tương tác Thích bài viết dành cho độc giả -->
+  <!-- Reader engagement like box -->
   <div class="like-box">
     <div>
-      <div style="font-weight:800;color:var(--navy);font-size:16px;margin-bottom:2px">Bài viết này có mang lại kinh nghiệm hữu ích cho chuyến đi của bạn không?</div>
-      <div style="font-size:13.5px;color:var(--ink2)">Hãy thả tim ❤️ để giúp những du khách tiếp theo dễ dàng tìm thấy bài viết hữu ích này nhé!</div>
+      <div style="font-weight:800;color:var(--navy);font-size:16px;margin-bottom:2px">${isEn ? 'Did you find this travel guide helpful for planning your trip?' : 'Bài viết này có mang lại kinh nghiệm hữu ích cho chuyến đi của bạn không?'}</div>
+      <div style="font-size:13.5px;color:var(--ink2)">${isEn ? 'Tap ❤️ to help fellow international travelers discover this Lan Ha Bay guide!' : 'Hãy thả tim ❤️ để giúp những du khách tiếp theo dễ dàng tìm thấy bài viết hữu ích này nhé!'}</div>
     </div>
     <button type="button" class="like-btn" id="bottom-like-btn" onclick="toggleArticleLike()">
-      <span class="heart-ic">🤍</span> <span class="like-label">Thích bài viết</span> (<span class="like-count">${defaultLikes}</span>)
+      <span class="heart-ic">🤍</span> <span class="like-label">${isEn ? 'Like article' : 'Thích bài viết'}</span> (<span class="like-count">${defaultLikes}</span>)
     </button>
   </div>
 
   <div class="cta-box">
     <div style="max-width:520px">
-      <div style="color:var(--gold);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px">ĐẶT TRỰC TIẾP · GIÁ GỐC TỪ NHÀ TÀU</div>
-      <div style="font-size:20px;font-weight:800;margin-bottom:4px">Trải Nghiệm Du Thuyền 5★ <span class="notranslate" translate="no">Daiichi Luxury</span> &amp; Xe Limousine Trọn Gói</div>
-      <div style="font-size:13.5px;color:rgba(255,255,255,.78)">Đặt trực tiếp không qua trung gian — Đã bao gồm các bữa ăn hải sản cao cấp, vé thắng cảnh, thuyền kayak &amp; bể sục Jacuzzi 4 mùa. Hỗ trợ 24/7 qua Hotline 1900 9070 &amp; Zalo 0961 004 709.</div>
+      <div style="color:var(--gold);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px">${isEn ? 'BOOK DIRECT · OFFICIAL CRUISE OPERATOR' : 'ĐẶT TRỰC TIẾP · GIÁ GỐC TỪ NHÀ TÀU'}</div>
+      <div style="font-size:20px;font-weight:800;margin-bottom:4px">${isEn ? 'Experience 5★ <span class="notranslate" translate="no">Daiichi Luxury Cruise</span> &amp; VIP Limousine' : 'Trải Nghiệm Du Thuyền 5★ <span class="notranslate" translate="no">Daiichi Luxury</span> &amp; Xe Limousine Trọn Gói'}</div>
+      <div style="font-size:13.5px;color:rgba(255,255,255,.78)">${isEn ? 'Book directly with the cruise owner — includes all gourmet meals, sightseeing tickets, kayaking, bamboo boat &amp; 4-season Jacuzzi. 24/7 English support via WhatsApp +84 961 004 709.' : 'Đặt trực tiếp không qua trung gian — Đã bao gồm các bữa ăn hải sản cao cấp, vé thắng cảnh, thuyền kayak &amp; bể sục Jacuzzi 4 mùa. Hỗ trợ 24/7 qua Hotline 1900 9070 &amp; Zalo 0961 004 709.'}</div>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn-gold" href="https://daiichitravel.com/?tab=cruise-tours" target="_blank" rel="noopener">Đặt Du Thuyền Ngay →</a>
-      <a class="btn-outline" href="/boc-tham-trung-thuong" style="border-color:#fde047;color:#fde047">🎁 Bốc Thăm Phòng 5★ Miễn Phí Hàng Tuần</a>
-      <a class="btn-outline" href="/">Về Trang Chủ</a>
+      <a class="btn-gold" href="https://daiichitravel.com/?tab=cruise-tours" target="_blank" rel="noopener">${isEn ? 'Book Cruise Direct →' : 'Đặt Du Thuyền Ngay →'}</a>
+      <a class="btn-outline" href="/boc-tham-trung-thuong" style="border-color:#fde047;color:#fde047">${isEn ? '🎁 Weekly Free 5★ Cruise Lucky Draw' : '🎁 Bốc Thăm Phòng 5★ Miễn Phí Hàng Tuần'}</a>
+      <a class="btn-outline" href="/">${isEn ? 'Home' : 'Về Trang Chủ'}</a>
     </div>
   </div>
 
   ${
     post.faqs && post.faqs.length
       ? `<div class="faq-sec">
-    <h2 style="font-family:'Cormorant Garamond','Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--navy);font-size:24px;margin:0 0 14px">Câu Hỏi Thường Gặp</h2>
+    <h2 style="font-family:'Cormorant Garamond','Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--navy);font-size:24px;margin:0 0 14px">${isEn ? 'Frequently Asked Questions' : 'Câu Hỏi Thường Gặp'}</h2>
     ${post.faqs.map((f) => `<details open><summary>${f.q}</summary><p>${f.a}</p></details>`).join('\n    ')}
   </div>`
       : ''
@@ -770,13 +776,15 @@ function buildHtmlPage(post) {
   </div>
 
   <footer>
-    <p><b class="notranslate" translate="no">Daiichi Cruise &amp; Daiichi Travel</b> — Hệ sinh thái Du thuyền 5★ <span class="notranslate" translate="no">Vịnh Lan Hạ</span>, Du thuyền ngày &amp; Xe Limousine <span class="notranslate" translate="no">Hà Nội ⇄ Hải Phòng ⇄ Cát Bà ⇄ Ninh Bình</span>.</p>
-    <p>Hotline 24/7: <a href="tel:19009070">1900 9070</a> · Zalo / WhatsApp: <a href="https://zalo.me/633406871869836720" target="_blank" rel="noopener">+84 961 004 709</a> · Website: <a href="https://daiichitravel.com" target="_blank" rel="noopener">daiichitravel.com</a></p>
+    <p><b class="notranslate" translate="no">Daiichi Cruise &amp; Daiichi Travel</b> — ${isEn ? '5★ <span class="notranslate" translate="no">Lan Ha Bay</span> Overnight Cruises, Boutique Cruises &amp; VIP Limousine <span class="notranslate" translate="no">Hanoi ⇄ Hai Phong ⇄ Cat Ba ⇄ Ninh Binh</span>.' : 'Hệ sinh thái Du thuyền 5★ <span class="notranslate" translate="no">Vịnh Lan Hạ</span>, Du thuyền ngày &amp; Xe Limousine <span class="notranslate" translate="no">Hà Nội ⇄ Hải Phòng ⇄ Cát Bà ⇄ Ninh Bình</span>.'}</p>
+    <p>${isEn ? '24/7 English Concierge · WhatsApp:' : 'Hotline 24/7:'} <a href="${isEn ? 'https://wa.me/84961004709' : 'tel:19009070'}" ${isEn ? 'target="_blank" rel="noopener"' : ''}>${isEn ? '+84 961 004 709' : '1900 9070'}</a> · ${isEn ? 'Hotline:' : 'Zalo / WhatsApp:'} <a href="${isEn ? 'tel:+8419009070' : 'https://zalo.me/633406871869836720'}" ${isEn ? '' : 'target="_blank" rel="noopener"'}>${isEn ? '1900 9070' : '+84 961 004 709'}</a> · Website: <a href="https://daiichitravel.com" target="_blank" rel="noopener">daiichitravel.com</a></p>
   </footer>
 </main>
 <script>
   (function() {
     var slug = ${JSON.stringify(post.slug)};
+    var isEn = ${JSON.stringify(isEn)};
+    var numLocale = ${JSON.stringify(numLocale)};
     var defaultLikes = ${defaultLikes};
     var defaultViews = ${defaultViews};
     var engMap = {};
@@ -796,7 +804,7 @@ function buildHtmlPage(post) {
       var count = (engMap[slug] && engMap[slug].likes) || defaultLikes;
       var views = (engMap[slug] && engMap[slug].views) || defaultViews;
       var vc = document.getElementById('view-counter');
-      if (vc) vc.textContent = '👁 ' + views.toLocaleString('vi-VN') + ' lượt xem';
+      if (vc) vc.textContent = '👁 ' + views.toLocaleString(numLocale) + (isEn ? ' views' : ' lượt xem');
 
       var btns = [document.getElementById('top-like-btn'), document.getElementById('bottom-like-btn')];
       btns.forEach(function(btn) {
@@ -806,8 +814,8 @@ function buildHtmlPage(post) {
         var lb = btn.querySelector('.like-label');
         var c = btn.querySelector('.like-count');
         if (h) h.textContent = isLiked ? '❤️' : '🤍';
-        if (lb) lb.textContent = isLiked ? 'Đã thích bài viết' : 'Thích bài viết';
-        if (c) c.textContent = count.toLocaleString('vi-VN');
+        if (lb) lb.textContent = isLiked ? (isEn ? 'Liked' : 'Đã thích bài viết') : (isEn ? 'Like article' : 'Thích bài viết');
+        if (c) c.textContent = count.toLocaleString(numLocale);
       });
     }
 
@@ -1009,6 +1017,576 @@ async function downloadFreshNorthernTravelPhoto(wikiQuery, fileSlug, existingPos
   return fallbacks[new Date().getDate() % fallbacks.length];
 }
 
+// Curated high-intent English SEO guides for international travelers (published 1/day via --daily-en)
+const EN_INTERNATIONAL_TOPICS = [
+  {
+    slug: 'lan-ha-bay-vs-ha-long-bay-complete-traveler-guide',
+    region: 'Lan Ha',
+    regionLabel: 'Lan Ha Bay · International Guide',
+    sourceBadge: '🌍 International Travel Guide · English',
+    image: 'assets/blog/daiichi-luxury-cruise-lan-ha-2026.jpg',
+    readingTime: '6 min read',
+    title: {
+      en: 'Lan Ha Bay vs. Ha Long Bay: Which 5-Star Overnight Cruise Should You Choose?',
+      vi: 'Vịnh Lan Hạ vs Vịnh Hạ Long: Cẩm Nang Chọn Du Thuyền 5★ Cho Du Khách Quốc Tế'
+    },
+    excerpt: {
+      en: 'Comparing Lan Ha Bay and Ha Long Bay for international travelers: fewer crowds, cleaner emerald waters, kayaking through untouched karst lagoons, and seamless 2.5-hour highway transfers from Hanoi Old Quarter.',
+      vi: 'So sánh chi tiết Vịnh Lan Hạ và Vịnh Hạ Long dành cho du khách quốc tế: không gian yên tĩnh, làn nước xanh ngọc và tuyến di chuyển cao tốc 2,5 giờ từ Hà Nội.'
+    },
+    keywords: [
+      'Lan Ha Bay vs Ha Long Bay',
+      'Lan Ha Bay 5 star cruise',
+      'best overnight cruise Vietnam',
+      'Daiichi Luxury Cruise',
+      'Cat Ba Island cruise from Hanoi'
+    ],
+    sections: [
+      {
+        h2: '1. Why International Travelers Increasingly Prefer Lan Ha Bay',
+        p: 'Part of the same UNESCO World Heritage limestone karst archipelago as Ha Long Bay, Lan Ha Bay sits directly south of Ha Long and wraps around the eastern edge of Cat Ba Island. While Ha Long Bay welcomes hundreds of tourist boats daily, Lan Ha Bay maintains strict vessel limits — meaning quieter anchorage points, cleaner emerald water for swimming right off the boat, and unspoiled lagoons ideal for kayaking.'
+      },
+      {
+        h2: '2. Faster, Smoother Transfer from Hanoi Old Quarter',
+        p: 'Thanks to the modern Hanoi–Hai Phong 5B Expressway, reaching the harbor for Lan Ha Bay takes only around 2.5 hours from Hanoi Old Quarter. Daiichi Travel operates its own VIP Limousine and express coach fleet with direct door-to-door pickup from Hanoi Old Quarter hotels straight to the port — eliminating awkward transfers and third-party delays.',
+        image: 'assets/blog/daiichi-limousine-vip-interior.png'
+      },
+      {
+        h2: '3. What Makes a 5-Star Cruise on Daiichi Luxury Cruise Different',
+        p: 'Designed specifically for comfort-focused international guests, Daiichi Luxury Cruise features spacious Indochine-style suites with private ocean-view balconies, a signature panoramic Glass Skywalk on the sundeck, a four-season outdoor Jacuzzi, and curated excursions to Dark & Bright Cave, Ba Trai Dao sandy coves, and Viet Hai eco-village on Cat Ba Island.',
+        image: 'assets/blog/daiichi-luxury-glass-skywalk-2026.jpg'
+      },
+      {
+        h2: '4. Quick Verdict: Which Bay Fits Your Travel Style?',
+        p: '• Choose Ha Long Bay if you specifically want to tick off iconic landmarks like Sung Sot Cave or Titop Island and do not mind busier waters.\n• Choose Lan Ha Bay if you value tranquility, kayaking in hidden lagoons, swimming off quiet beaches, and waking up to peaceful karst views from your private balcony.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Is Lan Ha Bay as scenic as Ha Long Bay?',
+        a: 'Yes! Lan Ha Bay shares the exact same geological limestone karst formations (over 300 islands and islets) as Ha Long Bay, with the added advantage of calmer waters, cleaner coves, and far fewer boats.'
+      },
+      {
+        q: 'How do I get from Hanoi to Lan Ha Bay for an overnight cruise?',
+        a: 'Daiichi Travel provides direct daily VIP Limousine and express bus transfers from Hanoi Old Quarter hotels directly to Cat Ba / Lan Ha Bay boarding pier in approximately 2.5 hours.'
+      },
+      {
+        q: 'Are meals and kayaking included on Daiichi Luxury Cruise?',
+        a: 'Yes. All overnight cruises include full-board gourmet meals, entrance and sightseeing fees, kayaking or bamboo boat excursions, cooking demonstrations, Tai Chi morning sessions, and English-speaking onboard concierge service.'
+      }
+    ]
+  },
+  {
+    slug: 'daiichi-luxury-cruise-glass-skywalk-lan-ha-bay-guide',
+    region: 'Lan Ha',
+    regionLabel: 'Daiichi Luxury 5★ · Ship Tour',
+    sourceBadge: '🌍 Ship Spotlight · English',
+    image: 'assets/blog/daiichi-luxury-glass-skywalk-2026.jpg',
+    readingTime: '5 min read',
+    title: {
+      en: 'Inside Daiichi Luxury Cruise: Lan Ha Bay Glass Skywalk, Private Balcony Suites & Sundeck Jacuzzi',
+      vi: 'Khám Phá Du Thuyền 5★ Daiichi Luxury: Cầu Kính Vô Cực & Suite Ban Công Riêng'
+    },
+    excerpt: {
+      en: 'Step aboard Daiichi Luxury Cruise in Lan Ha Bay. Explore our Indochine balcony suites, panoramic Glass Skywalk, four-season Jacuzzi, sunset deck lounge, and personalized 5-star Vietnamese hospitality.',
+      vi: 'Trải nghiệm không gian du thuyền 5 sao Daiichi Luxury trên vịnh Lan Hạ với cầu kính toàn cảnh, phòng suite ban công riêng và bể sục 4 mùa.'
+    },
+    keywords: [
+      'Daiichi Luxury Cruise',
+      'Lan Ha Bay glass skywalk cruise',
+      '5 star cruise Lan Ha Bay',
+      'private balcony cabin Lan Ha Bay',
+      'luxury cruise Cat Ba Vietnam'
+    ],
+    sections: [
+      {
+        h2: '1. The Signature Glass Skywalk Over Emerald Waters',
+        p: 'One of the most photographed features in Lan Ha Bay, the panoramic Glass Skywalk aboard Daiichi Luxury Cruise extends above the bow, giving guests unobstructed 360-degree views of towering limestone karsts and emerald waters — especially breathtaking during golden hour at sunset and misty sunrise mornings.'
+      },
+      {
+        h2: '2. Private Balcony Suites Crafted in Warm Indochine Elegance',
+        p: 'Every cabin aboard Daiichi Luxury Cruise is designed as a private sanctuary with floor-to-ceiling glass doors opening onto your own ocean-view balcony. From Junior and Senior Suites to spacious Connecting Family Suites and Honeymoon Suites with panoramic bathtubs, guests wake up directly facing the bay.',
+        image: 'assets/blog/daiichi-luxury-indochine-suite-2026.jpg'
+      },
+      {
+        h2: '3. Fine Dining, Sunset Canapés & Four-Season Jacuzzi',
+        p: 'After kayaking through tranquil caves or swimming in secluded coves, unwind in the four-season sundeck Jacuzzi before enjoying sunset happy hour and a freshly prepared multi-course dinner featuring fresh local seafood alongside tailored vegetarian, vegan, or gluten-free menus upon request.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Do all cabins on Daiichi Luxury Cruise have private balconies?',
+        a: 'Yes, every suite category aboard Daiichi Luxury Cruise features a private ocean-view balcony and floor-to-ceiling panoramic windows.'
+      },
+      {
+        q: 'Can dietary requirements like vegetarian, vegan, or halal-friendly meals be arranged?',
+        a: 'Absolutely. Simply inform our reservation team via WhatsApp (+84 961 004 709) or when booking directly, and our onboard chefs will prepare dedicated menus for every meal.'
+      }
+    ]
+  },
+  {
+    slug: 'hanoi-to-lan-ha-bay-cat-ba-transfer-guide',
+    region: 'Cat Ba',
+    regionLabel: 'Hanoi ⇄ Cat Ba · Transfer Guide',
+    sourceBadge: '🌍 Transfer Guide · English',
+    image: 'assets/blog/daiichi-limousine-solati-exterior.png',
+    readingTime: '5 min read',
+    title: {
+      en: 'How to Get from Hanoi Old Quarter to Lan Ha Bay & Cat Ba Island in 2.5 Hours',
+      vi: 'Hướng Dẫn Di Chuyển Từ Phố Cổ Hà Nội Đi Vịnh Lan Hạ & Cát Bà Trong 2,5 Giờ'
+    },
+    excerpt: {
+      en: 'Everything international travelers need to know about traveling from Hanoi to Lan Ha Bay and Cat Ba Island: expressway route, VIP Limousine pickup, speedboat crossing, and luggage tips.',
+      vi: 'Hướng dẫn chi tiết cách di chuyển từ Phố Cổ Hà Nội đi Vịnh Lan Hạ và đảo Cát Bà nhanh chóng bằng xe Limousine cao tốc.'
+    },
+    keywords: [
+      'Hanoi to Lan Ha Bay transfer',
+      'Hanoi to Cat Ba Island limousine',
+      'how to get to Lan Ha Bay from Hanoi',
+      'Daiichi Travel bus Hanoi Cat Ba',
+      'Cat Ba port transfer'
+    ],
+    sections: [
+      {
+        h2: '1. The Fastest Route: Hanoi – Hai Phong 5B Expressway',
+        p: 'Traveling from Hanoi to Lan Ha Bay used to take over 4 hours on old national roads. Today, the modern 5B Expressway cuts road travel time dramatically — bringing you from Hanoi Old Quarter to the Cat Ba ferry/speedboat terminal in roughly 2 hours, followed by a quick 15–20 minute crossing onto the island.'
+      },
+      {
+        h2: '2. Door-to-Door VIP Limousine vs. Express Coach',
+        p: 'Daiichi Travel operates both spacious Express Tourist Buses and luxury VIP Limousines with reclining leather captain seats, USB charging ports, Wi-Fi, and complimentary bottled water. Our drivers pick up directly from hotels in Hanoi Old Quarter (Hoan Kiem District) and coordinate seamlessly with cruise boarding times.',
+        image: 'assets/blog/daiichi-limousine-vip-interior.png'
+      },
+      {
+        h2: '3. Seamless Connections to Ninh Binh (Tam Coc & Trang An)',
+        p: 'Planning to visit Ninh Binh right after your Lan Ha Bay cruise? You do not need to backtrack to Hanoi. Daiichi Travel runs direct daily buses and private transfers connecting Cat Ba / Lan Ha Bay straight to Tam Coc and Ninh Binh — saving half a day of travel.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Does Daiichi Travel pick up directly from Hanoi Old Quarter hotels?',
+        a: 'Yes! Morning cruise transfers pick up directly from hotels located in Hanoi Old Quarter (Hoan Kiem District) or at our central Hanoi office.'
+      },
+      {
+        q: 'Can I travel directly from Lan Ha Bay to Ninh Binh after disembarking?',
+        a: 'Yes. We offer daily direct coach and private car transfers from Cat Ba / Lan Ha Bay to Tam Coc and Ninh Binh right after cruise check-out.'
+      }
+    ]
+  },
+  {
+    slug: 'best-time-to-visit-lan-ha-bay-cat-ba-weather-guide',
+    region: 'Lan Ha',
+    regionLabel: 'Lan Ha Bay · Seasonal Guide',
+    sourceBadge: '🌍 Weather & Seasons · English',
+    image: 'assets/blog/daiichi-luxury-sailing-karst-2026.jpg',
+    readingTime: '6 min read',
+    title: {
+      en: 'Best Time to Visit Lan Ha Bay & Cat Ba Island: Month-by-Month Weather & Cruise Guide',
+      vi: 'Thời Điểm Đẹp Nhất Đi Du Thuyền Vịnh Lan Hạ & Đảo Cát Bà Theo Từng Tháng'
+    },
+    excerpt: {
+      en: 'Planning a Lan Ha Bay overnight cruise? Discover what each season looks like in Northern Vietnam — from crisp autumn skies and mild winter cruises to sunny summer swimming and kayaking.',
+      vi: 'Cẩm nang thời tiết Vịnh Lan Hạ và Cát Bà 4 mùa giúp du khách quốc tế chọn thời điểm lý tưởng nhất để đi du thuyền.'
+    },
+    keywords: [
+      'best time to visit Lan Ha Bay',
+      'Lan Ha Bay weather by month',
+      'Cat Ba Island climate guide',
+      'Vietnam cruise seasons',
+      'Lan Ha Bay winter cruise'
+    ],
+    sections: [
+      {
+        h2: '1. Autumn (September – November): Clear Skies & Golden Sunsets',
+        p: 'Widely considered the sweet spot for Northern Vietnam, autumn brings warm daytime temperatures (24–29°C), low humidity, calm seas, and dramatic golden sunsets over the limestone karsts. Water temperatures remain ideal for swimming and kayaking.'
+      },
+      {
+        h2: '2. Winter & Festive Season (December – February): Atmospheric & Cozy',
+        p: 'Cooler temperatures (15–22°C) and occasional morning mist create a mystical ink-painting atmosphere across Lan Ha Bay. It is peak season for European, Australian, and American travelers escaping winter — perfect for relaxing in a warm Jacuzzi, enjoying hot Vietnamese cuisine, and celebrating Christmas or New Year onboard.'
+      },
+      {
+        h2: '3. Spring (March – May): Blooming Nature & Pleasant Breeze',
+        p: 'Spring delivers mild weather (20–28°C), lush green hills on Cat Ba Island, and comfortable conditions for cycling through Viet Hai Village and hiking Cat Ba National Park.'
+      },
+      {
+        h2: '4. Summer (June – August): Bright Turquoise Water & Beach Days',
+        p: 'Summer offers bright blue skies, warmest water temperatures for swimming at Ba Trai Dao beaches, and spectacular starry nights. Occasional brief tropical showers refresh the air quickly without disrupting sheltered bay itineraries.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can you still enjoy a Lan Ha Bay cruise in December or January?',
+        a: 'Yes! December and January are among the most popular months for international visitors. Bring a light jacket for evenings on the sundeck, while daytime kayaking and sightseeing remain very comfortable.'
+      },
+      {
+        q: 'What happens if there is bad weather on my cruise date?',
+        a: 'Port authorities monitor marine weather closely. In the rare event of a storm warning, Daiichi Cruise communicates immediately and assists with free rescheduling or alternative arrangements.'
+      }
+    ]
+  },
+  {
+    slug: 'lan-ha-bay-2d1n-vs-3d2n-cruise-itinerary-comparison',
+    region: 'Lan Ha',
+    regionLabel: 'Lan Ha Bay · Itinerary Guide',
+    sourceBadge: '🌍 Itinerary Planner · English',
+    image: 'assets/blog/vinh-lan-ha-cat-ba.jpg',
+    readingTime: '5 min read',
+    title: {
+      en: '2 Days 1 Night vs. 3 Days 2 Nights in Lan Ha Bay: Which Cruise Itinerary Fits Your Trip?',
+      vi: 'Nên Chọn Du Thuyền Vịnh Lan Hạ 2N1Đ Hay 3N2Đ? Gợi Ý Lịch Trình Cho Khách Quốc Tế'
+    },
+    excerpt: {
+      en: 'Not sure whether to book a 1-night or 2-night cruise in Lan Ha Bay? Compare daily schedules, kayaking spots, Viet Hai Village cycling, and relaxation time to choose the right length.',
+      vi: 'So sánh lịch trình du thuyền Vịnh Lan Hạ 2 ngày 1 đêm và 3 ngày 2 đêm để chọn hành trình phù hợp nhất.'
+    },
+    keywords: [
+      'Lan Ha Bay 2 days 1 night itinerary',
+      'Lan Ha Bay 3 days 2 nights cruise',
+      'how many nights in Lan Ha Bay',
+      'Viet Hai village cycling cruise',
+      'Daiichi Cruise itinerary'
+    ],
+    sections: [
+      {
+        h2: '1. The 2 Days 1 Night Classic: Ideal for Tight Vietnam Schedules',
+        p: 'If you are covering Hanoi, Ninh Binh, Hoi An, and Ho Chi Minh City in 10–14 days, the 2D1N itinerary captures every essential highlight: boarding at midday, sailing past hundreds of limestone islets, afternoon swimming and kayaking in emerald coves, sunset happy hour, a Vietnamese cooking class, overnight anchoring in a quiet bay, morning Tai Chi, and bamboo boating through Dark & Bright Cave before returning to Hanoi by mid-afternoon.'
+      },
+      {
+        h2: '2. The 3 Days 2 Nights Deep Exploration: Unhurried Luxury',
+        p: 'With a full extra day in the bay, 3D2N guests venture deeper into the Cat Ba UNESCO Biosphere Reserve — cycling or taking an electric buggy through forested trails to the peaceful Viet Hai ethnic village, swimming at secluded Ba Trai Dao sandy beaches, and enjoying unhurried afternoons reading on your private balcony without rushing to pack.',
+        image: 'assets/blog/vuon-quoc-gia-cat-ba-viet-hai.jpg'
+      },
+      {
+        h2: '3. Our Honest Recommendation',
+        p: 'Choose 2D1N if this is your first fast-paced trip across Vietnam. Choose 3D2N if you are on a honeymoon, traveling with family, or want at least one full slow day immersed in nature with zero transit.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'What time do cruises depart and return to Hanoi?',
+        a: 'Transfers depart Hanoi Old Quarter around 08:30–09:00 AM, board the cruise around 12:00 PM, disembark around 10:30–11:00 AM on the final day, and return to Hanoi around 02:30–03:00 PM.'
+      },
+      {
+        q: 'Is Viet Hai Village included in the 3D2N itinerary?',
+        a: 'Yes! Day 2 of our 3D2N itinerary is dedicated to exploring Viet Hai Village by bicycle or electric car alongside secluded kayaking and beach stops.'
+      }
+    ]
+  },
+  {
+    slug: 'kayaking-dark-and-bright-cave-lan-ha-bay-guide',
+    region: 'Lan Ha',
+    regionLabel: 'Lan Ha Bay · Activities',
+    sourceBadge: '🌍 Outdoor Activities · English',
+    image: 'assets/blog/bai-tam-vinh-lan-ha-cat-ba.jpg',
+    readingTime: '5 min read',
+    title: {
+      en: 'Kayaking & Bamboo Boating in Lan Ha Bay: Dark & Bright Cave, Ba Trai Dao & Hidden Lagoons',
+      vi: 'Trải Nghiệm Chèo Kayak & Thuyền Nan Hang Sáng Tối, Bãi Tắm Ba Trái Đào Vịnh Lan Hạ'
+    },
+    excerpt: {
+      en: 'Discover the best water activities on a Lan Ha Bay overnight cruise — from paddling through limestone archways at Dark & Bright Cave to swimming at Ba Trai Dao sandy beaches.',
+      vi: 'Khám phá những điểm chèo kayak và tắm biển đẹp nhất trên Vịnh Lan Hạ dành cho du khách yêu thiên nhiên.'
+    },
+    keywords: [
+      'kayaking Lan Ha Bay',
+      'Dark and Bright Cave Lan Ha Bay',
+      'Ba Trai Dao beach Cat Ba',
+      'bamboo boat Lan Ha Bay',
+      'Lan Ha Bay water activities'
+    ],
+    sections: [
+      {
+        h2: '1. Dark & Bright Cave (Hang Sang Toi): A Hidden Limestone Amphitheater',
+        p: 'Glide beneath a natural sea-level stone archway into a tranquil circular lagoon completely encircled by vertical jungle-draped cliffs. Guests can either paddle a double kayak themselves or sit back on a traditional bamboo boat rowed by friendly local fishermen.'
+      },
+      {
+        h2: '2. Ba Trai Dao (Three Peaches) & Secluded Sandy Coves',
+        p: 'Unlike Ha Long Bay where few natural beaches allow swimming, Lan Ha Bay boasts dozens of small crescent-shaped white-sand coves tucked between limestone towers. At low tide, Ba Trai Dao reveals crystal-clear shallows ideal for swimming and floating directly from the tender.'
+      },
+      {
+        h2: '3. Beginner-Friendly Safety & Gear Included',
+        p: 'Never kayaked before? No problem. Lan Ha Bay waters are naturally sheltered by hundreds of islands, keeping currents gentle. Life jackets, dry bags, towels, and safety escort tenders are always provided by the Daiichi Cruise crew.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Do I need prior kayaking experience for Lan Ha Bay?',
+        a: 'Not at all. The lagoons are calm and sheltered, and you can also choose a locally rowed bamboo boat at Dark & Bright Cave if you prefer to relax and take photos.'
+      },
+      {
+        q: 'Are kayaks and life jackets free on Daiichi Cruise?',
+        a: 'Yes, kayaking, bamboo boat rides, life jackets, and fresh beach towels are all included in your overnight cruise package.'
+      }
+    ]
+  },
+  {
+    slug: 'family-friendly-5-star-cruise-lan-ha-bay-with-kids',
+    region: 'Lan Ha',
+    regionLabel: 'Lan Ha Bay · Family Travel',
+    sourceBadge: '🌍 Family Guide · English',
+    image: 'assets/blog/daiichi-luxury-indochine-suite-2026.jpg',
+    readingTime: '5 min read',
+    title: {
+      en: 'Lan Ha Bay Family Cruise Guide: Traveling with Kids & Multi-Generational Groups',
+      vi: 'Kinh Nghiệm Đi Du Thuyền Vịnh Lan Hạ 5★ Cho Gia Đình Có Trẻ Nhỏ & Người Lớn Tuổi'
+    },
+    excerpt: {
+      en: 'How to plan a stress-free Lan Ha Bay overnight cruise with children or grandparents: connecting suites, kid-friendly menus, safe kayaking, and relaxing onboard spaces.',
+      vi: 'Bí quyết chọn phòng thông nhau, thực đơn và hoạt động an toàn khi đi du thuyền Vịnh Lan Hạ cùng gia đình đa thế hệ.'
+    },
+    keywords: [
+      'Lan Ha Bay family cruise',
+      'Vietnam overnight cruise with kids',
+      'connecting cabins Lan Ha Bay',
+      'family friendly cruise Cat Ba',
+      'Daiichi Luxury Cruise family suite'
+    ],
+    sections: [
+      {
+        h2: '1. Spacious Connecting Suites & Triple Cabins',
+        p: 'Traveling with children or extended family is effortless when everyone stays close together. Daiichi Luxury Cruise offers dedicated Connecting Suites with an internal door as well as generous suites accommodating extra beds or baby cots upon request.'
+      },
+      {
+        h2: '2. Activities Every Generation Loves',
+        p: 'Kids love kayaking with parents, rolling fresh Vietnamese spring rolls during the afternoon cooking class, and trying squid fishing from the deck after dinner — while grandparents can enjoy the bamboo boat ride, morning Tai Chi, and panoramic views from the shaded lounge or private balcony.'
+      },
+      {
+        h2: '3. Flexible Kid-Friendly Dining & Safety First',
+        p: 'Our onboard kitchen happily prepares non-spicy Vietnamese dishes, pasta, fries, fresh fruit, and custom child portions alongside the full gourmet menu. High railings, child-sized life jackets, and attentive English-speaking staff ensure peace of mind throughout the voyage.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Are baby cots and child life jackets available onboard?',
+        a: 'Yes! Please let our team know your children’s ages when booking so we can prepare baby cots, extra beds, and properly fitted child life jackets before you board.'
+      },
+      {
+        q: 'Can we book connecting cabins for a family of 4 or 5?',
+        a: 'Yes, Daiichi Luxury Cruise offers connecting balcony suites specifically designed for families traveling together.'
+      }
+    ]
+  },
+  {
+    slug: 'vegetarian-vegan-halal-dining-lan-ha-bay-cruise',
+    region: 'Lan Ha',
+    regionLabel: 'Lan Ha Bay · Culinary Guide',
+    sourceBadge: '🌍 Culinary & Dietary · English',
+    image: 'assets/blog/daiichi-luxury-honeymoon-suite-2026.jpg',
+    readingTime: '4 min read',
+    title: {
+      en: 'Vegetarian, Vegan & Halal-Friendly Fine Dining on a 5-Star Lan Ha Bay Overnight Cruise',
+      vi: 'Ẩm Thực Chay, Thuần Chay & Halal Trên Du Thuyền 5★ Vịnh Lan Hạ'
+    },
+    excerpt: {
+      en: 'Worried about special diets on a Vietnam bay cruise? Learn how Daiichi Luxury Cruise chefs craft fresh vegetarian, vegan, gluten-free, and halal-friendly multi-course meals at sea.',
+      vi: 'Tìm hiểu cách đầu bếp du thuyền 5★ Daiichi Luxury chuẩn bị thực đơn chay, thuần chay và Halal tinh tế giữa vịnh Lan Hạ.'
+    },
+    keywords: [
+      'vegan Lan Ha Bay cruise',
+      'vegetarian cruise Vietnam',
+      'halal friendly Lan Ha Bay cruise',
+      'gluten free Ha Long Lan Ha cruise',
+      'Daiichi Luxury Cruise dining'
+    ],
+    sections: [
+      {
+        h2: '1. Freshly Prepared — Never an Afterthought',
+        p: 'Vietnamese cuisine naturally celebrates fresh herbs, tropical fruits, crispy tofu, mushrooms, and aromatic broths. On Daiichi Luxury Cruise, vegetarian, vegan, pescatarian, gluten-free, and pork-free/halal-friendly guests receive dedicated multi-course menus crafted fresh onboard rather than simple side salads.'
+      },
+      {
+        h2: '2. Allergies & Custom Requests Handled Before Boarding',
+        p: 'Because our ships stock fresh ingredients every morning before departure, letting us know your dietary preferences at least 24 hours in advance allows our chef to source specialty ingredients and label every dish clearly at lunch, dinner, and breakfast.'
+      },
+      {
+        h2: '3. Inclusive Vietnamese Cooking Class for Everyone',
+        p: 'Even our sunset Vietnamese spring roll cooking class on the sundeck can be tailored with 100% plant-based fillings and vegan dipping sauce so every traveler participates together.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'How far in advance should I request vegetarian, vegan, or halal-friendly meals?',
+        a: 'Ideally at the time of booking or at least 24 hours before embarkation via email (sales@daiichicruise.vn) or WhatsApp (+84 961 004 709).'
+      }
+    ]
+  },
+  {
+    slug: 'cat-ba-island-viet-hai-village-cycling-national-park',
+    region: 'Cat Ba',
+    regionLabel: 'Cat Ba Island · Eco Guide',
+    sourceBadge: '🌍 Eco-Tourism · English',
+    image: 'assets/blog/vuon-quoc-gia-cat-ba-viet-hai.jpg',
+    readingTime: '5 min read',
+    title: {
+      en: 'Exploring Viet Hai Village & Cat Ba National Park: Eco-Cycling & UNESCO Biosphere Highlights',
+      vi: 'Đạp Xe Làng Cổ Việt Hải & Vườn Quốc Gia Cát Bà: Điểm Nhấn Khu Dự Trữ Sinh Quyển UNESCO'
+    },
+    excerpt: {
+      en: 'Step off the boat and into a hidden valley inside Cat Ba National Park. Discover why cycling to Viet Hai Village is the favorite excursion for international travelers on Lan Ha Bay cruises.',
+      vi: 'Khám phá thung lũng xanh yên bình tại Làng cổ Việt Hải trong Vườn Quốc gia Cát Bà — trải nghiệm được du khách quốc tế yêu thích nhất.'
+    },
+    keywords: [
+      'Viet Hai village Cat Ba',
+      'Cat Ba National Park cycling',
+      'UNESCO Biosphere Cat Ba',
+      'Lan Ha Bay eco tour',
+      'things to do Cat Ba Island'
+    ],
+    sections: [
+      {
+        h2: '1. A Hidden Valley Surrounded by Jungle & Karst Peaks',
+        p: 'Tucked deep inside Cat Ba National Park and accessible mainly by boat across Lan Ha Bay, Viet Hai is a century-old farming village of fewer than 100 households. No noisy highways reach this valley — just birdsong, butterflies, rice paddies, and shaded mountain trails.'
+      },
+      {
+        h2: '2. Scenic 5 km Cycling or Relaxed Electric Buggy Ride',
+        p: 'From Viet Hai pier, wind along a paved rainforest path through a short mountain tunnel directly into the village. Guests can pedal at their own pace on provided bicycles or ride comfortably in an open-air electric car — making the excursion accessible for all fitness levels.'
+      },
+      {
+        h2: '3. Local Culture, Natural Fish Foot Massage & Farm-to-Table Hospitality',
+        p: 'Meet local residents, sample homemade herbal tea, and dip your feet into a cool mountain stream for a natural fish massage before cruising back into the open bay for sunset.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Is an electric car available if I prefer not to cycle in Viet Hai Village?',
+        a: 'Yes! Both bicycles and open-air electric buggies are available at Viet Hai pier so guests of all ages can enjoy the valley comfortably.'
+      }
+    ]
+  },
+  {
+    slug: 'honeymoon-romantic-overnight-cruise-lan-ha-bay',
+    region: 'Lan Ha',
+    regionLabel: 'Lan Ha Bay · Romance & Honeymoon',
+    sourceBadge: '🌍 Honeymoon Guide · English',
+    image: 'assets/blog/daiichi-luxury-honeymoon-suite-2026.jpg',
+    readingTime: '5 min read',
+    title: {
+      en: 'Romantic Honeymoon & Anniversary Cruise in Lan Ha Bay: Private Balconies & Sunset Views',
+      vi: 'Trăng Mật & Kỷ Niệm Lãng Mạn Trên Du Thuyền 5★ Vịnh Lan Hạ'
+    },
+    excerpt: {
+      en: 'Celebrate your honeymoon, anniversary, or proposal in Northern Vietnam. Discover complimentary cabin romance setups, private balcony dining, and sunset cocktails aboard Daiichi Luxury Cruise.',
+      vi: 'Gợi ý kỳ nghỉ trăng mật và kỷ niệm ngày cưới lãng mạn trên du thuyền 5★ Vịnh Lan Hạ với phòng Honeymoon Suite và hoàng hôn tuyệt đẹp.'
+    },
+    keywords: [
+      'Lan Ha Bay honeymoon cruise',
+      'romantic cruise Vietnam',
+      'anniversary cruise Ha Long Lan Ha',
+      'honeymoon suite Daiichi Luxury Cruise',
+      'couples getaway Northern Vietnam'
+    ],
+    sections: [
+      {
+        h2: '1. Wake Up to Misty Karsts from a Panoramic Bathtub',
+        p: 'Few travel memories rival waking up in a private Honeymoon or Executive Suite surrounded by calm emerald water and dramatic limestone silhouettes. Enjoy morning coffee on your private balcony before the rest of the bay stirs.'
+      },
+      {
+        h2: '2. Complimentary Honeymoon & Anniversary Touches',
+        p: 'Celebrating a wedding, honeymoon, birthday, or anniversary? Notify our concierge when booking directly and our onboard crew will prepare romantic rose-petal cabin styling and a celebratory cake at dinner.'
+      },
+      {
+        h2: '3. Golden Hour on the Glass Skywalk & Starlit Deck',
+        p: 'Toast the sunset with craft cocktails on the sundeck, capture unforgettable couple photos on the Glass Skywalk, and soak under the stars in our warm Jacuzzi.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can Daiichi Cruise arrange a surprise birthday cake or honeymoon cabin decoration?',
+        a: 'Yes! Simply share your celebration details with us via WhatsApp (+84 961 004 709) or email before departure and our crew will arrange it with pleasure.'
+      }
+    ]
+  },
+  {
+    slug: 'hanoi-ninh-binh-lan-ha-bay-classic-northern-vietnam-route',
+    region: 'Ninh Binh',
+    regionLabel: 'Hanoi · Ninh Binh · Lan Ha Bay',
+    sourceBadge: '🌍 Multi-Stop Route · English',
+    image: 'assets/blog/ninh-binh-trang-an.jpg',
+    readingTime: '6 min read',
+    title: {
+      en: 'The Classic Northern Vietnam Route: Connecting Hanoi, Ninh Binh & Lan Ha Bay Effortlessly',
+      vi: 'Cung Đường Vàng Miền Bắc Cho Khách Quốc Tế: Hà Nội – Ninh Bình – Vịnh Lan Hạ'
+    },
+    excerpt: {
+      en: 'How to link Hanoi Old Quarter, Ninh Binh (Trang An & Tam Coc), and a 5-star Lan Ha Bay overnight cruise in 5–6 days without wasting hours backtracking.',
+      vi: 'Lịch trình kết nối Hà Nội – Ninh Bình (Tràng An, Tam Cốc) – Vịnh Lan Hạ liền mạch, không cần quay ngược về Hà Nội.'
+    },
+    keywords: [
+      'Hanoi Ninh Binh Lan Ha Bay itinerary',
+      'Ninh Binh to Lan Ha Bay direct transfer',
+      'Northern Vietnam 5 day itinerary',
+      'Tam Coc to Cat Ba Island bus',
+      'Vietnam golden triangle north'
+    ],
+    sections: [
+      {
+        h2: '1. Why Pair Ninh Binh ("Ha Long Bay on Land") with Lan Ha Bay?',
+        p: 'Ninh Binh’s emerald river valleys in Trang An and Tam Coc complement Lan Ha Bay’s ocean karsts like two chapters of the same masterpiece. Together with Hanoi’s historic Old Quarter, they form Northern Vietnam’s most rewarding 5-to-6-day travel loop.'
+      },
+      {
+        h2: '2. The Smartest Order: Hanoi → Ninh Binh → Lan Ha Bay → Hanoi (or Reverse)',
+        p: 'Instead of returning to Hanoi between destinations, travel directly between Ninh Binh and Cat Ba / Lan Ha Bay using Daiichi Travel’s daily express coaches or private car transfers (~3.5–4 hours door-to-door). You save half a day and avoid Hanoi rush-hour traffic twice.',
+        image: 'assets/blog/ninh-binh-tam-coc-hang-mua.jpg'
+      },
+      {
+        h2: '3. Suggested 5-Day Pacing for International Visitors',
+        p: '• Days 1–2: Hanoi Old Quarter food walk, Hoan Kiem Lake & Train Street.\n• Day 3: Morning transfer to Ninh Binh — Trang An boat ride & Mua Cave viewpoint sunset.\n• Days 4–5: Direct morning transfer from Ninh Binh to Lan Ha Bay for your 2D1N 5★ Daiichi Luxury Cruise, returning smoothly to Hanoi or Noi Bai Airport.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can I go directly from Ninh Binh to board Daiichi Luxury Cruise on the same morning?',
+        a: 'Yes! Our early morning direct transfer from Tam Coc / Ninh Binh arrives at Cat Ba / Lan Ha Bay in time for midday cruise embarkation.'
+      }
+    ]
+  },
+  {
+    slug: 'what-to-pack-for-lan-ha-bay-overnight-cruise-checklist',
+    region: 'Lan Ha',
+    regionLabel: 'Lan Ha Bay · Packing Tips',
+    sourceBadge: '🌍 First-Timer Tips · English',
+    image: 'assets/blog/daiichi-luxury-cruise-lan-ha-2026.jpg',
+    readingTime: '4 min read',
+    title: {
+      en: 'What to Pack for a Lan Ha Bay Overnight Cruise: Essential Checklist & First-Timer Tips',
+      vi: 'Cần Chuẩn Bị Gì Khi Đi Du Thuyền Ngủ Đêm Vịnh Lan Hạ? Checklist Cho Khách Quốc Tế'
+    },
+    excerpt: {
+      en: 'A practical packing checklist for your Lan Ha Bay overnight cruise: passport rules, footwear for caves and kayaking, swimwear, evening attire, and luggage storage tips in Hanoi.',
+      vi: 'Danh sách đồ dùng cần mang khi đi du thuyền ngủ đêm vịnh Lan Hạ: hộ chiếu, trang phục, đồ bơi và mẹo gửi hành lý.'
+    },
+    keywords: [
+      'what to pack for Lan Ha Bay cruise',
+      'Vietnam overnight cruise packing list',
+      'Ha Long Lan Ha cruise passport requirement',
+      'cruise dress code Vietnam',
+      'Lan Ha Bay first time tips'
+    ],
+    sections: [
+      {
+        h2: '1. Mandatory Document: Original Passport & Valid Visa',
+        p: 'Vietnamese maritime authorities require overnight cruise registration for every passenger. Please bring your original passport (or send a clear photo of your passport & Vietnam visa/entry stamp in advance to our reservation team for smooth express check-in).'
+      },
+      {
+        h2: '2. Clothing & Footwear for Day & Evening',
+        p: '• Daytime: Lightweight breathable clothing, swimsuit, sunglasses, reef-safe sunscreen, hat, and water shoes or secure sandals for kayaking and beach stops.\n• Evening: Smart-casual resort wear for dinner and sunset cocktails, plus a light sweater or windbreaker from November through March when bay breezes cool down after dark.'
+      },
+      {
+        h2: '3. Smart Luggage Tip for Hanoi Travelers',
+        p: 'While our VIP Limousines and cruise cabins comfortably fit standard suitcases, many travelers returning to the same Hanoi hotel pack a light overnight duffel and leave large luggage safely at their hotel reception.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Is there Wi-Fi and power outlets in cabins on Daiichi Luxury Cruise?',
+        a: 'Yes! Cabins feature universal power outlets and Wi-Fi is available in common areas (note that mobile signal can naturally fluctuate among tall limestone islands).'
+      },
+      {
+        q: 'Do I need cash onboard the cruise?',
+        a: 'Meals and scheduled excursions are included, while drinks or spa services can be settled at check-out by card or cash (VND/USD).'
+      }
+    ]
+  }
+];
+
 async function run() {
   const today = new Date().toISOString().split('T')[0];
 
@@ -1042,9 +1620,10 @@ async function run() {
     }
   }
 
-  // If called with --daily flag, hunt today's hottest Northern Vietnam tourism event & download a fresh real photo from the web
+  // If called with --daily flag, hunt today's hottest Northern Vietnam tourism event (Vietnamese) & download a fresh real photo from the web
   const isDailyCron = process.argv.includes('--daily');
-  if (isDailyCron && !existingPosts.some((p) => p.date === today && (p.isAutoDaily || p.isLiveNorthernEvent))) {
+  const isDailyEnCron = process.argv.includes('--daily-en');
+  if (isDailyCron && !existingPosts.some((p) => p.date === today && p.lang !== 'en' && (p.isAutoDaily || p.isLiveNorthernEvent))) {
     const hotEvent = await fetchNorthernVietnamHotEvent(existingPosts);
     if (hotEvent) {
       const slug = `${slugify(hotEvent.headline).slice(0, 62)}-${today}`;
@@ -1113,6 +1692,98 @@ async function run() {
 
       existingPosts.unshift(newPost);
       console.log(`Published live Northern Vietnam event: "${hotEvent.headline}" (${hotEvent.source})`);
+    }
+  }
+
+  // If called with --daily-en flag, publish 1 high-intent English SEO guide per day for international travelers
+  if (isDailyEnCron && !existingPosts.some((p) => p.date === today && p.lang === 'en')) {
+    const existingSlugs = new Set(existingPosts.map((p) => p.slug));
+    const nextEnTopic = EN_INTERNATIONAL_TOPICS.find((t) => !existingSlugs.has(t.slug));
+    if (nextEnTopic) {
+      const likes = 265 + ((existingPosts.length * 23) % 130);
+      const views = 1640 + ((existingPosts.length * 83) % 880);
+      const newEnPost = {
+        id: 'blog-en-' + Date.now().toString().slice(-6),
+        date: today,
+        lang: 'en',
+        isAutoDaily: false,
+        isInternationalEn: true,
+        initialLikes: likes,
+        initialViews: views,
+        ...nextEnTopic
+      };
+      existingPosts.unshift(newEnPost);
+      console.log(`Published English international SEO guide: "${nextEnTopic.title.en}" (${nextEnTopic.slug})`);
+    } else {
+      // After all curated EN guides are live, fetch a fresh English Vietnam travel spotlight via Google News EN RSS
+      try {
+        const enRssUrl = 'https://news.google.com/rss/search?q=' + encodeURIComponent('Ha Long Bay OR Lan Ha Bay OR Cat Ba OR Ninh Binh OR Hanoi travel Vietnam') + '&hl=en-US&gl=US&ceid=US:en';
+        const res = await fetch(enRssUrl, {
+          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; DaiichiSEOBot/2.0)' },
+          signal: AbortSignal.timeout(12000)
+        });
+        if (res.ok) {
+          const xml = await res.text();
+          const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+          for (const m of items.slice(0, 10)) {
+            const rawTitle = (m[1].match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+            const cleanTitle = rawTitle.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+            if (!cleanTitle || cleanTitle.length < 20) continue;
+            const low = cleanTitle.toLowerCase();
+            if (NEGATIVE_KEYWORDS.some((kw) => low.includes(kw))) continue;
+            const parts = cleanTitle.split(' - ');
+            const source = parts.length > 1 ? parts.pop().trim() : 'International Travel News';
+            const headline = parts.join(' - ').trim();
+            const slug = `en-${slugify(headline).slice(0, 58)}-${today}`;
+            if (existingSlugs.has(slug)) continue;
+            const photo = await downloadFreshNorthernTravelPhoto('Lan Ha Bay Cat Ba Vietnam cruise', slug, existingPosts);
+            existingPosts.unshift({
+              id: 'blog-en-' + Date.now().toString().slice(-6),
+              slug,
+              date: today,
+              lang: 'en',
+              isAutoDaily: false,
+              isInternationalEn: true,
+              region: 'Lan Ha',
+              regionLabel: 'Northern Vietnam · Global Travel News',
+              sourceBadge: `🌍 International Travel Spotlight · ${source}`,
+              image: photo,
+              initialLikes: 240 + ((existingPosts.length * 17) % 110),
+              initialViews: 1480 + ((existingPosts.length * 67) % 740),
+              readingTime: '4 min read',
+              title: {
+                en: `Northern Vietnam Travel Update (${today}): ${headline}`,
+                vi: `Tin Du Lịch Quốc Tế Miền Bắc (${today}): ${headline}`
+              },
+              excerpt: {
+                en: `Featured by ${source}: "${headline}". Explore what international travelers are discovering across Hanoi, Ninh Binh, Cat Ba Island, and 5-star Lan Ha Bay overnight cruises.`,
+                vi: `Tổng hợp từ ${source}: "${headline}". Gợi ý kết hợp du thuyền 5★ Vịnh Lan Hạ cho du khách quốc tế.`
+              },
+              keywords: ['Northern Vietnam travel', 'Lan Ha Bay cruise', 'Cat Ba Island', 'Daiichi Luxury Cruise', 'Vietnam 2026 travel guide'],
+              sections: [
+                {
+                  h2: `1. Today's Northern Vietnam Travel Highlight (${today})`,
+                  p: `As reported by ${source}, "${headline}" is capturing attention among travelers planning a Northern Vietnam itinerary. Combining Hanoi's heritage streets with an overnight voyage through the emerald limestone karsts of Lan Ha Bay remains one of Southeast Asia's most memorable experiences.`
+                },
+                {
+                  h2: '2. Seamless Connection to 5-Star Lan Ha Bay Cruises',
+                  p: 'Daiichi Travel operates direct daily VIP Limousines from Hanoi Old Quarter and Ninh Binh straight to Cat Ba / Lan Ha Bay boarding pier in approximately 2.5 hours. Book directly with the cruise operator for private balcony suites, kayaking at Dark & Bright Cave, and 24/7 English concierge assistance.'
+                }
+              ],
+              faqs: [
+                {
+                  q: 'How can international travelers book Daiichi Luxury Cruise directly?',
+                  a: 'You can reserve directly online at daiichitravel.com or message our 24/7 English concierge on WhatsApp (+84 961 004 709) for instant cabin availability and Hanoi transfer coordination.'
+                }
+              ]
+            });
+            console.log(`Published live English travel spotlight: "${headline}" (${source})`);
+            break;
+          }
+        }
+      } catch (err) {
+        console.warn('EN RSS fallback skipped:', err.message);
+      }
     }
   }
 

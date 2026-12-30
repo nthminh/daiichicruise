@@ -560,12 +560,26 @@ async function fetchLiveTrendingHeadline(queryStr) {
   return null;
 }
 
-function buildHtmlPage(post) {
+function buildHtmlPage(post, allPosts = []) {
   const isEn = post.lang === 'en';
   const pageTitle = isEn ? (post.title.en || post.title.vi) : post.title.vi;
   const pageExcerpt = isEn ? (post.excerpt.en || post.excerpt.vi) : post.excerpt.vi;
   const numLocale = isEn ? 'en-US' : 'vi-VN';
   const canonicalUrl = `https://daiichicruise.vn/seo/blog/${post.slug}`;
+
+  // Pick 6 deterministic related internal links so Googlebot crawls & indexes all blog articles
+  const others = (allPosts || []).filter((p) => p && p.slug && p.slug !== post.slug);
+  const myIdx = (allPosts || []).findIndex((p) => p && p.slug === post.slug);
+  const sameLang = others.filter((p) => (p.lang === 'en') === isEn);
+  const pool = sameLang.length >= 6 ? sameLang : others;
+  const relatedPosts = [];
+  if (pool.length) {
+    const start = Math.max(0, myIdx) % pool.length;
+    for (let i = 0; i < Math.min(6, pool.length); i++) {
+      relatedPosts.push(pool[(start + i * 3) % pool.length]);
+    }
+  }
+  const uniqueRelated = relatedPosts.filter((p, idx, arr) => arr.findIndex((x) => x.slug === p.slug) === idx).slice(0, 6);
   const imgUrl = post.image.startsWith('http')
     ? post.image
     : `https://daiichicruise.vn/${post.image.replace(/^\/+/, '')}`;
@@ -694,6 +708,12 @@ function buildHtmlPage(post) {
   details p{margin:10px 0 0;color:var(--ink2);font-size:14.5px}
   .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
   .tag{background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:20px;font-size:12.5px;color:var(--ink2)}
+  .related-sec{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+  .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+  .related-card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--navy);transition:border-color .2s,transform .2s}
+  .related-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .related-card .rc-meta{font-size:11.5px;color:var(--ink2);margin-bottom:4px}
+  .related-card .rc-title{font-weight:700;font-size:14px;line-height:1.4;color:var(--navy)}
   footer{font-size:13px;color:var(--ink2);border-top:1px solid var(--line);margin-top:48px;padding-top:20px}
 </style>
 </head>
@@ -701,7 +721,7 @@ function buildHtmlPage(post) {
 <header>
   <a class="brand notranslate" translate="no" href="/">⚓ DAIICHI CRUISE · LAN HA BAY</a>
   <div style="display:flex;gap:14px;align-items:center;font-size:13px">
-    <a href="/#blog" style="color:#fff;text-decoration:none;font-weight:600">${isEn ? '← Travel Guide' : '← Cẩm Nang Du Lịch'}</a>
+    <a href="/seo/blog" style="color:#fff;text-decoration:none;font-weight:600">${isEn ? '← All Travel Guides' : '← Tất Cả Cẩm Nang Du Lịch'}</a>
     <a href="${isEn ? 'https://wa.me/84961004709' : 'tel:19009070'}" style="color:var(--gold);text-decoration:none;font-weight:800">${isEn ? '💬 WhatsApp +84 961 004 709' : '📞 1900 9070'}</a>
   </div>
 </header>
@@ -768,6 +788,31 @@ function buildHtmlPage(post) {
     <h2 style="font-family:'Cormorant Garamond','Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--navy);font-size:24px;margin:0 0 14px">${isEn ? 'Frequently Asked Questions' : 'Câu Hỏi Thường Gặp'}</h2>
     ${post.faqs.map((f) => `<details open><summary>${f.q}</summary><p>${f.a}</p></details>`).join('\n    ')}
   </div>`
+      : ''
+  }
+
+  ${
+    uniqueRelated.length
+      ? `<section class="related-sec" aria-label="${isEn ? 'Related Travel Guides' : 'Bài Viết Liên Quan'}">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h2 style="font-family:'Cormorant Garamond','Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--navy);font-size:24px;margin:0">${isEn ? 'Explore More Lan Ha Bay & Vietnam Guides' : 'Bài Viết Cẩm Nang Du Lịch Liên Quan'}</h2>
+      <a href="/seo/blog" style="font-size:13.5px;font-weight:700;color:#92400E;text-decoration:none">${isEn ? 'View all guides →' : 'Xem toàn bộ bài viết →'}</a>
+    </div>
+    <div class="related-grid">
+      ${uniqueRelated
+        .map((rp) => {
+          const rTitle = rp.lang === 'en' ? (rp.title.en || rp.title.vi) : rp.title.vi;
+          return `<a class="related-card" href="/seo/blog/${rp.slug}"><div class="rc-meta">📍 ${rp.regionLabel || 'Lan Ha Bay'} · ${rp.date || ''}</div><div class="rc-title">${rTitle}</div></a>`;
+        })
+        .join('\n      ')}
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;font-size:13px">
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="${isEn ? '/en/lan-ha-overnight-cruise' : '/vi/du-thuyen-ngu-dem-lan-ha'}">${isEn ? '⚓ 5★ Lan Ha Bay Overnight Cruise' : '⚓ Du Thuyền Ngủ Đêm Vịnh Lan Hạ 5★'}</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="${isEn ? '/en/lan-ha-bay-day-cruise' : '/vi/du-thuyen-ngay-vinh-lan-ha'}">${isEn ? '☀️ Lan Ha Bay Day Cruise' : '☀️ Tour Du Thuyền Ngày Vịnh Lan Hạ'}</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="${isEn ? '/en/hanoi-to-cat-ba-bus' : '/vi/xe-ha-noi-di-cat-ba'}">${isEn ? '🚌 Hanoi ⇄ Cat Ba VIP Limousine' : '🚌 Xe Limousine Hà Nội ⇄ Cát Bà'}</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:#92400E;border-color:#FCD34D;background:#FFFBEB" href="/boc-tham-trung-thuong">${isEn ? '🎁 Weekly Free 5★ Cruise Lucky Draw' : '🎁 Bốc Thăm Phòng 5★ Miễn Phí'}</a>
+    </div>
+  </section>`
       : ''
   }
 
@@ -1824,11 +1869,103 @@ async function run() {
     };
   });
 
-  // Write static HTML pages for every post
+function buildBlogHubHtml(allPosts) {
+  const enPosts = allPosts.filter((p) => p.lang === 'en');
+  const viPosts = allPosts.filter((p) => p.lang !== 'en');
+  const renderCard = (p) => {
+    const isEn = p.lang === 'en';
+    const title = isEn ? (p.title.en || p.title.vi) : p.title.vi;
+    const excerpt = isEn ? (p.excerpt.en || p.excerpt.vi) : p.excerpt.vi;
+    return `      <a class="card" href="/seo/blog/${p.slug}">
+        <div class="card-meta"><span class="pill">${isEn ? 'EN' : 'VI'}</span><span>${p.regionLabel || 'Lan Ha Bay'}</span><span>📅 ${p.date || ''}</span></div>
+        <h3>${title}</h3>
+        <p>${String(excerpt || '').slice(0, 150)}${String(excerpt || '').length > 150 ? '…' : ''}</p>
+      </a>`;
+  };
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'Daiichi Cruise Travel Guide & Lan Ha Bay Blog',
+    url: 'https://daiichicruise.vn/seo/blog',
+    publisher: { '@type': 'Organization', name: 'Daiichi Cruise & Daiichi Travel', url: 'https://daiichicruise.vn' }
+  };
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lan Ha Bay &amp; Northern Vietnam Travel Guide (${allPosts.length} Articles) | Daiichi Cruise</title>
+<meta name="description" content="Official bilingual travel guide (English &amp; Vietnamese) for 5-star Lan Ha Bay overnight cruises, Cat Ba Island, Ha Long Bay, Ninh Binh, and Hanoi VIP Limousine transfers by Daiichi Cruise." />
+<link rel="canonical" href="https://daiichicruise.vn/seo/blog" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Lan Ha Bay &amp; Northern Vietnam Travel Guide | Daiichi Cruise" />
+<meta property="og:url" content="https://daiichicruise.vn/seo/blog" />
+<meta property="og:image" content="https://daiichicruise.vn/assets/blog/daiichi-luxury-cruise-lan-ha-2026.jpg" />
+<script type="application/ld+json">${JSON.stringify(schema)}</script>
+<style>
+  :root{--navy:#0A192F;--gold:#D4A648;--ink:#1E293B;--ink2:#475569;--line:#E2E8F0;--ivory:#FAF8F4}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Plus Jakarta Sans','Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.6}
+  header{background:var(--navy);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid rgba(212,166,72,.3)}
+  header a.brand{color:var(--gold);text-decoration:none;font-weight:800;letter-spacing:.08em;font-size:16px}
+  main{max-width:1120px;margin:0 auto;padding:36px 20px 72px}
+  h1{color:var(--navy);font-size:clamp(26px,4vw,38px);margin:0 0 10px}
+  h2{color:var(--navy);font-size:22px;margin:34px 0 14px;padding-bottom:8px;border-bottom:2px solid rgba(212,166,72,.35)}
+  .sub{color:var(--ink2);font-size:15.5px;max-width:760px;margin:0 0 24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-bottom:8px}
+  .pill{background:rgba(212,166,72,.2);color:#92400E;font-weight:800;padding:2px 8px;border-radius:12px;font-size:11px}
+  .card h3{margin:0 0 8px;font-size:16px;line-height:1.38;color:var(--navy)}
+  .card p{margin:0;font-size:13.5px;color:var(--ink2)}
+  .quick-nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+  .qbtn{display:inline-block;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none}
+  .qbtn.gold{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">⚓ DAIICHI CRUISE · LAN HA BAY</a>
+  <div style="display:flex;gap:16px;align-items:center;font-size:13px">
+    <a href="/" style="color:#fff;text-decoration:none;font-weight:600">Home</a>
+    <a href="/en/lan-ha-overnight-cruise" style="color:#fff;text-decoration:none;font-weight:600">5★ Overnight Cruise</a>
+    <a href="/boc-tham-trung-thuong" style="color:#fde047;text-decoration:none;font-weight:800">🎁 Weekly Lucky Draw</a>
+  </div>
+</header>
+<main>
+  <h1>Lan Ha Bay, Cat Ba &amp; Northern Vietnam Travel Guides</h1>
+  <p class="sub">Complete curated collection of ${allPosts.length} bilingual travel guides, cruise reviews, transfer tips, and daily Northern Vietnam updates published directly by Daiichi Cruise &amp; Daiichi Travel.</p>
+  <div class="quick-nav">
+    <a class="qbtn gold" href="#english-guides">🌍 English International Guides (${enPosts.length})</a>
+    <a class="qbtn" href="#vietnamese-guides">🇻🇳 Cẩm Nang Tiếng Việt (${viPosts.length})</a>
+    <a class="qbtn" href="/en/lan-ha-overnight-cruise">⚓ 5★ Lan Ha Bay Overnight Cruise</a>
+    <a class="qbtn" href="/vi/du-thuyen-ngu-dem-lan-ha">🚢 Du Thuyền Ngủ Đêm Vịnh Lan Hạ</a>
+    <a class="qbtn" href="/boc-tham-trung-thuong">🎁 Free 5★ Cabin Lucky Draw</a>
+  </div>
+
+  <h2 id="english-guides">🌍 English Guides for International Travelers (${enPosts.length})</h2>
+  <div class="grid">
+${enPosts.map(renderCard).join('\n')}
+  </div>
+
+  <h2 id="vietnamese-guides">🇻🇳 Cẩm Nang Du Lịch Miền Bắc &amp; Vịnh Lan Hạ (${viPosts.length})</h2>
+  <div class="grid">
+${viPosts.map(renderCard).join('\n')}
+  </div>
+</main>
+</body>
+</html>`;
+}
+
+  // Write static HTML pages for every post (with 6 related internal links per article)
   for (const post of existingPosts) {
     const htmlPath = path.join(BLOG_DIR, `${post.slug}.html`);
-    fs.writeFileSync(htmlPath, buildHtmlPage(post), 'utf8');
+    fs.writeFileSync(htmlPath, buildHtmlPage(post, existingPosts), 'utf8');
   }
+
+  // Write static crawlable Blog Hub at seo/blog/index.html (/seo/blog) so Googlebot reaches every post in 1 click
+  fs.writeFileSync(path.join(BLOG_DIR, 'index.html'), buildBlogHubHtml(existingPosts), 'utf8');
 
   // Write shared/blog_posts.js
   const jsContent = `/* ============================================================
@@ -1844,6 +1981,13 @@ window.DT_BLOG_POSTS = ${JSON.stringify(existingPosts, null, 2)};
     let sitemap = fs.readFileSync(SITEMAP_FILE, 'utf8');
     // Normalize any legacy .html blog URLs in sitemap.xml
     sitemap = sitemap.replace(/(<loc>https:\/\/daiichicruise\.vn\/seo\/blog\/[^<]+?)\.html(<\/loc>)/g, '$1$2');
+    const hubLoc = 'https://daiichicruise.vn/seo/blog';
+    if (!sitemap.includes(`<loc>${hubLoc}</loc>`)) {
+      sitemap = sitemap.replace(
+        '</urlset>',
+        `  <url>\n    <loc>${hubLoc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>\n</urlset>`
+      );
+    }
     for (const post of existingPosts) {
       const loc = `https://daiichicruise.vn/seo/blog/${post.slug}`;
       if (!sitemap.includes(`<loc>${loc}</loc>`)) {

@@ -55,6 +55,12 @@
   details p{margin:10px 0 0;color:var(--ink2);font-size:14.5px}
   .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
   .tag{background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:20px;font-size:12.5px;color:var(--ink2)}
+  .related-sec{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+  .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+  .related-card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--navy);transition:border-color .2s,transform .2s}
+  .related-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .related-card .rc-meta{font-size:11.5px;color:var(--ink2);margin-bottom:4px}
+  .related-card .rc-title{font-weight:700;font-size:14px;line-height:1.4;color:var(--navy)}
   footer{font-size:13px;color:var(--ink2);border-top:1px solid var(--line);margin-top:48px;padding-top:20px}
 </style>
 </head>
@@ -62,7 +68,7 @@
 <header>
   <a class="brand notranslate" translate="no" href="/">⚓ DAIICHI CRUISE · LAN HA BAY</a>
   <div style="display:flex;gap:14px;align-items:center;font-size:13px">
-    <a href="/#blog" style="color:#fff;text-decoration:none;font-weight:600">← Cẩm Nang Du Lịch</a>
+    <a href="/seo/blog" style="color:#fff;text-decoration:none;font-weight:600">← Tất Cả Cẩm Nang Du Lịch</a>
     <a href="tel:19009070" style="color:var(--gold);text-decoration:none;font-weight:800">📞 1900 9070</a>
   </div>
 </header>
@@ -155,6 +161,27 @@ Liên hệ Daiichi để được tư vấn lịch trình phù hợp với ngày
     <details open><summary>Làm sao để đặt phòng Daiichi Luxury Cruise trực tiếp với giá gốc từ chủ tàu?</summary><p>Quý khách có thể đặt trực tiếp tại website chính thức daiichicruise.vn hoặc liên hệ Hotline 1900 9070 / Zalo & WhatsApp +84 961 004 709 để được tư vấn chọn hạng phòng đẹp nhất và nhận ưu đãi tốt nhất.</p></details>
     <details open><summary>Daiichi Luxury Cruise có hỗ trợ xe đưa đón khứ hồi từ Hà Nội hoặc Ninh Bình không?</summary><p>Có! Hệ sinh thái Daiichi Travel vận hành xe Limousine & Bus cao tốc hàng ngày đón tận nơi từ Phố Cổ Hà Nội, Hải Phòng và Ninh Bình đến thẳng bến tàu, giúp hành trình liền mạch và tiết kiệm tối đa thời gian.</p></details>
   </div>
+
+  <section class="related-sec" aria-label="Bài Viết Liên Quan">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h2 style="font-family:'Cormorant Garamond','Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--navy);font-size:24px;margin:0">Bài Viết Cẩm Nang Du Lịch Liên Quan</h2>
+      <a href="/seo/blog" style="font-size:13.5px;font-weight:700;color:#92400E;text-decoration:none">Xem toàn bộ bài viết →</a>
+    </div>
+    <div class="related-grid">
+      <a class="related-card" href="/seo/blog/hang-sang-toi-vinh-lan-ha-kinh-nghiem-tham-quan"><div class="rc-meta">📍 Vịnh Lan Hạ · Daiichi Luxury Cruise · 2026-12-10</div><div class="rc-title">Hang Sáng Tối vịnh Lan Hạ: Kinh nghiệm tham quan</div></a>
+      <a class="related-card" href="/seo/blog/tour-du-thuyen-di-sau-vao-vinh-lan-ha-co-gi-khac-biet"><div class="rc-meta">📍 Vịnh Lan Hạ · Daiichi Luxury Cruise · 2026-12-09</div><div class="rc-title">Tour du thuyền đi sâu vào vịnh Lan Hạ có gì khác biệt?</div></a>
+      <a class="related-card" href="/seo/blog/di-du-thuyen-ha-long-co-nen-chon-goi-xe-dua-don-tu-ha-noi"><div class="rc-meta">📍 Hà Nội · Đồng Bài · Cát Bà · 2026-12-09</div><div class="rc-title">Đi du thuyền Hạ Long có nên chọn gói xe đưa đón từ Hà Nội?</div></a>
+      <a class="related-card" href="/seo/blog/tour-du-thuyen-ha-long-lan-ha-phu-hop-voi-nhung-doi-tuong-nao"><div class="rc-meta">📍 Vịnh Hạ Long · Vịnh Lan Hạ · 2026-12-08</div><div class="rc-title">Tour du thuyền Hạ Long Lan Hạ phù hợp với những đối tượng nào?</div></a>
+      <a class="related-card" href="/seo/blog/du-thuyen-co-ban-cong-rieng-vi-sao-day-la-tieu-chi-dang-quan-tam-khi"><div class="rc-meta">📍 Vịnh Lan Hạ · Daiichi Luxury Cruise · 2026-12-07</div><div class="rc-title">Du thuyền có ban công riêng – Vì sao đây là tiêu chí đáng quan tâm khi đặt tour?</div></a>
+      <a class="related-card" href="/seo/blog/nha-hang-daiichi-luxury-cruise-thuong-thuc-am-thuc-trong-khong-gian"><div class="rc-meta">📍 Vịnh Lan Hạ · Daiichi Luxury Cruise · 2026-12-07</div><div class="rc-title">Nhà hàng Daiichi Luxury Cruise – Thưởng thức ẩm thực trong không gian rộng mở</div></a>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;font-size:13px">
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="/vi/du-thuyen-ngu-dem-lan-ha">⚓ Du Thuyền Ngủ Đêm Vịnh Lan Hạ 5★</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="/vi/du-thuyen-ngay-vinh-lan-ha">☀️ Tour Du Thuyền Ngày Vịnh Lan Hạ</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="/vi/xe-ha-noi-di-cat-ba">🚌 Xe Limousine Hà Nội ⇄ Cát Bà</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:#92400E;border-color:#FCD34D;background:#FFFBEB" href="/boc-tham-trung-thuong">🎁 Bốc Thăm Phòng 5★ Miễn Phí</a>
+    </div>
+  </section>
 
   <div class="tags">
     <span class="tag">#Du thuyền Hạ Long hay Lan Hạ</span><span class="tag">#So sánh Hạ Long Lan Hạ</span><span class="tag">#du lịch vịnh Lan Hạ</span><span class="tag">#du lịch vịnh Hạ Long</span>

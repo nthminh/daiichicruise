@@ -55,6 +55,12 @@
   details p{margin:10px 0 0;color:var(--ink2);font-size:14.5px}
   .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
   .tag{background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:20px;font-size:12.5px;color:var(--ink2)}
+  .related-sec{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+  .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+  .related-card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--navy);transition:border-color .2s,transform .2s}
+  .related-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .related-card .rc-meta{font-size:11.5px;color:var(--ink2);margin-bottom:4px}
+  .related-card .rc-title{font-weight:700;font-size:14px;line-height:1.4;color:var(--navy)}
   footer{font-size:13px;color:var(--ink2);border-top:1px solid var(--line);margin-top:48px;padding-top:20px}
 </style>
 </head>
@@ -62,7 +68,7 @@
 <header>
   <a class="brand notranslate" translate="no" href="/">⚓ DAIICHI CRUISE · LAN HA BAY</a>
   <div style="display:flex;gap:14px;align-items:center;font-size:13px">
-    <a href="/#blog" style="color:#fff;text-decoration:none;font-weight:600">← Cẩm Nang Du Lịch</a>
+    <a href="/seo/blog" style="color:#fff;text-decoration:none;font-weight:600">← Tất Cả Cẩm Nang Du Lịch</a>
     <a href="tel:19009070" style="color:var(--gold);text-decoration:none;font-weight:800">📞 1900 9070</a>
   </div>
 </header>
@@ -128,6 +134,27 @@
     <details open><summary>Nên đi Ninh Bình vào mùa nào đẹp nhất trong năm?</summary><p>Tháng 1–3 âm lịch là mùa lễ hội xuân Chùa Bái Đính – Tràng An; cuối tháng 5 đến đầu tháng 6 là mùa lúa chín vàng rực tại Tam Cốc; tháng 6–7 là mùa sen nở hồng rực dưới chân Hang Múa; và tháng 9–11 là mùa thu nắng vàng dịu mát.</p></details>
     <details open><summary>Từ Ninh Bình đi thẳng ra Vịnh Lan Hạ – Cát Bà bằng cách nào?</summary><p>Daiichi Travel có tuyến xe Limousine & Bus đón trực tiếp tại khu vực Tam Cốc / Tràng An (Ninh Bình) đi thẳng ra bến tàu Cát Bà hàng ngày với giá chỉ từ 250.000đ/khách.</p></details>
   </div>
+
+  <section class="related-sec" aria-label="Bài Viết Liên Quan">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h2 style="font-family:'Cormorant Garamond','Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--navy);font-size:24px;margin:0">Bài Viết Cẩm Nang Du Lịch Liên Quan</h2>
+      <a href="/seo/blog" style="font-size:13.5px;font-weight:700;color:#92400E;text-decoration:none">Xem toàn bộ bài viết →</a>
+    </div>
+    <div class="related-grid">
+      <a class="related-card" href="/seo/blog/kinh-nghiem-du-thuyen-vinh-lan-ha-cat-ba-tu-a-z"><div class="rc-meta">📍 Vịnh Lan Hạ · Cát Bà · 2026-10-22</div><div class="rc-title">National Geographic Vinh Danh Vịnh Lan Hạ Là "Xứ Sở Thần Tiên Nổi Trên Mặt Nước": Kinh Nghiệm Đi Tự Túc A–Z (2026)</div></a>
+      <a class="related-card" href="/seo/blog/mo-tuyen-du-lich-ket-noi-vinh-ha-long-quang-ninh-vinh-lan-ha-h-2026-12-27"><div class="rc-meta">📍 Vịnh Hạ Long · Quảng Ninh · 2026-12-27</div><div class="rc-title">🔥 Tin Nóng Du Lịch Miền Bắc (2026-12-27): Mở tuyến du lịch kết nối vịnh Hạ Long (Quảng Ninh) - vịnh Lan Hạ (Hải Phòng)</div></a>
+      <a class="related-card" href="/seo/blog/5-toa-do-ngam-hoa-xuan-no-ro-dep-nhat-mien-bac-ngay-giap-tet-2026-12-24"><div class="rc-meta">📍 Sự Kiện Du Lịch Miền Bắc · 2026-12-24</div><div class="rc-title">🔥 Tin Nóng Du Lịch Miền Bắc (2026-12-24): 5 tọa độ ngắm hoa xuân nở rộ đẹp nhất miền Bắc ngày giáp Tết</div></a>
+      <a class="related-card" href="/seo/blog/di-san-the-gioi-lien-tinh-vinh-ha-long-cat-ba-diem-den-thinh-h-2026-12-21"><div class="rc-meta">📍 Vịnh Hạ Long · Quảng Ninh · 2026-12-21</div><div class="rc-title">🔥 Tin Nóng Du Lịch Miền Bắc (2026-12-21): Di sản thế giới liên tỉnh Vịnh Hạ Long - Cát Bà: Điểm đến thịnh hành tại Việt Nam</div></a>
+      <a class="related-card" href="/seo/blog/len-do-ngam-mua-hoa-mai-anh-dao-o-ha-giang-2026-12-18"><div class="rc-meta">📍 Hà Giang · Đông Bắc · 2026-12-18</div><div class="rc-title">🔥 Tin Nóng Du Lịch Miền Bắc (2026-12-18): Lên đồ ngắm mùa hoa mai anh đào ở Hà Giang</div></a>
+      <a class="related-card" href="/seo/blog/daiichi-luxury-cruise-du-thuyen-5-sao-moi"><div class="rc-meta">📍 Vịnh Lan Hạ · Daiichi Luxury Cruise · 2026-12-17</div><div class="rc-title">Daiichi Luxury Cruise – Du thuyền 5 sao mới với khoản đầu tư khoảng 180 tỷ đồng trên vịnh di sản</div></a>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;font-size:13px">
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="/vi/du-thuyen-ngu-dem-lan-ha">⚓ Du Thuyền Ngủ Đêm Vịnh Lan Hạ 5★</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="/vi/du-thuyen-ngay-vinh-lan-ha">☀️ Tour Du Thuyền Ngày Vịnh Lan Hạ</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="/vi/xe-ha-noi-di-cat-ba">🚌 Xe Limousine Hà Nội ⇄ Cát Bà</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:#92400E;border-color:#FCD34D;background:#FFFBEB" href="/boc-tham-trung-thuong">🎁 Bốc Thăm Phòng 5★ Miễn Phí</a>
+    </div>
+  </section>
 
   <div class="tags">
     <span class="tag">#du lịch Ninh Bình 2026</span><span class="tag">#kinh nghiệm đi Tràng An</span><span class="tag">#Tam Cốc Hang Múa</span><span class="tag">#xe Ninh Bình đi Cát Bà</span><span class="tag">#Di sản thế giới Tràng An</span>

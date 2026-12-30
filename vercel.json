@@ -133,16 +133,6 @@
       "permanent": true
     },
     {
-      "source": "/seo/blog/index.html",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/seo/blog",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/en/lan-ha-bay-overnight-cruise.html",
       "destination": "/en/lan-ha-overnight-cruise",
       "permanent": true

@@ -55,6 +55,12 @@
   details p{margin:10px 0 0;color:var(--ink2);font-size:14.5px}
   .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
   .tag{background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:20px;font-size:12.5px;color:var(--ink2)}
+  .related-sec{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+  .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+  .related-card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--navy);transition:border-color .2s,transform .2s}
+  .related-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .related-card .rc-meta{font-size:11.5px;color:var(--ink2);margin-bottom:4px}
+  .related-card .rc-title{font-weight:700;font-size:14px;line-height:1.4;color:var(--navy)}
   footer{font-size:13px;color:var(--ink2);border-top:1px solid var(--line);margin-top:48px;padding-top:20px}
 </style>
 </head>
@@ -62,7 +68,7 @@
 <header>
   <a class="brand notranslate" translate="no" href="/">⚓ DAIICHI CRUISE · LAN HA BAY</a>
   <div style="display:flex;gap:14px;align-items:center;font-size:13px">
-    <a href="/#blog" style="color:#fff;text-decoration:none;font-weight:600">← Travel Guide</a>
+    <a href="/seo/blog" style="color:#fff;text-decoration:none;font-weight:600">← All Travel Guides</a>
     <a href="https://wa.me/84961004709" style="color:var(--gold);text-decoration:none;font-weight:800">💬 WhatsApp +84 961 004 709</a>
   </div>
 </header>
@@ -131,6 +137,27 @@
     <details open><summary>How do I get from Hanoi to Lan Ha Bay for an overnight cruise?</summary><p>Daiichi Travel provides direct daily VIP Limousine and express bus transfers from Hanoi Old Quarter hotels directly to Cat Ba / Lan Ha Bay boarding pier in approximately 2.5 hours.</p></details>
     <details open><summary>Are meals and kayaking included on Daiichi Luxury Cruise?</summary><p>Yes. All overnight cruises include full-board gourmet meals, entrance and sightseeing fees, kayaking or bamboo boat excursions, cooking demonstrations, Tai Chi morning sessions, and English-speaking onboard concierge service.</p></details>
   </div>
+
+  <section class="related-sec" aria-label="Related Travel Guides">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h2 style="font-family:'Cormorant Garamond','Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--navy);font-size:24px;margin:0">Explore More Lan Ha Bay & Vietnam Guides</h2>
+      <a href="/seo/blog" style="font-size:13.5px;font-weight:700;color:#92400E;text-decoration:none">View all guides →</a>
+    </div>
+    <div class="related-grid">
+      <a class="related-card" href="/seo/blog/hon-150-000-khach-du-lich-do-don-ve-ha-giang-sapa-moc-chau-tro-2026-12-30"><div class="rc-meta">📍 Sa Pa · Lào Cai · Miền Bắc · 2026-12-30</div><div class="rc-title">🔥 Tin Nóng Du Lịch Miền Bắc (2026-12-30): Hơn 150.000 khách du lịch đổ dồn về Hà Giang, Sapa, Mộc Châu trong dịp tết Nhâm Dần</div></a>
+      <a class="related-card" href="/seo/blog/nam-2026-thanh-pho-bac-ninh-uoc-don-hon-7-2-trieu-luot-khach-d-2026-12-26"><div class="rc-meta">📍 Sự Kiện Du Lịch Miền Bắc · 2026-12-26</div><div class="rc-title">🔥 Tin Nóng Du Lịch Miền Bắc (2026-12-26): Năm 2026, thành phố Bắc Ninh ước đón hơn 7,2 triệu lượt khách du lịch</div></a>
+      <a class="related-card" href="/seo/blog/ha-noi-kich-cau-du-lich-tang-suc-hut-diem-den-dip-cuoi-nam-2026-12-23"><div class="rc-meta">📍 Hà Nội · Sự Kiện Du Lịch · 2026-12-23</div><div class="rc-title">🔥 Tin Nóng Du Lịch Miền Bắc (2026-12-23): Hà Nội kích cầu du lịch, tăng sức hút điểm đến dịp cuối năm</div></a>
+      <a class="related-card" href="/seo/blog/du-lich-hai-phong-huong-toi-tang-truong-ve-chat-luong-va-doanh-2026-12-20"><div class="rc-meta">📍 Vịnh Lan Hạ · Cát Bà · 2026-12-20</div><div class="rc-title">🔥 Tin Nóng Du Lịch Miền Bắc (2026-12-20): Du lịch Hải Phòng hướng tới tăng trưởng về chất lượng và doanh thu</div></a>
+      <a class="related-card" href="/seo/blog/nguoi-dan-trai-nghiem-le-hoi-van-hoa-am-thuc-quoc-te-ha-noi-20-2026-12-17"><div class="rc-meta">📍 Hà Nội · Sự Kiện Du Lịch · 2026-12-17</div><div class="rc-title">🔥 Tin Nóng Du Lịch Miền Bắc (2026-12-17): Người dân trải nghiệm Lễ hội Văn hóa Ẩm thực Quốc tế Hà Nội 2026 - Báo Tin tức và Dân tộc</div></a>
+      <a class="related-card" href="/seo/blog/lich-trinh-du-thuyen-ha-long-lan-ha-2-ngay-1-dem"><div class="rc-meta">📍 Vịnh Hạ Long · Vịnh Lan Hạ · 2026-12-17</div><div class="rc-title">Lịch trình du thuyền 5 sao Hạ Long – Lan Hạ 2 ngày 1 đêm chi tiết</div></a>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;font-size:13px">
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="/en/lan-ha-overnight-cruise">⚓ 5★ Lan Ha Bay Overnight Cruise</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="/en/lan-ha-bay-day-cruise">☀️ Lan Ha Bay Day Cruise</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="/en/hanoi-to-cat-ba-bus">🚌 Hanoi ⇄ Cat Ba VIP Limousine</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:#92400E;border-color:#FCD34D;background:#FFFBEB" href="/boc-tham-trung-thuong">🎁 Weekly Free 5★ Cruise Lucky Draw</a>
+    </div>
+  </section>
 
   <div class="tags">
     <span class="tag">#Lan Ha Bay vs Ha Long Bay</span><span class="tag">#Lan Ha Bay 5 star cruise</span><span class="tag">#best overnight cruise Vietnam</span><span class="tag">#Daiichi Luxury Cruise</span><span class="tag">#Cat Ba Island cruise from Hanoi</span>

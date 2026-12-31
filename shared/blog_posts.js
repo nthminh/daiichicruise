@@ -4,6 +4,61 @@
    ============================================================ */
 window.DT_BLOG_POSTS = [
   {
+    "id": "blog-en-153873",
+    "date": "2026-12-31",
+    "lang": "en",
+    "isAutoDaily": false,
+    "isInternationalEn": true,
+    "initialLikes": 309,
+    "initialViews": 1854,
+    "slug": "daiichi-luxury-cruise-glass-skywalk-lan-ha-bay-guide",
+    "region": "Lan Ha",
+    "regionLabel": "Daiichi Luxury 5★ · Ship Tour",
+    "sourceBadge": "🌍 Ship Spotlight · English",
+    "image": "assets/blog/daiichi-luxury-glass-skywalk-2026.jpg",
+    "readingTime": "5 min read",
+    "title": {
+      "en": "Inside Daiichi Luxury Cruise: Lan Ha Bay Glass Skywalk, Private Balcony Suites & Sundeck Jacuzzi",
+      "vi": "Khám Phá Du Thuyền 5★ Daiichi Luxury: Cầu Kính Vô Cực & Suite Ban Công Riêng"
+    },
+    "excerpt": {
+      "en": "Step aboard Daiichi Luxury Cruise in Lan Ha Bay. Explore our Indochine balcony suites, panoramic Glass Skywalk, four-season Jacuzzi, sunset deck lounge, and personalized 5-star Vietnamese hospitality.",
+      "vi": "Trải nghiệm không gian du thuyền 5 sao Daiichi Luxury trên vịnh Lan Hạ với cầu kính toàn cảnh, phòng suite ban công riêng và bể sục 4 mùa."
+    },
+    "keywords": [
+      "Daiichi Luxury Cruise",
+      "Lan Ha Bay glass skywalk cruise",
+      "5 star cruise Lan Ha Bay",
+      "private balcony cabin Lan Ha Bay",
+      "luxury cruise Cat Ba Vietnam"
+    ],
+    "sections": [
+      {
+        "h2": "1. The Signature Glass Skywalk Over Emerald Waters",
+        "p": "One of the most photographed features in Lan Ha Bay, the panoramic Glass Skywalk aboard Daiichi Luxury Cruise extends above the bow, giving guests unobstructed 360-degree views of towering limestone karsts and emerald waters — especially breathtaking during golden hour at sunset and misty sunrise mornings."
+      },
+      {
+        "h2": "2. Private Balcony Suites Crafted in Warm Indochine Elegance",
+        "p": "Every cabin aboard Daiichi Luxury Cruise is designed as a private sanctuary with floor-to-ceiling glass doors opening onto your own ocean-view balcony. From Junior and Senior Suites to spacious Connecting Family Suites and Honeymoon Suites with panoramic bathtubs, guests wake up directly facing the bay.",
+        "image": "assets/blog/daiichi-luxury-indochine-suite-2026.jpg"
+      },
+      {
+        "h2": "3. Fine Dining, Sunset Canapés & Four-Season Jacuzzi",
+        "p": "After kayaking through tranquil caves or swimming in secluded coves, unwind in the four-season sundeck Jacuzzi before enjoying sunset happy hour and a freshly prepared multi-course dinner featuring fresh local seafood alongside tailored vegetarian, vegan, or gluten-free menus upon request."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do all cabins on Daiichi Luxury Cruise have private balconies?",
+        "a": "Yes, every suite category aboard Daiichi Luxury Cruise features a private ocean-view balcony and floor-to-ceiling panoramic windows."
+      },
+      {
+        "q": "Can dietary requirements like vegetarian, vegan, or halal-friendly meals be arranged?",
+        "a": "Absolutely. Simply inform our reservation team via WhatsApp (+84 961 004 709) or when booking directly, and our onboard chefs will prepare dedicated menus for every meal."
+      }
+    ]
+  },
+  {
     "id": "blog-pha-dong-bai-2027",
     "slug": "lich-chay-va-bang-gia-ve-pha-dong-bai-cai-vieng-2027-chinh-thuc",
     "date": "2026-12-31",

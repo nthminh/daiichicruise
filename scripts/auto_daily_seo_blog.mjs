@@ -810,6 +810,12 @@ function buildHtmlPage(post, allPosts = []) {
       <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="${isEn ? '/en/lan-ha-overnight-cruise' : '/vi/du-thuyen-ngu-dem-lan-ha'}">${isEn ? '⚓ 5★ Lan Ha Bay Overnight Cruise' : '⚓ Du Thuyền Ngủ Đêm Vịnh Lan Hạ 5★'}</a>
       <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="${isEn ? '/en/lan-ha-bay-day-cruise' : '/vi/du-thuyen-ngay-vinh-lan-ha'}">${isEn ? '☀️ Lan Ha Bay Day Cruise' : '☀️ Tour Du Thuyền Ngày Vịnh Lan Hạ'}</a>
       <a class="tag" style="text-decoration:none;font-weight:700;color:var(--navy)" href="${isEn ? '/en/hanoi-to-cat-ba-bus' : '/vi/xe-ha-noi-di-cat-ba'}">${isEn ? '🚌 Hanoi ⇄ Cat Ba VIP Limousine' : '🚌 Xe Limousine Hà Nội ⇄ Cát Bà'}</a>
+      ${
+        !isEn
+          ? `<a class="tag" style="text-decoration:none;font-weight:800;color:#991B1B;border-color:#FCA5A5;background:#FEF2F2" href="/seo/blog/lich-chay-va-bang-gia-ve-pha-dong-bai-cai-vieng-2027-chinh-thuc">📢 Lịch &amp; Giá Phà Đồng Bài – Cái Viềng 2027</a>
+      <a class="tag" style="text-decoration:none;font-weight:700;color:#1E3A8A;border-color:#93C5FD;background:#EFF6FF" href="/seo/blog/huong-dan-di-chuyen-ha-noi-ben-sun-world-dong-bai-di-daiichi-cruise-2026">🚢 Đường Ra Cảng Sun World Đồng Bài</a>`
+          : `<a class="tag" style="text-decoration:none;font-weight:700;color:#1E3A8A;border-color:#93C5FD;background:#EFF6FF" href="/seo/blog/lich-chay-va-bang-gia-ve-pha-dong-bai-cai-vieng-2027-chinh-thuc">⛴️ 2027 Dong Bai Ferry Schedule &amp; Prices</a>`
+      }
       <a class="tag" style="text-decoration:none;font-weight:700;color:#92400E;border-color:#FCD34D;background:#FFFBEB" href="/boc-tham-trung-thuong">${isEn ? '🎁 Weekly Free 5★ Cruise Lucky Draw' : '🎁 Bốc Thăm Phòng 5★ Miễn Phí'}</a>
     </div>
   </section>`
@@ -1937,7 +1943,9 @@ function buildBlogHubHtml(allPosts) {
   <h1>Lan Ha Bay, Cat Ba &amp; Northern Vietnam Travel Guides</h1>
   <p class="sub">Complete curated collection of ${allPosts.length} bilingual travel guides, cruise reviews, transfer tips, and daily Northern Vietnam updates published directly by Daiichi Cruise &amp; Daiichi Travel.</p>
   <div class="quick-nav">
-    <a class="qbtn gold" href="#english-guides">🌍 English International Guides (${enPosts.length})</a>
+    <a class="qbtn gold" href="/seo/blog/lich-chay-va-bang-gia-ve-pha-dong-bai-cai-vieng-2027-chinh-thuc">📢 Lịch &amp; Giá Phà Đồng Bài 2027</a>
+    <a class="qbtn" href="/seo/blog/huong-dan-di-chuyen-ha-noi-ben-sun-world-dong-bai-di-daiichi-cruise-2026">🚢 Đường Ra Cảng Sun World Đồng Bài</a>
+    <a class="qbtn" href="#english-guides">🌍 English International Guides (${enPosts.length})</a>
     <a class="qbtn" href="#vietnamese-guides">🇻🇳 Cẩm Nang Tiếng Việt (${viPosts.length})</a>
     <a class="qbtn" href="/en/lan-ha-overnight-cruise">⚓ 5★ Lan Ha Bay Overnight Cruise</a>
     <a class="qbtn" href="/vi/du-thuyen-ngu-dem-lan-ha">🚢 Du Thuyền Ngủ Đêm Vịnh Lan Hạ</a>
@@ -1990,9 +1998,18 @@ window.DT_BLOG_POSTS = ${JSON.stringify(existingPosts, null, 2)};
     }
     for (const post of existingPosts) {
       const loc = `https://daiichicruise.vn/seo/blog/${post.slug}`;
+      const isDongBai = String(post.slug || '').includes('dong-bai');
+      const prio = isDongBai ? '0.95' : '0.8';
+      const freq = isDongBai ? 'daily' : 'weekly';
       if (!sitemap.includes(`<loc>${loc}</loc>`)) {
-        const entry = `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${post.date}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`;
+        const entry = `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${post.date}</lastmod>\n    <changefreq>${freq}</changefreq>\n    <priority>${prio}</priority>\n  </url>\n</urlset>`;
         sitemap = sitemap.replace('</urlset>', entry);
+      } else if (isDongBai) {
+        const esc = loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        sitemap = sitemap.replace(
+          new RegExp(`<loc>${esc}</loc>\\s*<lastmod>[^<]*</lastmod>\\s*<changefreq>[^<]*</changefreq>\\s*<priority>[^<]*</priority>`),
+          `<loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.95</priority>`
+        );
       }
     }
     fs.writeFileSync(SITEMAP_FILE, sitemap, 'utf8');

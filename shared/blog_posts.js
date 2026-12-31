@@ -4,6 +4,65 @@
    ============================================================ */
 window.DT_BLOG_POSTS = [
   {
+    "id": "blog-pha-dong-bai-2027",
+    "slug": "lich-chay-va-bang-gia-ve-pha-dong-bai-cai-vieng-2027-chinh-thuc",
+    "date": "2026-12-31",
+    "isAutoDaily": false,
+    "isLiveNorthernEvent": false,
+    "region": "Cat Ba",
+    "regionLabel": "Cát Bà · Bến Phà Đồng Bài – Cái Viềng",
+    "sourceBadge": "📢 Thông Báo Chính Thức 2027 · Cổng TTĐT Đặc Khu Cát Hải",
+    "image": "assets/blog/lich-chay-pha-dong-bai-cai-vieng-2027.jpg",
+    "initialLikes": 428,
+    "initialViews": 2960,
+    "readingTime": "5 phút đọc",
+    "title": {
+      "vi": "📢 Chính Thức 2027: Lịch Chạy Phà Đồng Bài – Cái Viềng (01/01 – 25/04/2027) & Bảng Giá Vé Qua Phà Mới Nhất",
+      "en": "Official 2027 Update: Dong Bai – Cai Vieng Ferry Schedule (Jan 1 – Apr 25, 2027) & New Ticket Prices to Cat Ba Island"
+    },
+    "excerpt": {
+      "vi": "Cập nhật Thông báo số 2912.27/TB-BV (ban hành ngày 29/12/2026) về lịch chạy phà Đồng Bài – Cái Viềng áp dụng từ 01/01/2027 đến 25/04/2027 (mở bến 05h00 – đóng bến 18h00, 24 chuyến/ngày) và bảng giá vé dịch vụ qua phà năm 2027 chính thức áp dụng từ 01/01/2027.",
+      "en": "Official 2027 ferry schedule (05:00 – 18:00, 24 daily sailings from Jan 1 to Apr 25, 2027) and updated 2027 ticket prices for Dong Bai – Cai Vieng Ferry connecting Hai Phong to Cat Ba Island and Lan Ha Bay."
+    },
+    "keywords": [
+      "lịch chạy phà Đồng Bài Cái Viềng 2027",
+      "giá vé phà Đồng Bài Cát Bà 2027",
+      "bến phà Đồng Bài Sun World Cát Bà",
+      "giờ chạy phà Cát Bà mới nhất 2027",
+      "xe Hà Nội đi Cát Bà Daiichi Travel",
+      "du thuyền Vịnh Lan Hạ Cát Bà"
+    ],
+    "sections": [
+      {
+        "h2": "1. Thông báo chính thức về lịch chạy phà Đồng Bài – Cái Viềng (01/01/2027 – 25/04/2027)",
+        "p": "Căn cứ Quyết định số 5005/QĐ-UBND ngày 22/11/2026 của UBND TP. Hải Phòng và Hợp đồng số 01/5005/HĐKT ngày 29/12/2026, Công ty TNHH Bayview Cát Bà đã ban hành Thông báo số 2912.27/TB-BV về việc điều chỉnh lịch chạy phà Đồng Bài – Cái Viềng (áp dụng từ ngày 01/01/2027 đến hết ngày 25/04/2027) và bảng giá dịch vụ qua phà năm 2027.\n\n• Thời gian mở bến: 05h00 hàng ngày.\n• Thời gian đóng bến: 18h00 hàng ngày (có thể linh hoạt phục vụ đến khoảng 19h00 tùy điều kiện thời tiết và lượng hành khách).\n• Tần suất & thời gian di chuyển: 24 chuyến chính thức mỗi ngày, giãn cách trung bình 30–40 phút/chuyến (thời gian qua phà khoảng 20–30 phút, chưa tính thời gian xếp hàng và mua vé).\n• Giờ khởi hành từ Bến Cái Viềng (Cát Bà): 05h00, 05h30, 06h00, 06h30, 07h00, 07h40*, 08h20*, 09h00, 09h30, 10h00, 10h30, 11h00, 11h30, 12h00, 12h30*, 13h00*, 13h40, 14h20, 15h00, 15h30, 16h00, 16h30, 17h00, 17h30.\n• Giờ khởi hành từ Bến Đồng Bài (Cát Hải): 05h30, 06h00, 06h30, 07h00, 07h40, 08h20*, 09h00*, 09h30, 10h00, 10h30, 11h00, 11h30, 12h00, 12h30, 13h00*, 13h40*, 14h20, 15h00, 15h30, 16h00, 16h30, 17h00, 17h30, 18h00.\n(*Các chuyến đánh dấu * sử dụng phà tự hành <100 tấn; 20 chuyến còn lại sử dụng phà tự hành ≥180 tấn. Ngoài ra có 04 chuyến/ngày phà 20T đảm bảo ATGT khẩn cấp và 02 chuyến/ngày phà <100T chở phương tiện chất cháy nổ, hôi tanh.)"
+      },
+      {
+        "h2": "2. Bảng giá dịch vụ qua phà Đồng Bài – Cái Viềng năm 2027 (áp dụng từ 01/01/2027 – 31/12/2027)",
+        "p": "So với giai đoạn áp dụng mức giá trước đó (người đi bộ 13.000đ, xe máy 43.200đ, ô tô dưới 9 chỗ 190.080đ, ô tô 9–24 chỗ 210.600đ), từ ngày 01/01/2027 đến hết ngày 31/12/2027, biểu giá dịch vụ qua phà Đồng Bài – Cái Viềng chính thức được áp dụng như sau:\n\nA. Áp dụng đối với khách du lịch / khách vãng lai:\n• Hành khách đi bộ: 15.000đ / lượt\n• Hành khách đi xe đạp / xe đạp thồ các loại: 14.000đ / lượt\n• Hành khách đi xe máy: 50.000đ / lượt\n• Xe ô tô dưới 9 chỗ ngồi: 240.000đ / lượt\n• Xe ô tô khách từ 9 đến dưới 24 chỗ: 250.000đ / lượt\n• Xe ô tô khách từ 24 đến dưới 32 chỗ: 280.000đ / lượt\n• Xe ô tô khách từ 32 chỗ ngồi trở lên: 380.000đ / lượt\n• Xe ô tô tải dưới 1 tấn: 240.000đ (có hàng) / 155.000đ (không hàng)\n• Xe ô tô tải 1–3 tấn: 417.000đ (có hàng) / 275.000đ (không hàng)\n• Xe ô tô tải 3–5 tấn: 550.000đ (có hàng) / 410.000đ (không hàng)\n• Xe ô tô tải 5–10 tấn: 850.000đ (có hàng) / 510.000đ (không hàng)\n• Xe ô tô tải 10–13 tấn: 1.045.000đ (có hàng) / 560.000đ (không hàng)\n• Hàng hóa qua phà từ 61kg trở lên: 22.000đ / lượt\n\nB. Áp dụng đối với người dân có hộ khẩu Cát Hải (giảm 50%):\n• Hành khách đi bộ: 7.500đ / lượt\n• Hành khách đi xe đạp / xe đạp thồ: 7.000đ / lượt\n• Hành khách đi xe máy: 25.000đ / lượt\n• Xe ô tô dưới 9 chỗ ngồi: 120.000đ / lượt",
+        "image": "assets/blog/bang-gia-ve-pha-dong-bai-cai-vieng-2027.jpg"
+      },
+      {
+        "h2": "3. Kinh nghiệm di chuyển Hà Nội – Cát Bà & Vịnh Lan Hạ 2027 không lo chờ phà",
+        "p": "Vào các dịp cuối tuần, lễ Tết Dương lịch và cao điểm du lịch đầu năm 2027, bến phà Đồng Bài thường đông xe ô tô cá nhân xếp hàng chờ qua phà. Để hành trình ra đảo Cát Bà và lên du thuyền Vịnh Lan Hạ luôn đúng giờ, nhẹ nhàng và thoải mái nhất:\n\n• Đặt trọn gói xe Limousine / Bus cao tốc Daiichi Travel (Hà Nội ⇄ Hải Phòng ⇄ Cát Bà ⇄ Ninh Bình): Hành khách đi bộ sang đảo bằng tàu cao tốc hoặc cáp treo / tuyến kết nối đồng bộ của nhà xe, không phải chờ xe ô tô xếp hàng hàng giờ tại bến phà.\n• Với du khách đặt Du thuyền ngủ đêm 5★ Daiichi Luxury Cruise hoặc Daiichi Boutique Cruise 4★: Đội ngũ điều hành Daiichi đón tận nơi tại Phố Cổ Hà Nội (hoặc Ninh Bình) và đưa ra thẳng bến tàu đúng giờ check-in 12h00, hỗ trợ hành lý trọn gói từ A–Z."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Phà Đồng Bài – Cái Viềng năm 2027 mở bến và đóng bến lúc mấy giờ?",
+        "a": "Từ 01/01/2027 đến hết 25/04/2027, bến phà Đồng Bài – Cái Viềng mở bến từ 05h00 và đóng bến lúc 18h00 (có thể linh hoạt phục vụ đến 19h00 tùy điều kiện thời tiết và lượng khách), với 24 chuyến chính thức mỗi ngày."
+      },
+      {
+        "q": "Giá vé phà Đồng Bài – Cái Viềng năm 2027 cho người đi bộ, xe máy và ô tô dưới 9 chỗ là bao nhiêu?",
+        "a": "Từ 01/01/2027 đến 31/12/2027: khách du lịch/vãng lai đi bộ 15.000đ/lượt, xe máy 50.000đ/lượt, ô tô dưới 9 chỗ 240.000đ/lượt. Người dân có hộ khẩu Cát Hải được áp dụng mức ưu đãi 50% (đi bộ 7.500đ, xe máy 25.000đ, ô tô dưới 9 chỗ 120.000đ)."
+      },
+      {
+        "q": "Đi xe Daiichi Travel từ Hà Nội ra Cát Bà có phải tự mua vé phà hay chờ phà lâu không?",
+        "a": "Không! Khi đặt vé xe Daiichi Travel (Hotline 1900 9070 / website daiichitravel.com), hành trình đã bao gồm trọn gói vé qua đảo (tàu cao tốc / cáp treo / chuyển tải bến) giúp rút ngắn thời gian từ Phố Cổ Hà Nội ra trung tâm Cát Bà chỉ khoảng 3 giờ, không phải chờ xếp hàng ô tô qua phà."
+      }
+    ]
+  },
+  {
     "id": "blog-event-086015",
     "slug": "du-lich-hai-phong-da-dang-trai-nghiem-but-pha-suc-hut-dip-le-2-2026-12-31",
     "date": "2026-12-31",

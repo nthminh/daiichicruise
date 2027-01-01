@@ -4,6 +4,61 @@
    ============================================================ */
 window.DT_BLOG_POSTS = [
   {
+    "id": "blog-en-565155",
+    "date": "2027-01-01",
+    "lang": "en",
+    "isAutoDaily": false,
+    "isInternationalEn": true,
+    "initialLikes": 332,
+    "initialViews": 1937,
+    "slug": "hanoi-to-lan-ha-bay-cat-ba-transfer-guide",
+    "region": "Cat Ba",
+    "regionLabel": "Hanoi ⇄ Cat Ba · Transfer Guide",
+    "sourceBadge": "🌍 Transfer Guide · English",
+    "image": "assets/blog/daiichi-limousine-solati-exterior.png",
+    "readingTime": "5 min read",
+    "title": {
+      "en": "How to Get from Hanoi Old Quarter to Lan Ha Bay & Cat Ba Island in 2.5 Hours",
+      "vi": "Hướng Dẫn Di Chuyển Từ Phố Cổ Hà Nội Đi Vịnh Lan Hạ & Cát Bà Trong 2,5 Giờ"
+    },
+    "excerpt": {
+      "en": "Everything international travelers need to know about traveling from Hanoi to Lan Ha Bay and Cat Ba Island: expressway route, VIP Limousine pickup, speedboat crossing, and luggage tips.",
+      "vi": "Hướng dẫn chi tiết cách di chuyển từ Phố Cổ Hà Nội đi Vịnh Lan Hạ và đảo Cát Bà nhanh chóng bằng xe Limousine cao tốc."
+    },
+    "keywords": [
+      "Hanoi to Lan Ha Bay transfer",
+      "Hanoi to Cat Ba Island limousine",
+      "how to get to Lan Ha Bay from Hanoi",
+      "Daiichi Travel bus Hanoi Cat Ba",
+      "Cat Ba port transfer"
+    ],
+    "sections": [
+      {
+        "h2": "1. The Fastest Route: Hanoi – Hai Phong 5B Expressway",
+        "p": "Traveling from Hanoi to Lan Ha Bay used to take over 4 hours on old national roads. Today, the modern 5B Expressway cuts road travel time dramatically — bringing you from Hanoi Old Quarter to the Cat Ba ferry/speedboat terminal in roughly 2 hours, followed by a quick 15–20 minute crossing onto the island."
+      },
+      {
+        "h2": "2. Door-to-Door VIP Limousine vs. Express Coach",
+        "p": "Daiichi Travel operates both spacious Express Tourist Buses and luxury VIP Limousines with reclining leather captain seats, USB charging ports, Wi-Fi, and complimentary bottled water. Our drivers pick up directly from hotels in Hanoi Old Quarter (Hoan Kiem District) and coordinate seamlessly with cruise boarding times.",
+        "image": "assets/blog/daiichi-limousine-vip-interior.png"
+      },
+      {
+        "h2": "3. Seamless Connections to Ninh Binh (Tam Coc & Trang An)",
+        "p": "Planning to visit Ninh Binh right after your Lan Ha Bay cruise? You do not need to backtrack to Hanoi. Daiichi Travel runs direct daily buses and private transfers connecting Cat Ba / Lan Ha Bay straight to Tam Coc and Ninh Binh — saving half a day of travel."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does Daiichi Travel pick up directly from Hanoi Old Quarter hotels?",
+        "a": "Yes! Morning cruise transfers pick up directly from hotels located in Hanoi Old Quarter (Hoan Kiem District) or at our central Hanoi office."
+      },
+      {
+        "q": "Can I travel directly from Lan Ha Bay to Ninh Binh after disembarking?",
+        "a": "Yes. We offer daily direct coach and private car transfers from Cat Ba / Lan Ha Bay to Tam Coc and Ninh Binh right after cruise check-out."
+      }
+    ]
+  },
+  {
     "id": "blog-en-153873",
     "date": "2026-12-31",
     "lang": "en",

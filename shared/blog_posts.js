@@ -4,6 +4,64 @@
    ============================================================ */
 window.DT_BLOG_POSTS = [
   {
+    "id": "blog-en-941281",
+    "date": "2027-01-02",
+    "lang": "en",
+    "isAutoDaily": false,
+    "isInternationalEn": true,
+    "initialLikes": 378,
+    "initialViews": 2103,
+    "slug": "best-time-to-visit-lan-ha-bay-cat-ba-weather-guide",
+    "region": "Lan Ha",
+    "regionLabel": "Lan Ha Bay · Seasonal Guide",
+    "sourceBadge": "🌍 Weather & Seasons · English",
+    "image": "assets/blog/daiichi-luxury-sailing-karst-2026.jpg",
+    "readingTime": "6 min read",
+    "title": {
+      "en": "Best Time to Visit Lan Ha Bay & Cat Ba Island: Month-by-Month Weather & Cruise Guide",
+      "vi": "Thời Điểm Đẹp Nhất Đi Du Thuyền Vịnh Lan Hạ & Đảo Cát Bà Theo Từng Tháng"
+    },
+    "excerpt": {
+      "en": "Planning a Lan Ha Bay overnight cruise? Discover what each season looks like in Northern Vietnam — from crisp autumn skies and mild winter cruises to sunny summer swimming and kayaking.",
+      "vi": "Cẩm nang thời tiết Vịnh Lan Hạ và Cát Bà 4 mùa giúp du khách quốc tế chọn thời điểm lý tưởng nhất để đi du thuyền."
+    },
+    "keywords": [
+      "best time to visit Lan Ha Bay",
+      "Lan Ha Bay weather by month",
+      "Cat Ba Island climate guide",
+      "Vietnam cruise seasons",
+      "Lan Ha Bay winter cruise"
+    ],
+    "sections": [
+      {
+        "h2": "1. Autumn (September – November): Clear Skies & Golden Sunsets",
+        "p": "Widely considered the sweet spot for Northern Vietnam, autumn brings warm daytime temperatures (24–29°C), low humidity, calm seas, and dramatic golden sunsets over the limestone karsts. Water temperatures remain ideal for swimming and kayaking."
+      },
+      {
+        "h2": "2. Winter & Festive Season (December – February): Atmospheric & Cozy",
+        "p": "Cooler temperatures (15–22°C) and occasional morning mist create a mystical ink-painting atmosphere across Lan Ha Bay. It is peak season for European, Australian, and American travelers escaping winter — perfect for relaxing in a warm Jacuzzi, enjoying hot Vietnamese cuisine, and celebrating Christmas or New Year onboard."
+      },
+      {
+        "h2": "3. Spring (March – May): Blooming Nature & Pleasant Breeze",
+        "p": "Spring delivers mild weather (20–28°C), lush green hills on Cat Ba Island, and comfortable conditions for cycling through Viet Hai Village and hiking Cat Ba National Park."
+      },
+      {
+        "h2": "4. Summer (June – August): Bright Turquoise Water & Beach Days",
+        "p": "Summer offers bright blue skies, warmest water temperatures for swimming at Ba Trai Dao beaches, and spectacular starry nights. Occasional brief tropical showers refresh the air quickly without disrupting sheltered bay itineraries."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can you still enjoy a Lan Ha Bay cruise in December or January?",
+        "a": "Yes! December and January are among the most popular months for international visitors. Bring a light jacket for evenings on the sundeck, while daytime kayaking and sightseeing remain very comfortable."
+      },
+      {
+        "q": "What happens if there is bad weather on my cruise date?",
+        "a": "Port authorities monitor marine weather closely. In the rare event of a storm warning, Daiichi Cruise communicates immediately and assists with free rescheduling or alternative arrangements."
+      }
+    ]
+  },
+  {
     "id": "blog-event-856601",
     "slug": "ninh-binh-mo-hinh-mau-muc-toan-cau-ve-bao-ton-di-san-the-gioi-2027-01-02",
     "date": "2027-01-02",
